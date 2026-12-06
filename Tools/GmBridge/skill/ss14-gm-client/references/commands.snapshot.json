@@ -1,0 +1,5336 @@
+{
+  "schemaVersion": 1,
+  "capturedUtc": "2026-11-27T16:05:12.4868617Z",
+  "server": "127.0.0.1:12413",
+  "contentBaseCommit": "e55c74b7b06a1110ef2f91927e2900e0a7148a8b",
+  "permissionsSnapshot": true,
+  "commands": [
+    {
+      "name": "-",
+      "description": "Performs numeric subtraction.",
+      "help": "Usage:\r\n  <x (T)> → - <y (T)> → T\r\n  <x (IEnumerable<T>)> → - <y (IEnumerable<T>)> → IEnumerable<T>\r\n  <x (Vector2)> → - <y (Vector2)> → Vector2\r\n  <x (IEnumerable<Vector2>)> → - <y (IEnumerable<Vector2>)> → IEnumerable<Vector2>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "-/",
+      "description": "Subtracts a scalar (single value) from every element in the input.",
+      "help": "Usage:\r\n  <x (IEnumerable<T>)> → -/ <y (T)> → IEnumerable<T>\r\n  <x (IEnumerable<Vector2>)> → -/ <y (Vector2)> → IEnumerable<Vector2>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "!=",
+      "description": "Performs an equality comparison, returning true if the inputs are not equal.",
+      "help": "Usage:\r\n  <x (T)> → != <y (T)> → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "?",
+      "description": "Replaces the input with the type's default value if it is null, albeit only for value types (not objects).",
+      "help": "Usage:\r\n  <value (Nullable<TIn>)> → ? <follower (Block<TIn,TOut>)> → TOut",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "??",
+      "description": "Prints the given value transparently, for debug prints in a command run.",
+      "help": "Usage:\r\n  <value (T)> → ?? → T\r\n  <value (IEnumerable<T>)> → ?? → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "*",
+      "description": "Performs numeric multiplication.",
+      "help": "Usage:\r\n  <x (T)> → * <y (T)> → T\r\n  <x (IEnumerable<T>)> → * <y (IEnumerable<T>)> → IEnumerable<T>\r\n  <x (Vector2)> → * <y (Vector2)> → Vector2\r\n  <x (IEnumerable<Vector2>)> → * <y (IEnumerable<Vector2>)> → IEnumerable<Vector2>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "*/",
+      "description": "Multiplies a scalar (single value) by every element in the input.",
+      "help": "Usage:\r\n  <x (IEnumerable<T>)> → */ <y (T)> → IEnumerable<T>\r\n  <x (IEnumerable<Vector2>)> → */ <y (Vector2)> → IEnumerable<Vector2>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "/",
+      "description": "Performs numeric division.",
+      "help": "Usage:\r\n  <x (T)> → / <y (T)> → T\r\n  <x (IEnumerable<T>)> → / <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "//",
+      "description": "Divides every element in the input by a scalar (single value).",
+      "help": "Usage:\r\n  <x (IEnumerable<T>)> → // <y (T)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "&",
+      "description": "Performs bitwise AND.",
+      "help": "Usage:\r\n  <x (T)> → & <y (T)> → T\r\n  <x (IEnumerable<T>)> → & <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "&~",
+      "description": "Performs bitwise AND-NOT over the input.",
+      "help": "Usage:\r\n  <x (T)> → &~ <y (T)> → T\r\n  <x (IEnumerable<T>)> → &~ <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "%",
+      "description": "Computes the modulus of two values.\nThis is usually remainder, check C#'s documentation for the type.",
+      "help": "Usage:\r\n  <x (T)> → % <y (T)> → T\r\n  <x (IEnumerable<T>)> → % <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "%/",
+      "description": "Performs the modulus operation over the input with the given constant right-hand value.",
+      "help": "Usage:\r\n  <x (IEnumerable<T>)> → %/ <y (T)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "^",
+      "description": "Performs bitwise XOR.",
+      "help": "Usage:\r\n  <x (T)> → ^ <y (T)> → T\r\n  <x (IEnumerable<T>)> → ^ <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "^~",
+      "description": "Performs bitwise XNOR over the input.",
+      "help": "Usage:\r\n  <x (T)> → ^~ <y (T)> → T\r\n  <x (IEnumerable<T>)> → ^~ <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "+",
+      "description": "Performs numeric addition.",
+      "help": "Usage:\r\n  <x (T)> → + <y (T)> → T\r\n  <x (IEnumerable<T>)> → + <y (IEnumerable<T>)> → IEnumerable<T>\r\n  <x (Vector2)> → + <y (Vector2)> → Vector2\r\n  <x (IEnumerable<Vector2>)> → + <y (IEnumerable<Vector2>)> → IEnumerable<Vector2>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "+/",
+      "description": "Adds a scalar (single value) to every element in the input.",
+      "help": "Usage:\r\n  <x (IEnumerable<T>)> → +/ <y (T)> → IEnumerable<T>\r\n  <x (IEnumerable<Vector2>)> → +/ <y (Vector2)> → IEnumerable<Vector2>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "<",
+      "description": "Performs a less-than comparison, x < y.",
+      "help": "Usage:\r\n  <x (T)> → < <y (T)> → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "<=",
+      "description": "Performs a less-than-or-equal comparison, x <= y.",
+      "help": "Usage:\r\n  <x (T)> → <= <y (T)> → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "==",
+      "description": "Performs an equality comparison, returning true if the inputs are equal.",
+      "help": "Usage:\r\n  <x (T)> → == <y (T)> → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "=>",
+      "description": "Assigns the input to a variable.",
+      "help": "Usage:\r\n  <input (T)> → => <var (WriteableVarRef<T>)> → T\r\n  <input (IEnumerable<T>)> → => <var (WriteableVarRef<List<T>>)> → List<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": ">",
+      "description": "Выполняет команду на стороне сервера",
+      "help": "Использование: > <command> [arg] [arg] [arg...]\nВыполняет команду на стороне сервера. Это необходимо, если на клиенте имеется команда с таким же именем, так как при простом выполнении команды сначала будет запущена команда на клиенте.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": ">=",
+      "description": "Performs a greater-than-or-equal comparison, x >= y.",
+      "help": "Usage:\r\n  <x (T)> → >= <y (T)> → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "~",
+      "description": "Performs bitwise NOT on the input.",
+      "help": "Usage:\r\n  <x (T)> → ~ → T\r\n  <x (IEnumerable<T>)> → ~ → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "abs",
+      "description": "Computes the absolute value of the input (removing the sign)",
+      "help": "Usage:\r\n  <x (T)> → abs → T\r\n  <x (IEnumerable<T>)> → abs → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "achatwindow",
+      "description": "Окно админ чата",
+      "help": "Использование: achatwindow",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "acmd:caninvoke",
+      "description": "Проверяет, может ли указанный игрок вызвать данную команду.",
+      "help": "Usage:\r\n  <command (CommandSpec)> → acmd:caninvoke <player (ICommonSession)> → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "acmd:perms",
+      "description": "Показывает админ разрешения для указанной команды, если они есть.",
+      "help": "Usage:\r\n  <command (CommandSpec)> → acmd:perms → AdminFlags[]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "acos",
+      "description": "Computes the arcosine of the input.",
+      "help": "Usage:\r\n  <x (T)> → acos → T\r\n  <x (IEnumerable<T>)> → acos → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "acospi",
+      "description": "Computes the arcosine of the input multiplied by pi.",
+      "help": "Usage:\r\n  <x (T)> → acospi → T\r\n  <x (IEnumerable<T>)> → acospi → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "actor:controlled",
+      "description": "Filters entities by whether or not they're actively controlled.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → actor:controlled → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "actor:session",
+      "description": "Returns the sessions associated with the input entities.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → actor:session → IEnumerable<ICommonSession>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addaccesslog",
+      "description": "Добавляет доступы к сущности. Обходит лимиты и лог.",
+      "help": "Usage:\r\n  addaccesslog <input (EntityUid)> <seconds (Single)> <accessor (String)>\r\n  <input (EntityUid)> → addaccesslog <seconds (Single)> <accessor (String)>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addaction",
+      "description": "Добавляет действие к сущности. Действие не сработает, если сущность требует дополнительного компонента (например, Devour у Дракона).",
+      "help": "addaction <EntityUid> <ActionPrototype>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addatmos",
+      "description": "Adds atmos support to a grid.",
+      "help": "addatmos <GridId>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addbodypart",
+      "description": "Adds a given entity to a containing body.",
+      "help": "Usage: addbodypart <entity uid> <body uid> <part slot> <part type> <part symmetry>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addcomp",
+      "description": "Добавляет компонент сущности.",
+      "help": "Использование: addcomp <uid> <имя компонента>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addcompc",
+      "description": "Добавляет компонент сущности на клиенте.",
+      "help": "Использование: addcompc <uid> <имя компонента>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "addcurrency",
+      "description": "Adds currency to the specified store",
+      "help": "addcurrency <uid> <currency prototype> <amount>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "adddecal",
+      "description": "Creates a decal on the map",
+      "help": "adddecal <id> <x position> <y position> <gridId> [angle=<angle> zIndex=<zIndex> color=<color>]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addgamerule",
+      "description": "",
+      "help": "addgamerule <rules>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addgas",
+      "description": "Adds gas at a certain position.",
+      "help": "addgas <X> <Y> <GridEid> <Gas> <moles>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addhand",
+      "description": "Adds a hand to your entity.",
+      "help": "Usage: addhand <entityUid> <handPrototypeId> / addhand <entityUid> / addhand <handPrototypeId> / addhand",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addimplant",
+      "description": "Добавляет имплант указанной сущности.",
+      "help": "Использование: addimplant <цель> <ProtoId>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addinternalresource",
+      "description": "Обеспечивает наличие типа внутреннего ресурса и компонента на объекте.",
+      "help": "Использование: addinternalresource <EntityUid> <InternalResourcePrototype>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addmap",
+      "description": "Добавляет в раунд новую пустую карту. Если mapID уже существует, эта команда ничего не сделает.",
+      "help": "Использование: addmap <mapID> [pre-init]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addmechanism",
+      "description": "Adds a given entity to a containing body.",
+      "help": "Usage: addmechanism <entity uid> <bodypart uid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addnpc",
+      "description": "Add a HTN NPC component with a given root task",
+      "help": "Usage: addnpc <entityId> <rootTask>\n    entityID: Uid of entity to add the AiControllerComponent to. Open its VV menu to find this.\n    rootTask: Name of a behaviorset to add to the component on initialize.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addobjective",
+      "description": "Добавляет цель в разум игрока.",
+      "help": "addobjective <username> <objectiveID>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addpolymorphaction",
+      "description": "Принимает сущность и выдаёт ей выбранный полиморф.",
+      "help": "Использование: addpolymorphaction <id> <прототип polymorph>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addreagent",
+      "description": "Add (or remove) some amount of reagent from some solution.",
+      "help": "Usage: addreagent <target> <solution> <reagent> <quantity>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addrole",
+      "description": "Добавляет роль разуму игрока.",
+      "help": "Использование: addrole <ID сессии> <роль>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addstorage",
+      "description": "Adds a given entity to a containing storage.",
+      "help": "Usage: addstorage <entity uid> <storage uid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addstoretime",
+      "description": "Reduces store listing restock time by specified seconds, DEBUG",
+      "help": "Usage: addstoretime <seconds> <storeUid> <listingId>, for example NTRExecutiveEdagger, NTRExecutiveBSDCall, etc",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addtoband",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addtrauma",
+      "description": "Inflicts a trauma on a body, on a specific part type if given.",
+      "help": "Usage: addtrauma <target> <traumaType> [partType] [severity]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "adduplink",
+      "description": "Создаёт аплинк на выбранный предмет и привязывает его к аккаунту пользователя.",
+      "help": "Использование: adduplink [username] [item-id] [discountEnabled].",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "addview",
+      "description": "Позволяет подписаться на просмотр сущности в целях отладки.",
+      "help": "Использование: addview <entityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "adminlogs",
+      "description": "Открывает панель админ логов.",
+      "help": "Использование: adminlogs",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "adminnotes",
+      "description": "Открыть панель админ заметок игрока.",
+      "help": "Использование: adminnotes <UserId ИЛИ Username>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "adminremarks",
+      "description": "Открыть страницу админ замечаний",
+      "help": "Usage: adminremarks",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "admins:active",
+      "description": "Отображает список активных администраторов.",
+      "help": "Usage:\r\n  admins:active → IEnumerable<ICommonSession>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "admins:all",
+      "description": "Отображает список ВСЕХ администраторов, включая деактивированных.",
+      "help": "Usage:\r\n  admins:all → IEnumerable<ICommonSession>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "adminwho",
+      "description": "Выводит список всех администраторов на сервере.",
+      "help": "Использование: adminwho",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "aghost",
+      "description": "Делает вас или других админ-призраком.",
+      "help": "aghost",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "allcomps",
+      "description": "Returns all components on the given entity.",
+      "help": "Usage:\r\n  <input (EntityUid)> → allcomps → IEnumerable<IComponent>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "announce",
+      "description": "Отправить внутриигровое объявление с заданным цветом и звуком.",
+      "help": "announce <сообщение> [отправитель] [цвет] [звук] - Отправить объявление. По умоланию отправитель - Центральное Командование, цвет - золотой, звук - announce.ogg. Цвет должен быть в #RRGGBB формате.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "announceui",
+      "description": "Открывает меню объявлений.",
+      "help": "Использование: announceui",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "any",
+      "description": "Returns true if there's any values in the input, otherwise false.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → any → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "append",
+      "description": "Appends a value to the input enumerable.",
+      "help": "Usage:\r\n  <x (IEnumerable<T>)> → append <y (T)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "applyworldgenconfig",
+      "description": "Applies the given worldgen configuration to a map, setting it up for chunk loading/etc.",
+      "help": "applyworldgenconfig <mapid> <prototype>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "appraisegrid",
+      "description": "Calculates the total value of the given grids.",
+      "help": "appraisegrid <grid Ids>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "arrivals",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "as",
+      "description": "Casts the input to the given type.\nEffectively a type hint if you know the type but the interpreter does not.",
+      "help": "Usage:\r\n  <value (TIn)> → as → TOut",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "asay",
+      "description": "Отправляет сообщения в приватный админский чат.",
+      "help": "Использование: asay <text>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "asin",
+      "description": "Computes the arcsine of the input.",
+      "help": "Usage:\r\n  <x (T)> → asin → T\r\n  <x (IEnumerable<T>)> → asin → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "asinpi",
+      "description": "Computes the arcsine of the input multiplied by pi.",
+      "help": "Usage:\r\n  <x (T)> → asinpi → T\r\n  <x (IEnumerable<T>)> → asinpi → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "atan",
+      "description": "Computes the arctangent of the input.",
+      "help": "Usage:\r\n  <x (T)> → atan → T\r\n  <x (IEnumerable<T>)> → atan → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "atanpi",
+      "description": "Computes the arctangent of the input multiplied by pi.",
+      "help": "Usage:\r\n  <x (T)> → atanpi → T\r\n  <x (IEnumerable<T>)> → atanpi → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "attachbodypart",
+      "description": "Attaches a body part to you or someone else.",
+      "help": "attachbodypart <partEntityUid> / attachbodypart <entityUid> <partEntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "atvcbm",
+      "description": "Changes from red/green/blue to greyscale",
+      "help": "Usage: atvcbm <true/false>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "atvmode",
+      "description": "Sets the atmos debug mode. This will automatically reset the scale.",
+      "help": "Usage: atvmode <TotalMoles/GasMoles/Temperature> [<gas ID (for GasMoles)>]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "atvrange",
+      "description": "Sets the atmos debug range (as two floats, start [red] and end [blue])",
+      "help": "Usage: atvrange <start> <end>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "audio_length",
+      "description": "Shows the length of an audio file",
+      "help": "Usage: audio_length <file name>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "average",
+      "description": "Computes the average (arithmetic mean) of the input.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → average → T",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "b",
+      "description": "Bool constant.",
+      "help": "Usage:\r\n  b <value (Boolean)> → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ban",
+      "description": "Банит кого-либо",
+      "help": "Использование: ban <name or user ID> <reason> [продолжительность в минутах, без указания или 0 для пермабана]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ban_exemption_get",
+      "description": "Показать исключения банов для определённого игрока.",
+      "help": "Использование: ban_exemption_get <player>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ban_exemption_update",
+      "description": "Установить исключение на типы банов игрока.",
+      "help": "Использование: ban_exemption_update <player> <flag> [<flag> [...]]\nУкажите несколько флагов, чтобы дать игроку исключение из нескольких типов банов.\nЧтобы удалить все исключения, выполните эту команду и укажите единственным флагом \"None\".",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "bank:account",
+      "description": "Returns a given bank account from a station.",
+      "help": "Usage:\r\n  <station (EntityUid)> → bank:account <account (ProtoId<CargoAccountPrototype>)> → BankAccount\r\n  <stations (IEnumerable<EntityUid>)> → bank:account <account (ProtoId<CargoAccountPrototype>)> → IEnumerable<BankAccount>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "bank:accounts",
+      "description": "Returns all accounts on a station.",
+      "help": "Usage:\r\n  <station (EntityUid)> → bank:accounts → IEnumerable<BankAccount>\r\n  <stations (IEnumerable<EntityUid>)> → bank:accounts → IEnumerable<BankAccount>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "bank:adjust",
+      "description": "Adjusts the money for the given bank account.",
+      "help": "Usage:\r\n  <ref (IEnumerable<BankAccount>)> → bank:adjust <by (Int32)> → IEnumerable<BankAccount>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "bank:amount",
+      "description": "Returns the money for the given bank account.",
+      "help": "Usage:\r\n  <ref (IEnumerable<BankAccount>)> → bank:amount → IEnumerable<Int32>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "bank:set",
+      "description": "Sets the money for the given bank account.",
+      "help": "Usage:\r\n  <ref (IEnumerable<BankAccount>)> → bank:set <by (Int32)> → IEnumerable<BankAccount>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "banlist",
+      "description": "Список активных банов пользователя.",
+      "help": "Использование: banlist <name or user ID>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "banpanel",
+      "description": "Открыть панель банов",
+      "help": "Использование: banpanel [имя или guid игрока]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "bibytecount",
+      "description": "Returns the size of the input in bytes, given that the input implements IBinaryInteger.\nThis is NOT sizeof.",
+      "help": "Usage:\r\n  <x (T)> → bibytecount → Int32\r\n  <x (IEnumerable<T>)> → bibytecount → IEnumerable<Int32>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "bin",
+      "description": "\"Bins\" the input, counting up how many times each unique element occurs.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → bin → IDictionary<T,Int32>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "bind",
+      "description": "Привязывает комбинацию клавиш ввода с командой ввода.",
+      "help": "Использование: bind <KeyName> <BindMode> <InputCommand>\nОбратите внимание, что это НЕ сохраняет привязки автоматически.\nИспользуйте команду 'svbind', чтобы сохранить конфигурацию привязки.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "biome_addlayer",
+      "description": "Добавляет ещё один слой биома",
+      "help": "biome_addlayer <mapid> <biometemplate> [смещение сида]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "biome_addmarkerlayer",
+      "description": "Добавляет ещё один слой маркеров биомов",
+      "help": "Добавляет ещё один слой маркеров биомов",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "biome_clear",
+      "description": "Полностью очищает биом",
+      "help": "biome_clear <biomecomponent>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "bitor",
+      "description": "Performs bitwise OR.",
+      "help": "Usage:\r\n  <x (T)> → bitor <y (T)> → T\r\n  <x (IEnumerable<T>)> → bitor <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "bitornot",
+      "description": "Performs bitwise OR-NOT over the input.",
+      "help": "Usage:\r\n  <x (T)> → bitornot <y (T)> → T\r\n  <x (IEnumerable<T>)> → bitornot <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "blacklistadd",
+      "description": "Добавить игрока в чёрный список сервера.",
+      "help": "Использование: blacklistadd <username>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "blacklistremove",
+      "description": "Удалить игрока из чёрного списка сервера.",
+      "help": "Использование: blacklistremove <username>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "boxstack",
+      "description": "",
+      "help": "boxstack [mapid] [columns] [rows]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "buildinfo",
+      "description": "Provides information about the build of the game.",
+      "help": "Usage:\r\n  buildinfo",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "callshuttle",
+      "description": "Вызывает аварийный шаттл с возможностью указания времени прибытия.",
+      "help": "Использование: callshuttle [m:ss]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "camera",
+      "description": "Открывает окно удалённой камеры для существа.",
+      "help": "Использование: camera <entityUid or player>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cancelvote",
+      "description": "Отменяет текущее голосование",
+      "help": "Использование: cancelvote <id>\nВы можете найти ID с помощью команды listvotes.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cbrt",
+      "description": "Computes the cube root of its input.",
+      "help": "Usage:\r\n  <x (T)> → cbrt → T\r\n  <x (IEnumerable<T>)> → cbrt → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cd",
+      "description": "Changes the session's current directory to the given relative or absolute path.",
+      "help": "Usage:\r\n  cd <path (ResPath)>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ceil",
+      "description": "Returns the ceil of the input value (rounding away from zero).",
+      "help": "Usage:\r\n  <x (T)> → ceil → T\r\n  <x (IEnumerable<T>)> → ceil → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "changecvar",
+      "description": "Change a cvar value.",
+      "help": "Usage: changecvar <cvar | ? | search> <value>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "changelog",
+      "description": "Открывает историю изменений.",
+      "help": "Использование: changelog",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "chatwindow",
+      "description": "Дополнительное окно чата",
+      "help": "Использование: chatwindow",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "checkedto",
+      "description": "Converts from the input numeric type to the target, erroring if not possible.",
+      "help": "Usage:\r\n  <x (T)> → checkedto → TOut\r\n  <x (IEnumerable<T>)> → checkedto → IEnumerable<TOut>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "chunkentities",
+      "description": "Lists chunk entities in the client viewport OR in the specified range.",
+      "help": "Usage: chunkentities [<root entity> <x> <y> <range>]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "chunkinfo",
+      "description": "Получает информацию о чанке под курсором мыши.",
+      "help": "Использование: chunkinfo",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "cldbglyr",
+      "description": "Переключение слоёв отладки поле зрения и освещения.",
+      "help": "Использование: cldbglyr <layer>: Toggle <layer>\ncldbglyr: Отключить все слои",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "clearalert",
+      "description": "Clears an alert for a player, defaulting to current player",
+      "help": "clearalert <alertType> <name or userID, omit for current player>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "clearbluespacelockerlinks",
+      "description": "Removes the bluespace links of the given uid. Does not remove links this uid is the target of.",
+      "help": "Usage: clearbluespacelockerlinks <storage uid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cleargamerules",
+      "description": "",
+      "help": "cleargamerules",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "clearnetworklinkoverlays",
+      "description": "Очистить все наложения сетевых соединений.",
+      "help": "Использование: clearnetworklinkoverlays",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "clone:comps",
+      "description": "Clones all components from the provided entity to all input entities. Only works for supported components.",
+      "help": "Usage:\r\n  <targets (IEnumerable<EntityUid>)> → clone:comps <source (EntityUid)> <settings (ProtoId<CloningSettingsPrototype>)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "clone:equipment",
+      "description": "Clones the equipment from the provided entity to all input entities. Uses base prototypes, meaning changes to equipment won't persist to the cloned versions.",
+      "help": "Usage:\r\n  <targets (IEnumerable<EntityUid>)> → clone:equipment <source (EntityUid)> <flags (SlotFlags)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "clone:humanoidappearance",
+      "description": "Clones the humanoid appearance of provided entity to all input entities.",
+      "help": "Usage:\r\n  <targets (IEnumerable<EntityUid>)> → clone:humanoidappearance <source (EntityUid)> <rename (Boolean)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "clone:implants",
+      "description": "Clones the implants from the provided entity to all input entities. Uses base prototypes, meaning changes to implants won't persist to the cloned versions.",
+      "help": "Usage:\r\n  <targets (IEnumerable<EntityUid>)> → clone:implants <source (EntityUid)> <copyStorage (Boolean)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "clone:storage",
+      "description": "Clones the storage from the provided entity to all input entities. Uses base prototypes, meaning changes to contents won't persist to the cloned versions.",
+      "help": "Usage:\r\n  <targets (IEnumerable<EntityUid>)> → clone:storage <source (EntityUid)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cls",
+      "description": "Очищает консоль.",
+      "help": "Очищает консоль отладки от всех сообщений.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "cmd:descloc",
+      "description": "Returns the localization string for a command's description.",
+      "help": "Usage:\r\n  <cmd (CommandSpec)> → cmd:descloc → String",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cmd:info",
+      "description": "Returns a CommandSpec for the given command.\nOn its own, this means it'll print the command's help message.",
+      "help": "Usage:\r\n  cmd:info <cmd (CommandSpec)> → CommandSpec",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cmd:list",
+      "description": "Returns a list of all commands, for this side.",
+      "help": "Usage:\r\n  cmd:list → IEnumerable<CommandSpec>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cmd:moo",
+      "description": "Asks the important questions.",
+      "help": "Usage:\r\n  cmd:moo → String",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cmsay",
+      "description": "Send chat messages to the collective mind.",
+      "help": "cmsay <text>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "color:clear",
+      "description": "Сбрасывает установленный цвет спрайта сущности.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → color:clear → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "color:set",
+      "description": "Изменяет цвет спрайта сущности.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → color:set <color (String)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "colornetwork",
+      "description": "Окрашивает атмос-устройства в заданный цвет",
+      "help": "colornetwork <uid> Pipe <HexColor>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "comp:add",
+      "description": "Adds the given component to the given entity.",
+      "help": "Usage:\r\n  <input (EntityUid)> → comp:add<T> → EntityUid\r\n  <input (IEnumerable<EntityUid>)> → comp:add<T> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "comp:ensure",
+      "description": "Ensures the given entity has the given component.",
+      "help": "Usage:\r\n  <input (EntityUid)> → comp:ensure<T> → EntityUid\r\n  <input (IEnumerable<EntityUid>)> → comp:ensure<T> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "comp:get",
+      "description": "Gets the given component from the given entity.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → comp:get<T> → IEnumerable<T>\r\n  <input (EntityUid)> → comp:get<T> → T",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "comp:has",
+      "description": "Check if the given entity has the given component.",
+      "help": "Usage:\r\n  <input (EntityUid)> → comp:has<T> → Boolean\r\n  <input (IEnumerable<EntityUid>)> → comp:has<T> → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "comp:rm",
+      "description": "Removes the given component from the entity.",
+      "help": "Usage:\r\n  <input (EntityUid)> → comp:rm<T> → EntityUid\r\n  <input (IEnumerable<EntityUid>)> → comp:rm<T> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "config_rollback_apply",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "config_rollback_mark",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "config_rollback_unmark",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "contains",
+      "description": "Returns whether the input enumerable contains the specified value.",
+      "help": "The behaviour of this command can be inverted using the \"not\" prefix.\r\nUsage:\r\n  <input (IEnumerable<T>)> → [not] contains <value (T)> → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "controlmob",
+      "description": "Переносит разум пользователя в указанную сущность.",
+      "help": "Использование: controlmob <mobUid>.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "copyoutfit",
+      "description": "Копирует инвентарь одной сущности на другую.",
+      "help": "Использование: copyoutfit <источник> <цель> <удалить>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cos",
+      "description": "Computes the cosine of the input.",
+      "help": "Usage:\r\n  <x (T)> → cos → T\r\n  <x (IEnumerable<T>)> → cos → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cospi",
+      "description": "Computes the cosine of the input multiplied by pi.",
+      "help": "Usage:\r\n  <x (T)> → cospi → T\r\n  <x (IEnumerable<T>)> → cospi → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "count",
+      "description": "Counts the amount of entries in it's input, returning an integer.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → count → Int32",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "countleadzeros",
+      "description": "Counts the number of leading binary zeros in the input value.",
+      "help": "Usage:\r\n  <x (T)> → countleadzeros → T\r\n  <x (IEnumerable<T>)> → countleadzeros → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "counttrailingzeros",
+      "description": "Counts the number of trailing binary zeros in the input value.",
+      "help": "Usage:\r\n  <x (T)> → counttrailingzeros → T\r\n  <x (IEnumerable<T>)> → counttrailingzeros → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "createadminnote",
+      "description": "Создаёт админ-заметку указанному игроку",
+      "help": "Использование: createadminnote <user name> <сообщение> <тип заметки> <уровень> [длительность] [секретно]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "createvote",
+      "description": "Создаёт голосование",
+      "help": "Использование: createvote <'restart'|'preset'|'map'>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "credits",
+      "description": "Opens the credits window",
+      "help": "Usage: credits",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "crewmanifest",
+      "description": "Открывает список экипажа для указанной станции.",
+      "help": "Использование: crewmanifest <entityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cspawn",
+      "description": "Спавнит на стороне клиента сущность определённого типа у ваших ног.",
+      "help": "Использование: cspawn <тип сущности>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "curtick",
+      "description": "The current game tick.",
+      "help": "Usage:\r\n  curtick → GameTick",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "curtime",
+      "description": "The current game time (a TimeSpan)",
+      "help": "Usage:\r\n  curtime → TimeSpan",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "customvote",
+      "description": "Создаёт настраиваемое голосование",
+      "help": "Использование: customvote <title> <option1> <option2> [option3...]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "cvar",
+      "description": "Получает или устанавливает CVar.",
+      "help": "Использование: cvar <name | ?> [значение]\nЕсли значение предоставлено, оно спарсится и сохранится как новое значение CVar.\nЕсли нет, отобразится текущее значение CVar.\nИспользуйте 'cvar ?' для получения списка всех зарегистрированных CVar-ов.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "cvar_subs",
+      "description": "Lists the OnValueChanged subscriptions for a CVar.",
+      "help": "Usage: cvar_subs <name>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "damage",
+      "description": "Добавить или убрать урон сущности.",
+      "help": "Использование: damage <type/group> <amount> [ignoreResistances] [uid]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "databaseplaytime_addtracker",
+      "description": "Напрямую добавляет в базу данных указанное число минут к времени игрока к определённому трекеру",
+      "help": "Использование: databaseplaytime_addtracker <user name> <tracker> <time> [tracker] [time] [tracker 1] [time 2] [tracker 3] [time 3] ..",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "databaseplaytime_gettracker",
+      "description": "Получает из базы данных информацию о игроке и наигранном времени на указанном трекеру",
+      "help": "Использование: databaseplaytime_gettracker <user name> <tracker>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "de",
+      "description": "e (2.71828...) as a double.",
+      "help": "Usage:\r\n  de → Double",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "deadmin",
+      "description": "Временно лишает вас прав администратора, чтобы вы могли играть как обычный игрок.",
+      "help": "Использование: deadmin\nИспользуйте readmin, чтобы вернуть права администратора.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "delayroundend",
+      "description": "Останавливает таймер, который завершает раунд, когда аварийный шаттл выходит из гиперпрыжка.",
+      "help": "Использование: delayroundend",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "delaystart",
+      "description": "Регулирует таймер начала раунда (принимает положительные и отрицательные целые числа). Приостанавливает/возобновляет обратный отсчет, если аргумент не указан.",
+      "help": "Пример: delaystart [секунды]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "delete",
+      "description": "Deletes the input entities.",
+      "help": "Usage:\r\n  <entities (IEnumerable<EntityUid>)> → delete\r\n  delete <entity (EntityUid)>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "deletechatmessage:id",
+      "description": "Delete a specific chat message by message ID",
+      "help": "Usage:\r\n  deletechatmessage:id <messageId (UInt32)>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "deletecomponent",
+      "description": "Удаляет все экземпляры указанного компонента.",
+      "help": "Использование: deletecomponent <name>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "deletegas",
+      "description": "Removes all gases from a grid, or just of one type if specified.",
+      "help": "Usage: deletegas <GridId> <Gas> / deletegas <GridId> / deletegas <Gas> / deletegas",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "departmentban",
+      "description": "Запрещает пользователю играть на ролях, входящих в отдел",
+      "help": "Использование: departmentban <name or user ID> <department> <reason> [продолжительность в минутах, не указывать или 0 для навсегда]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "depsilon",
+      "description": "The epsilon value for a double, exactly 4.9406564584124654E-324.",
+      "help": "Usage:\r\n  depsilon → Double",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "destroymechanism",
+      "description": "Уничтожает механизм у вашей сущности.",
+      "help": "Использование: destroymechanism <mechanism>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "detachent",
+      "description": "Удаляет сущность в null-space, как если бы он покинул зону действия PVS.",
+      "help": "Использование: detachent <Entity UID>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "devwindow",
+      "description": "Окно разработки",
+      "help": "Использование: devwindow",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "dirty",
+      "description": "Помечает все компоненты сущности как изменённые. Если не указано, помечает всё.",
+      "help": "Использование: dirty [entityUid]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "disconnect",
+      "description": "Немедленно отключиться от сервера и вернуться в главное меню.",
+      "help": "Использование: disconnect",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "do",
+      "description": "Backwards compatibility with BQL, applies the given old commands over the input sequence.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → do <command (String)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dock",
+      "description": "Попытаться состыковать 2 шлюза вместе. Не проверяется, является ли это допустимым.",
+      "help": "dock <airlock entityuid1> <airlock entityuid2>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dockemergencyshuttle",
+      "description": "Вызывает аварийный шаттл и стыкует его со станцией... если это возможно.",
+      "help": "Использование: dockemergencyshuttle",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dpi",
+      "description": "pi (3.14159...) as a double.",
+      "help": "Usage:\r\n  dpi → Double",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "drawline",
+      "description": "Линейка для маппинга",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "dsay",
+      "description": "Отправляет сообщение в чат мёртвых от имени админа.",
+      "help": "Использование: dsay <message>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dtau",
+      "description": "tau (6.28318...) as a double.",
+      "help": "Usage:\r\n  dtau → Double",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dump_dependency_injectors",
+      "description": "Дамп кэша инжектора зависимостей IoCManager.",
+      "help": "Использование: dump_dependency_injectors",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "dump_event_tables",
+      "description": "Выводит таблицы направленных событий для сущности.",
+      "help": "Использование: dump_event_tables <entityUid>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "dump_net_comps",
+      "description": "Выводит таблицу сетевых компонентов.",
+      "help": "Использование: dump_net-comps",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "dump_netserializer_type_map",
+      "description": "Дамп карты типов NetSerializer и хеша сериализатора.",
+      "help": "Использование: dump_netserializer_type_map",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "dumpentities",
+      "description": "Дамп списка объектов.",
+      "help": "Выводит список объектов с UID и прототипом.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "dumpreagentguidetext",
+      "description": "Выводит текст из справочника реагента в консоль.",
+      "help": "Использование: dumpreagentguidetext <reagentPrototype>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dungen",
+      "description": "Процедурно генерирует подземелье с заданными пресетом, местоположением и сидом. Заспавнится в космосе, если MapId не имеет MapGridComponent.",
+      "help": "dungen <MapId> <DungeonPreset> <PosX> <PosY> [seed]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dungen_pack_vis",
+      "description": "Генерирует тайловое превью группы подземелий.",
+      "help": "dungen_pack_vis <mapid> <pack>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dungen_preset_vis",
+      "description": "Генерирует тайловое превью пресета подземелья.",
+      "help": "dungen_preset_vis <mapid> <preset>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dynamicrule:adjust",
+      "description": "Adjusts the budget of the piped dynamic rule(s) by the specified amount.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → dynamicrule:adjust <value (Single)> → IEnumerable<Nullable<Single>>\r\n  <input (EntityUid)> → dynamicrule:adjust <value (Single)> → Nullable<Single>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dynamicrule:budget",
+      "description": "Gets the current budget of the piped dynamic rule(s).",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → dynamicrule:budget → IEnumerable<Nullable<Single>>\r\n  <input (EntityUid)> → dynamicrule:budget → Nullable<Single>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dynamicrule:dryrun",
+      "description": "Returns a list of rules that could be activated if the rule ran at this moment with all current context. This is not a complete list of every single rule that could be run, just a sample of the current valid ones.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → dynamicrule:dryrun → IEnumerable<IEnumerable<EntProtoId>>\r\n  <input (EntityUid)> → dynamicrule:dryrun → IEnumerable<EntProtoId>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dynamicrule:executenow",
+      "description": "Executes the piped dynamic rule as if it had reached its regular update time.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → dynamicrule:executenow → IEnumerable<IEnumerable<EntityUid>>\r\n  <input (EntityUid)> → dynamicrule:executenow → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dynamicrule:get",
+      "description": "Gets the currently active dynamic rule.",
+      "help": "Usage:\r\n  dynamicrule:get → EntityUid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dynamicrule:list",
+      "description": "Lists all currently active dynamic rules, usually this is just one.",
+      "help": "Usage:\r\n  dynamicrule:list → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dynamicrule:rules",
+      "description": "Gets a list of all the rules spawned by the piped dynamic rule.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → dynamicrule:rules → IEnumerable<IEnumerable<EntityUid>>\r\n  <input (EntityUid)> → dynamicrule:rules → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "dynamicrule:set",
+      "description": "Sets the budget of the piped dynamic rule(s) to the specified amount.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → dynamicrule:set <value (Single)> → IEnumerable<Nullable<Single>>\r\n  <input (EntityUid)> → dynamicrule:set <value (Single)> → Nullable<Single>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "echo",
+      "description": "Вывести аргументы в консоль",
+      "help": "Использование: echo \"<сообщение>\"",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "editdecal",
+      "description": "Edits a decal.",
+      "help": "editdecal <gridId> <uid> <mode>\\n\r\nPossible modes are:\\n\r\n- position <x position> <y position>\\n\r\n- color <color>\\n\r\n- id <id>\\n\r\n- rotation <degrees>\\n\r\n- zindex <zIndex>\\n\r\n- clean <cleanable>\r\n",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "electrocute",
+      "description": "Поражает указанное существо током, по умолчанию это 10 секунд и 10 урона. Шокирует!",
+      "help": "Использование: electrocute <uid> [seconds] [damage]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "emplace",
+      "description": "Runs the given block over it's inputs, with the input value placed into the variable $value within the block.\nAdditionally breaks out $wx, $wy, $proto, $desc, $name, and $paused for entities.\nCan also have breakout values for other types, consult the documentation for that type for further info.",
+      "help": "Usage:\r\n  <value (TIn)> → emplace <block (Block)> → TOut\r\n  <value (IEnumerable<TIn>)> → emplace <block (Block)> → IEnumerable<TOut>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "endgamerule",
+      "description": "",
+      "help": "endgamerule <rules>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "endround",
+      "description": "Ends the round and moves the server to PostRound.",
+      "help": "Usage: endround",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ent",
+      "description": "Returns the provided entity ID.",
+      "help": "Usage:\r\n  ent <uid (EntityUid)> → EntityUid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "entfo",
+      "description": "Отображает подробную диагностику сущности.",
+      "help": "Использование: entfo <entityuid>\nUID сущности может иметь префикс 'c', чтобы быть преобразованной в UID клиентской сущности.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "entities",
+      "description": "Returns all entities on the server.",
+      "help": "Usage:\r\n  entities → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "entitymenug",
+      "description": "Sets the entity menu grouping type.",
+      "help": "Usage: entitymenug <0:2>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "entitysystemupdateorder:frame",
+      "description": "Lists the frame update order of entity systems.",
+      "help": "Usage:\r\n  entitysystemupdateorder:frame → IEnumerable<Type>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "entitysystemupdateorder:tick",
+      "description": "Lists the tick update order of entity systems.",
+      "help": "Usage:\r\n  entitysystemupdateorder:tick → IEnumerable<Type>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "equipto",
+      "description": "Дать сущности другую указанную сущность.",
+      "help": "Использование: equipto <target> <itemUid/ProtoId> <bool-DeletePrevious> / equipto <target> <itemUid/ProtoId> <bool-DeletePrevious> <slot>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "erase",
+      "description": "Erase a player's entity if it exists and all their chat messages",
+      "help": "erase <Username of User Id>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "exec",
+      "description": "Исполняет скриптовый файл из записываемых пользовательских данных игры",
+      "help": "Использование: exec <fileName>\nКаждая строка в файле выполняется как одна команда, если только она не начинается со знака #",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "explain",
+      "description": "Explains the given expression, providing command descriptions and signatures. This only works for valid expressions, it can't explain commands that it fails to parse.",
+      "help": "Usage:\r\n  explain <expr (CommandRun)>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "explosion",
+      "description": "Поезд сделал бум.",
+      "help": "Использование: explosion [intensity] [slope] [maxIntensity] [x y] [mapId] [prototypeId]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "explosionui",
+      "description": "Открывает окно для удобного управления разрушением станции.",
+      "help": "Использование: explosionui",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "exponentbytecount",
+      "description": "Returns the number of bytes required to store the exponent.",
+      "help": "Usage:\r\n  <x (T)> → exponentbytecount → Int32\r\n  <x (IEnumerable<T>)> → exponentbytecount → IEnumerable<Int32>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "exponentshortestbitcount",
+      "description": "Returns the minimum number of bits to store the exponent.",
+      "help": "Usage:\r\n  <x (T)> → exponentshortestbitcount → Int32\r\n  <x (IEnumerable<T>)> → exponentshortestbitcount → IEnumerable<Int32>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "extremes",
+      "description": "Returns the two extreme ends of a list, interwoven.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → extremes → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "f",
+      "description": "Float constant.",
+      "help": "Usage:\r\n  f <value (Single)> → Single",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "faxui",
+      "description": "Открыть админ окно отправки факсов",
+      "help": "Использование: faxui",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "fe",
+      "description": "e (2.71828...) as a float.",
+      "help": "Usage:\r\n  fe → Single",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "fepsilon",
+      "description": "The epsilon value for a float, exactly 1.4e-45.",
+      "help": "Usage:\r\n  fepsilon → Single",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "fill",
+      "description": "Заполнить консоль для отладки.",
+      "help": "Заполняет консоль всякой чепухой для отладки.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "fillgas",
+      "description": "Adds gas to all tiles in a grid.",
+      "help": "fillgas <GridEid> <Gas> <moles>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "first",
+      "description": "Returns the first entry of the given enumerable.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → first → T",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "fixgridatmos",
+      "description": "Makes every tile on a grid have a roundstart gas mix.",
+      "help": "fixgridatmos <grid Ids>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "fixrotations",
+      "description": "Sets the rotation of all occluders, low walls and windows to south.",
+      "help": "Usage: fixrotations <gridId> | fixrotations",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "floor",
+      "description": "Returns the floor of the input value (rounding toward zero).",
+      "help": "Usage:\r\n  <x (T)> → floor → T\r\n  <x (IEnumerable<T>)> → floor → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "follow",
+      "description": "Заставляет вас начать следовать за сущностью.",
+      "help": "Использование: follow [netEntity]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "forceghost",
+      "description": "Сделать игрока наблюдателем.",
+      "help": "Использование: forceghost <player>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "forcemap",
+      "description": "Принудительно запускает игру с указанной картой в следующем раунде.",
+      "help": "Использование: forcemap <ID карты>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "forcepreset",
+      "description": "Принудительно задаёт определённый игровой пресет для текущего лобби.",
+      "help": "Использование: forcepreset <пресет>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "forcesetannouncer",
+      "description": "Устанавливает озвучку ЦК на определённое количество раундов.",
+      "help": "Использование: forcesetannouncer <entityUid> <количество раундов>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "fpi",
+      "description": "pi (3.14159...) as a float.",
+      "help": "Usage:\r\n  fpi → Single",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ftau",
+      "description": "tau (6.28318...) as a float.",
+      "help": "Usage:\r\n  ftau → Single",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ftldisk",
+      "description": "Creates an FTL coordinates disk to sail to the map the given EntityID is/on",
+      "help": "ftldisk [EntityID]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "fuck",
+      "description": "Вызывает исключение",
+      "help": "Вызывает исключение",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "fuckrules",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "fullstatereset",
+      "description": "Сбрасывает всю информацию о состоянии сущности и запрашивает полное состояние у сервера.",
+      "help": "Использование: fullstatereset",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "gangpanel",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "gc",
+      "description": "Запускает GC (Garbage Collector, Сборка мусора)",
+      "help": "Использование: gc [поколение]\nИспользует GC.Collect() для запуска Сборки мусора.\nЕсли был предоставлен аргумент, то он спарсится как номер поколения GC и используется GC.Collect(int).\nИспользуйте команду 'gfc' для проведения сборки мусора, со сжатием 'кучи больших объектов' (LOH-compacting).",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "gc_mode",
+      "description": "Изменяет/отображает режим задержки GC",
+      "help": "Использование: gc_mode [тип]\nЕсли аргумент не был предоставлен, вернётся текущий режим задержки GC.\nЕсли аргумент был пропущен, он спарсится как GCLatencyMode и будет установлен как режим задержки GC.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "gcf",
+      "description": "Запускает GC, полную, со сжатием 'кучи больших объектов' (LOH-compacting) и всего.",
+      "help": "Использование: gcf\nВыполняет полный GC.Collect(2, GCCollectionMode.Forced, true, true) одновременно сжимая 'кучу больших объектов' LOH.\nСкорее всего, это приведёт к зависанию на сотни миллисекунд, имейте в виду.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "get-motd",
+      "description": "Показывает Сообщение дня.",
+      "help": "get-motd",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "getclipboard",
+      "description": "Получает системный буфер обмена",
+      "help": "Использование: Getclipboard",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "getcomponentregistration",
+      "description": "Получает информацию о регистрации компонента.",
+      "help": "Использование: getcomponentregistration <имя компонента>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "ghost",
+      "description": "Завязать с жизнью и стать призраком.",
+      "help": "Команда ghost превращает вас в призрака, а персонаж, которым вы играли, навсегда становится кататоником.\nОбратите внимание, что это действие необратимо, и вы не сможете вернуться в тело своего персонажа.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ghost_golobby",
+      "description": "Переключает кнопку призрака \"вернуться в лобби\" (ghost.go_lobby.enabled).",
+      "help": "ghost_golobby <true|false>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ghost_golobby_deathtime",
+      "description": "Задаёт задержку возврата в лобби в минутах (ghost.go_lobby.death_time). Укорачивает таймер у уже ждущих призраков.",
+      "help": "ghost_golobby_deathtime <минуты>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ghostkick",
+      "description": "Кикает игрока с сервера, как будто у него внезапно пропало соединение.",
+      "help": "Использование: ghostkick <Игрок> [Причина]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ghostroles",
+      "description": "Opens the ghost role request window.",
+      "help": "ghostroles",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "gmconnect",
+      "description": "Authenticate an existing launcher account, then connect with the GM client.",
+      "help": "gmconnect <launcher-account-name> <host:port> [public-key|-]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "godmode",
+      "description": "Makes your entity or another invulnerable to almost anything. May have irreversible changes.",
+      "help": "Usage: godmode / godmode <entityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "golobby",
+      "description": "Включает лобби и перезапускает раунд.",
+      "help": "Использование: golobby / golobby <preset>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "grant_connect_bypass",
+      "description": "Temporarily allow a user to bypass regular connection checks.",
+      "help": "Usage: grant_connect_bypass <user> [duration minutes]\nTemporarily grants a user the ability to bypass regular connections restrictions.\nThe bypass only applies to this game server and will expire after (by default) 1 hour.\nThey will be able to join regardless of whitelist, panic bunker, or player cap.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "grantallskills",
+      "description": "Выдаёт все навыки указанной сущности.",
+      "help": "Использование: grantallskills <entityuid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "grantskill",
+      "description": "Выдаёт указанные навыки указанной сущности.",
+      "help": "Использование: grantskill <entityuid> <skills>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "griddrag",
+      "description": "Позволяет пользователю с правами перемещать грид.",
+      "help": "Использование: griddrag",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "gridtc",
+      "description": "Получить количество плиток в гриде.",
+      "help": "Использование: gridtc <gridId>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "guidump",
+      "description": "Дамп дерева интерфейса в /guidump.txt в данные пользователя.",
+      "help": "Использование: guidump",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "hardquit",
+      "description": "Мгновенно убивает игровой клиент.",
+      "help": "Убивает игровой клиент мгновенно, не оставляя следов. Не говорит серверу пока.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "he",
+      "description": "e (2.71...) as a half.",
+      "help": "Usage:\r\n  he → Half",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "help",
+      "description": "Выводит общую справку или справку по определённой команде",
+      "help": "Использование: help [имя команды]\nЕсли имя команды не будет указано, будет выведена общая справка. Если имя команды будет указано, будет выведена справка по этой команде.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "hepsilon",
+      "description": "The epsilon value for a half, exactly 5.9604645E-08.",
+      "help": "Usage:\r\n  hepsilon → Half",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "hidemechanisms",
+      "description": "Reverts the effects of {$showMechanismsCommand}",
+      "help": "Usage: hidemechanisms",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "hpi",
+      "description": "pi (3.14...) as a half.",
+      "help": "Usage:\r\n  hpi → Half",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "htau",
+      "description": "tau (6.28...) as a half.",
+      "help": "Usage:\r\n  htau → Half",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "hub_advertise_now",
+      "description": "Немедленно разместить сервер в хабе",
+      "help": "Использование: hub_advertise_now",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "hungry",
+      "description": "вызвать голод",
+      "help": "устанавливает уровень сытости на Голодание",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "hypot",
+      "description": "Computes the hypotenuse of a triangle with the given sides A and B.",
+      "help": "Usage:\r\n  <x (T)> → hypot <y (T)> → T\r\n  <x (IEnumerable<T>)> → hypot <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "i",
+      "description": "Integer constant.",
+      "help": "Usage:\r\n  i <value (Int32)> → Int32",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "incmd",
+      "description": "Inserts an input command into the simulation",
+      "help": "incmd <KeyFunction> <KeyState> [wxPos] [wyPos]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "inventory:ensure",
+      "description": "Puts a given entity on the first piped entity that has a slot matching the given flag if none exists, passing through the UID of whatever is in the slot by the end.",
+      "help": "Usage:\r\n  <ents (IEnumerable<EntityUid>)> → inventory:ensure <itemEnt (EntityUid)> <slotFlag (SlotFlags)> → Nullable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "inventory:ensurespawn",
+      "description": "Spawns a given prototype on the first piped entity that has a slot matching the given flag if none exists, passing through the UID of whatever is in the slot by the end.",
+      "help": "Usage:\r\n  <ents (IEnumerable<EntityUid>)> → inventory:ensurespawn <itemEnt (EntProtoId)> <slotFlag (SlotFlags)> → Nullable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "inventory:forceput",
+      "description": "Puts a given entity on the first piped entity that has a slot matching the given flag, deleting any item previously in that slot.",
+      "help": "Usage:\r\n  <ents (IEnumerable<EntityUid>)> → inventory:forceput <itemEnt (EntityUid)> <slotFlag (SlotFlags)> → Nullable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "inventory:forcespawn",
+      "description": "Spawns a given prototype on the first piped entity that has a slot matching the given flag, deleting any item previously in that slot.",
+      "help": "Usage:\r\n  <ents (IEnumerable<EntityUid>)> → inventory:forcespawn <itemEnt (EntProtoId)> <slotFlag (SlotFlags)> → Nullable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "inventory:getflags",
+      "description": "Gets all entities in slots on the piped inventory entity matching a certain slot flag.",
+      "help": "Usage:\r\n  <ents (IEnumerable<EntityUid>)> → inventory:getflags <slotFlag (SlotFlags)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "inventory:getnamed",
+      "description": "Gets all entities in slots on the piped inventory entity matching a certain slot name.",
+      "help": "Usage:\r\n  <ents (IEnumerable<EntityUid>)> → inventory:getnamed <slotName (String)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "inventory:put",
+      "description": "Puts a given entity on the first piped entity that has a slot matching the given flag, unequiping any item previously in that slot.",
+      "help": "Usage:\r\n  <ents (IEnumerable<EntityUid>)> → inventory:put <itemEnt (EntityUid)> <slotFlag (SlotFlags)> → Nullable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "inventory:spawn",
+      "description": "Spawns a given prototype on the first piped entity that has a slot matching the given flag, unequiping any item previously in that slot.",
+      "help": "Usage:\r\n  <ents (IEnumerable<EntityUid>)> → inventory:spawn <itemEnt (EntProtoId)> <slotFlag (SlotFlags)> → Nullable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "inventory:tryput",
+      "description": "Tries to put a given entity on the first piped entity that has a slot matching the given flag, failing if any item is in currently in that slot.",
+      "help": "Usage:\r\n  <ents (IEnumerable<EntityUid>)> → inventory:tryput <itemEnt (EntityUid)> <slotFlag (SlotFlags)> → Nullable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "inventory:tryspawn",
+      "description": "Tries to spawn a given prototype on the first piped entity that has a slot matching the given flag, failing if any item is in currently in that slot.",
+      "help": "Usage:\r\n  <ents (IEnumerable<EntityUid>)> → inventory:tryspawn <itemEnt (EntProtoId)> <slotFlag (SlotFlags)> → Nullable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "invokeverb",
+      "description": "Вызывает verb с заданным именем на сущности, с сущностью игрока",
+      "help": "invokeverb <playerUid | \"self\"> <targetUid> <verbName | \"interaction\" | \"activation\" | \"alternative\">",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ioc:get",
+      "description": "Gets an instance of an IoC registration.",
+      "help": "Usage:\r\n  <t (Type)> → ioc:get → Object",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ioc:registered",
+      "description": "Returns all the types registered with IoCManager on the current thread (usually the game thread)",
+      "help": "Usage:\r\n  ioc:registered → IEnumerable<Type>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "iota",
+      "description": "Returns a list of numbers 1 to N.",
+      "help": "Usage:\r\n  <count (T)> → iota → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "isafk",
+      "description": "Проверяет, находится ли указанный игрок в AFK.",
+      "help": "Использование: isafk <имя игрока>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "iscanonical",
+      "description": "Returns whether the input is in canonical form.",
+      "help": "Usage:\r\n  <x (T)> → iscanonical → Boolean\r\n  <x (IEnumerable<T>)> → iscanonical → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "iscomplex",
+      "description": "Returns whether the input is a complex number (by value, not by type)",
+      "help": "Usage:\r\n  <x (T)> → iscomplex → Boolean\r\n  <x (IEnumerable<T>)> → iscomplex → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "isempty",
+      "description": "Returns true if the input is empty, otherwise false.",
+      "help": "The behaviour of this command can be inverted using the \"not\" prefix.\r\nUsage:\r\n  <input (T)> → [not] isempty → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "iseven",
+      "description": "Returns whether the input is even.\nNot a javascript package.",
+      "help": "Usage:\r\n  <x (T)> → iseven → Boolean\r\n  <x (IEnumerable<T>)> → iseven → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "isfinite",
+      "description": "Returns whether the input is finite.",
+      "help": "Usage:\r\n  <x (T)> → isfinite → Boolean\r\n  <x (IEnumerable<T>)> → isfinite → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "isimaginary",
+      "description": "Returns whether the input is purely imaginary (no real part).",
+      "help": "Usage:\r\n  <x (T)> → isimaginary → Boolean\r\n  <x (IEnumerable<T>)> → isimaginary → IEnumerable<Boolean>\r\n  <x (ICommonSession)> → isimaginary → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "isinfinite",
+      "description": "Returns whether the input is infinite.",
+      "help": "Usage:\r\n  <x (T)> → isinfinite → Boolean\r\n  <x (IEnumerable<T>)> → isinfinite → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "isinteger",
+      "description": "Returns whether the input is an integer (by value, not by type)",
+      "help": "Usage:\r\n  <x (T)> → isinteger → Boolean\r\n  <x (IEnumerable<T>)> → isinteger → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "isnan",
+      "description": "Returns whether the input is Not a Number (NaN).\nThis is a special floating point value, so this is by value, not by type.",
+      "help": "Usage:\r\n  <x (T)> → isnan → Boolean\r\n  <x (IEnumerable<T>)> → isnan → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "isnegative",
+      "description": "Returns whether the input is negative.",
+      "help": "Usage:\r\n  <x (T)> → isnegative → Boolean\r\n  <x (IEnumerable<T>)> → isnegative → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "isnull",
+      "description": "Returns true if the input is null, otherwise false.",
+      "help": "The behaviour of this command can be inverted using the \"not\" prefix.\r\nUsage:\r\n  <input (Object)> → [not] isnull → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "isodd",
+      "description": "Returns whether the input is odd.",
+      "help": "Usage:\r\n  <x (T)> → isodd → Boolean\r\n  <x (IEnumerable<T>)> → isodd → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ispositive",
+      "description": "Returns whether the input is positive.",
+      "help": "Usage:\r\n  <x (T)> → ispositive → Boolean\r\n  <x (IEnumerable<T>)> → ispositive → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "isreal",
+      "description": "Returns whether the input is purely real (no imaginary part).",
+      "help": "Usage:\r\n  <x (T)> → isreal → Boolean\r\n  <x (IEnumerable<T>)> → isreal → IEnumerable<Boolean>\r\n  <x (ICommonSession)> → isreal → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "issubnormal",
+      "description": "Returns whether the input is in sub-normal form.",
+      "help": "Usage:\r\n  <x (T)> → issubnormal → Boolean\r\n  <x (IEnumerable<T>)> → issubnormal → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "iszero",
+      "description": "Returns whether the input is zero.",
+      "help": "Usage:\r\n  <x (T)> → iszero → Boolean\r\n  <x (IEnumerable<T>)> → iszero → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "iterate",
+      "description": "Iterates the given function over the input N times, returning a list of results.\nThink of this like successively applying the function to a value, tracking all the intermediate values.",
+      "help": "Usage:\r\n  <value (T)> → iterate <block (Block<T,T>)> <times (Int32)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "jobboard:completeJob",
+      "description": "Завершает указанное задание на доске утилизаторских объявлений для станции.",
+      "help": "Usage:\r\n  <station (EntityUid)> → jobboard:completeJob <job (ProtoId<CargoBountyPrototype>)>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "jobs:adjust",
+      "description": "Изменяет количество слотов для указанной профессии.",
+      "help": "Usage:\r\n  <ref (JobSlotRef)> → jobs:adjust <by (Int32)> → JobSlotRef\r\n  <ref (IEnumerable<JobSlotRef>)> → jobs:adjust <by (Int32)> → IEnumerable<JobSlotRef>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "jobs:amount",
+      "description": "Отображает количество слотов для указанной профессии.",
+      "help": "Usage:\r\n  <ref (JobSlotRef)> → jobs:amount → Int32\r\n  <ref (IEnumerable<JobSlotRef>)> → jobs:amount → IEnumerable<Int32>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "jobs:isinfinite",
+      "description": "Отображает true, если указанная профессия бесконечна, иначе false.",
+      "help": "The behaviour of this command can be inverted using the \"not\" prefix.\r\nUsage:\r\n  <job (JobSlotRef)> → [not] jobs:isinfinite → Boolean\r\n  <jobs (IEnumerable<JobSlotRef>)> → [not] jobs:isinfinite → IEnumerable<Boolean>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "jobs:job",
+      "description": "Отображает информацию о конкретной профессии на станции.",
+      "help": "Usage:\r\n  <station (EntityUid)> → jobs:job <job (ProtoId<JobPrototype>)> → JobSlotRef\r\n  <stations (IEnumerable<EntityUid>)> → jobs:job <job (ProtoId<JobPrototype>)> → IEnumerable<JobSlotRef>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "jobs:jobs",
+      "description": "Отображает список всех профессий на станции.",
+      "help": "Usage:\r\n  <station (EntityUid)> → jobs:jobs → IEnumerable<JobSlotRef>\r\n  <stations (IEnumerable<EntityUid>)> → jobs:jobs → IEnumerable<JobSlotRef>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "jobs:set",
+      "description": "Устанавливает количество слотов для указанной профессии.",
+      "help": "Usage:\r\n  <ref (JobSlotRef)> → jobs:set <by (Int32)> → JobSlotRef\r\n  <ref (IEnumerable<JobSlotRef>)> → jobs:set <by (Int32)> → IEnumerable<JobSlotRef>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "jobwhitelistadd",
+      "description": "Позволяет игроку играть на должности из вайтлиста.",
+      "help": "Использование: jobwhitelistadd <username> <job>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "jobwhitelistget",
+      "description": "Даёт список всех должностей, в вайтлистах на которые игрок состоит.",
+      "help": "Использование: jobwhitelistget <username>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "jobwhitelistremove",
+      "description": "Отнимает право игрока играть на должности из вайтлиста.",
+      "help": "Использование: jobwhitelistremove <username> <job>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "join",
+      "description": "Joins two sequences together into one sequence.",
+      "help": "Usage:\r\n  <x (String)> → join <y (String)> → String\r\n  <x (IEnumerable<T>)> → join <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "joingame",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "keyinfo",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "kick",
+      "description": "Кикает подключённого игрока с сервера, отключая его от сети.",
+      "help": "Использование: kick <PlayerIndex> [<Причина>]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "kicknonwhitelisted",
+      "description": "Кикнуть всех игроков не в белом списке с сервера.",
+      "help": "Использование: kicknonwhitelisted",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "language:add",
+      "description": "Добавляет новый язык к выбранной сущности. Последние два аргумента указывают, будет ли язык выговариваемым/понимаемым. Пример: 'self language:add \"Canilunzt\" true true'",
+      "help": "Usage:\r\n  <input (EntityUid)> → language:add <language (ProtoId<LanguagePrototype>)> [canSpeak (Boolean)] [canUnderstand (Boolean)] → EntityUid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "language:lsspoken",
+      "description": "Показывает все выговариваемые языки сущности. Пример: 'self language:lsspoken'",
+      "help": "Usage:\r\n  <input (EntityUid)> → language:lsspoken → IEnumerable<ProtoId<LanguagePrototype>>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "language:lsunderstood",
+      "description": "Показывает все понимаемые языки сущности. Пример: 'self language:lssunderstood'",
+      "help": "Usage:\r\n  <input (EntityUid)> → language:lsunderstood → IEnumerable<ProtoId<LanguagePrototype>>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "language:rm",
+      "description": "Удаляет язык у выбранной сущности. Работает аналогично language:add. Пример: 'self language:rm \"TauCetiBasic\" true true'.",
+      "help": "Usage:\r\n  <input (EntityUid)> → language:rm <language (ProtoId<LanguagePrototype>)> [removeSpeak (Boolean)] [removeUnderstand (Boolean)] → EntityUid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "languagelist",
+      "description": "Показывает языки, на которых ваша текущая сущность может говорить в данный момент.",
+      "help": "Использование: languagelist",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "languageselect",
+      "description": "Выбирает текущий язык общения вашей сущности. Можно указать название языка или его номер в списке.",
+      "help": "Использование: languageselect <language id>. Пример: languageselect 1. Пример: languageselect TauCetiBasic",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "launchemergencyshuttle",
+      "description": "Досрочно запускает аварийный шаттл, если это возможно.",
+      "help": "Использование: launchemergencyshuttle",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "laws:get",
+      "description": "Отображает все законы для указанной сущности.",
+      "help": "Usage:\r\n  <lawbound (EntityUid)> → laws:get → IEnumerable<String>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "laws:list",
+      "description": "Отображает список всех сущностей, связанных с законами.",
+      "help": "Usage:\r\n  laws:list → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ldrsc",
+      "description": "Предварительно кэширует ресурс.",
+      "help": "Использование: ldrsc <path> <type>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "lightlevel",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "linkbluespacelocker",
+      "description": "Links an entity, the target, to another as a bluespace locker target.",
+      "help": "Usage: linkbluespacelocker <two-way link> <origin storage uid> <target storage uid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "list",
+      "description": "Выводит список доступных команд с опциональным поисковым фильтром",
+      "help": "Использование: list [фильтр]\nВыводит список всех доступных команд. Если был предоставлен аргумент, он будет использоваться для фильтрации команд по имени.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "listgamemaps",
+      "description": "Показывает список игровых карт, которые можно использовать с loadgamemap.",
+      "help": "Использование: listgamemaps",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "listgamerules",
+      "description": "",
+      "help": "listgamerules - Список всех правил игры, которые были добавлены в раунд на данный момент.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "listgases",
+      "description": "Prints a list of gases and their indices.",
+      "help": "listgases",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "listlavaland",
+      "description": "Logs a list of all active lavaland maps into the console.",
+      "help": "",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "listplayers",
+      "description": "Перечисляет всех игроков, подключённых в данный момент.",
+      "help": "Использование: listplayers",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "listroles",
+      "description": "Вывести список всех доступных ролей.",
+      "help": "Использование: listroles",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "listskills",
+      "description": "Выдаёт список всех навыков у указанной сущности.",
+      "help": "Использование: listskills <entityuid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "listverbs",
+      "description": "Перечисляет все verbs, которые игрок может использовать на данной сущности.",
+      "help": "listverbs <playerUid | \"self\"> <targetUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "listvotes",
+      "description": "Перечисляет активные голосования",
+      "help": "Использование: listvotes",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "loadacts",
+      "description": "Loads action toolbar assignments from a user-file.",
+      "help": "Usage: loadacts <user resource path>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "loadgamemap",
+      "description": "Загружает указанную игровую карту в заданных координатах.",
+      "help": "loadgamemap <mapid> <gamemap> [<x> <y> [<имя>]]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "loadgrid",
+      "description": "Загружает грид из файла на существующую карту.",
+      "help": "Использование: loadgrid <MapID> <Путь> [x y] [вращение] [storeUids]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "loading_top",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "loadmap",
+      "description": "Загружает карту с диска в игру.",
+      "help": "Использование: loadmap <MapID> <Путь> [x] [y] [вращение] [consistentUids]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "loadprototype",
+      "description": "Load a prototype file into the server.",
+      "help": "loadprototype",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "loc",
+      "description": "Выводит абсолютное местоположение сущности игрока в консоль.",
+      "help": "Использование: loc",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "loc:loc",
+      "description": "Gets a localization string, returning the unlocalized string if unable.",
+      "help": "Usage:\r\n  <str (String)> → loc:loc → String",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "loc:tryloc",
+      "description": "Tries to get a localization string, returning null if unable.",
+      "help": "Usage:\r\n  <str (String)> → loc:tryloc → String",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "localdelete",
+      "description": "Удаляет сущность. В отличие от обычной команды delete, эта команда работает на стороне клиента (CLIENT-SIDE). Если сущность не является клиентской, это, скорее всего, приведёт к ошибкам.",
+      "help": "Использование: localdelete <Entity UID>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "localization_set_culture",
+      "description": "Set DefaultCulture for the client LocalizationManager.",
+      "help": "Usage: localization_set_culture <cultureName>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "lockeyes",
+      "description": "Предотвращает дальнейшее вращение глаз.",
+      "help": "Использование: lockeyes <true/false>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "loglevel",
+      "description": "Изменяет уровень логирования для предоставленного sawmill.",
+      "help": "Использование: loglevel <sawmill> <level>\nsawmill: Метка, которая префиксирует сообщения логов. Именно для него вы устанавливаете уровень.\nlevel: Уровень логирования. Должно соответствовать одному из значений перечисления LogLevel.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "looc",
+      "description": "Send Local Out Of Character chat messages.",
+      "help": "looc <text>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ls:here",
+      "description": "Lists the contents of the current directory.",
+      "help": "Usage:\r\n  ls:here → IEnumerable<ResPath>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "ls:in",
+      "description": "Lists the contents of the given relative or absolute path.",
+      "help": "Usage:\r\n  ls:in <in (ResPath)> → IEnumerable<ResPath>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "lsasm",
+      "description": "Выводит список загруженных сборок по контексту загрузки",
+      "help": "Использование: lsasm",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "lsgrid",
+      "description": "Перечисляет гриды.",
+      "help": "Использование: lsgrid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "lsmap",
+      "description": "Перечисляет карты.",
+      "help": "Использование: lsmap",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "lsmonitor",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "lsobjectives",
+      "description": "Выводит список всех целей сознания игрока.",
+      "help": "Использование: lsobjectives <username>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "makeghostrole",
+      "description": "Turns an entity into a ghost role.",
+      "help": "Usage: makeghostrole <entity uid> <name> <description> [<rules>]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "makeghostroleraffled",
+      "description": "Turns an entity into a raffled ghost role.",
+      "help": "Usage: makeghostroleraffled <entity uid> <name> <description> (<settings prototype> | <initial duration> <extend by> <max duration>) [<rules>]\nDurations are in seconds.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "makesentient",
+      "description": "Делает объект разумным (дает игрокам способность управления).",
+      "help": "Использование: makesentient <entityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "map",
+      "description": "Maps the input over the given block.",
+      "help": "Usage:\r\n  <value (IEnumerable<TIn>)> → map <block (Block<TIn,TOut>)> → IEnumerable<TOut>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "mapinit",
+      "description": "Запускает инициализацию карты на карте.",
+      "help": "Использование: mapinit <mapID>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "mapping",
+      "description": "Создаёт или загружает карту и телепортирует вас на неё.",
+      "help": "Использование: mapping [MapID] [Path] [Grid]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "mappingclientsidesetup",
+      "description": "Настраивает управление освещением и другие параметры на стороне клиента. Отправляется клиенту через 'mapping'.",
+      "help": "Использование: mappingclientsidesetup",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "mappinglavaland",
+      "description": "Loads lavaland world on a new map. Be careful, this can cause freezes on runtime!",
+      "help": "mappinglavaland <prototype id> <seed (optional)>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "mappos",
+      "description": "Returns an entity's coordinates relative to it's current map.",
+      "help": "Usage:\r\n  <ent (EntityUid)> → mappos → EntityCoordinates\r\n  <input (IEnumerable<EntityUid>)> → mappos → IEnumerable<EntityCoordinates>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "marked",
+      "description": "Отображает значение $marked как List<EntityUid>.",
+      "help": "Usage:\r\n  marked → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "max",
+      "description": "Returns the maximum of two values.",
+      "help": "Usage:\r\n  <x (T)> → max <y (T)> → T\r\n  <x (IEnumerable<T>)> → max <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "me",
+      "description": "Выполняет действие.",
+      "help": "Использование: me <text>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "mem",
+      "description": "Выводит информацию об управляемой памяти",
+      "help": "Использование: mem",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "menuvis",
+      "description": "Set restrictions about what entities to show on the entity context menu.",
+      "help": "Usage: {Command} [NoFoV] [InContainer] [Invisible] [All]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "merge_grids",
+      "description": "Combines 2 grids into 1 grid",
+      "help": "merge_grids <gridUid1> <gridUid2> <offsetX> <offsetY> [angle]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "midipanic",
+      "description": "Выключает каждую ноту для активных MIDI-рендереров.",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "min",
+      "description": "Returns the minimum of two values.",
+      "help": "Usage:\r\n  <x (T)> → min <y (T)> → T\r\n  <x (IEnumerable<T>)> → min <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "mind:control",
+      "description": "Берёт контроль над сущностью от имени заданного игрока.",
+      "help": "Usage:\r\n  <target (EntityUid)> → mind:control <player (ICommonSession)> → EntityUid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "mind:get",
+      "description": "Извлекает разум из сущности, если он есть.",
+      "help": "Usage:\r\n  <session (ICommonSession)> → mind:get → MindComponent\r\n  <ent (EntityUid)> → mind:get → MindComponent",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "mindinfo",
+      "description": "Показывает информацию о разуме указанного игрока.",
+      "help": "Использование: mindinfo <ID сессии>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "monitor",
+      "description": "Переключение отладочного монитора в меню F3.",
+      "help": "Использование: monitor <name>\nВозможные мониторы: Fps, Coords, Net, Time, Frames, Memory, Clyde, Input, Bandwidth, Prof, System, Version\nВы также можете использовать специальные значения \"-all\" и \"+all\", чтобы соответственно скрыть или показать все мониторы.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "monitorinfo",
+      "description": "Информация о мониторах",
+      "help": "Использование: monitorinfo <id>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "more",
+      "description": "Prints the contents of $more, i.e. any extras that Toolshed didn't print from the last command.",
+      "help": "Usage:\r\n  more → Object",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "motd",
+      "description": "Позывает или устанавливает Сообщение дня.",
+      "help": "motd [ message... ]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "msg:chat",
+      "description": "Sends a chat message to the sessions of the input entities. Outputs entities that successfuly received a message.",
+      "help": "Usage:\r\n  <targets (IEnumerable<EntityUid>)> → msg:chat <message (String)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "msg:popup",
+      "description": "Displays a popup above the input entiites. Can specify to only be visible to the target.",
+      "help": "Usage:\r\n  <targets (IEnumerable<EntityUid>)> → msg:popup <popup (String)> <type (PopupType)> <recipientOnly (Boolean)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "msg:subtle",
+      "description": "Sends a combination of a popup and a message to the input entities. Behaves same as the Subtle Message admin verb. Outputs entities that successfuly received a message.",
+      "help": "Usage:\r\n  <targets (IEnumerable<EntityUid>)> → msg:subtle <popup (String)> <message (String)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "msg:tippy",
+      "description": "Sends a Tippy to the sessions of the input entities. All parameters must be specified. Outputs entities that successfuly received a tippy.",
+      "help": "Usage:\r\n  <targets (IEnumerable<EntityUid>)> → msg:tippy <message (String)> <prototype (EntProtoId)> <speakTime (Single)> <slideTime (Single)> <waddleInterval (Single)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "named",
+      "description": "Filters the input entities by their name, with the regex ^selector$.",
+      "help": "The behaviour of this command can be inverted using the \"not\" prefix.\r\nUsage:\r\n  <input (IEnumerable<EntityUid>)> → [not] named <regex (String)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "nearby",
+      "description": "Creates a new list of all entities nearby the inputs within the given range.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → nearby <range (Single)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "neg",
+      "description": "Negates the input.",
+      "help": "Usage:\r\n  <x (T)> → neg → T\r\n  <x (IEnumerable<T>)> → neg → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "net_draw_interp",
+      "description": "Включает отладочную отрисовку сетевой интерполяции.",
+      "help": "Использование: net_draw_interp <0|EntityUid>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "net_dumpstringtable",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "net_entityreport",
+      "description": "Переключает панель отчёта о сетевых сущностях.",
+      "help": "Использование: net_entityreport",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "net_graph",
+      "description": "Переключает панель статистики сети.",
+      "help": "Использование: net_graph",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "net_watchent",
+      "description": "Выводит в консоль все сетевые обновления для EntityId.",
+      "help": "Использование: net_watchent <0|EntityUid>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "netaudit",
+      "description": "Выводит информацию о безопасности NetMsg.",
+      "help": "Использование: netaudit",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "nodevis",
+      "description": "Переключает визуализацию группы узлов.",
+      "help": "Использование: nodevis",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "nodevisfilter",
+      "description": "Переключает отображение конкретной группы в nodevis.",
+      "help": "Использование: nodevisfilter [фильтр]\nПропустите фильтр, чтобы показать текущие скрытые группы",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "notify",
+      "description": "Send a notify client side.",
+      "help": "Usage: notify <message>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "npc",
+      "description": "Открывает окно отладки для NPC.",
+      "help": "Использование: npc",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "npcdomain",
+      "description": "Lists the domain of a particular HTN compound task",
+      "help": "npcdomain <htncompoundtask>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "nukearm",
+      "description": "Переключение таймера ядерной боеголовки. Вы можете самостоятельно установить таймер. Uid является необязательным.",
+      "help": "nukearm <timer> <uid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "nukechatmessages:usernames",
+      "description": "Delete all of the supplied usernames' chat messages posted during this round",
+      "help": "Usage:\r\n  nukechatmessages:usernames <usernamesCsv (String)>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "nukecodes",
+      "description": "Отправляет коды ядерного оружия на коммуникационные консоли станции.",
+      "help": "Использование: nukecodes <entityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "nullspace",
+      "description": "Sends a player into nullspace, a first person maze with something in it.",
+      "help": "Usage: nullspace [player] [clown delay in seconds]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "observe",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "oldhelp",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "ooc",
+      "description": "Отправляет OOC сообщение в чат.",
+      "help": "Использование: ooc <text>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "openahelp",
+      "description": "Opens AHelp channel for a given NetUserID, or your personal channel if none given.",
+      "help": "Usage: openahelp [<netuserid>]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "options",
+      "description": "Открывает меню опций, опционально с конкретно выбранной вкладкой.",
+      "help": "Использование: options [tab]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "or?",
+      "description": "If the input is null, uses the provided alternate value.",
+      "help": "Usage:\r\n  <value (T)> → or? <alternate (ValueRef<T>)> → T\r\n  <value (Nullable<T>)> → or? <alternate (ValueRef<T>)> → T",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "osay",
+      "description": "Forces another entity to try to send a message",
+      "help": "Usage: osay <uid> <type> <message>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "overrideplayername",
+      "description": "Изменяет имя, используемое при попытке подключения к серверу.",
+      "help": "Использование: overrideplayername <name>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "owoify",
+      "description": "For when you need everything to be cat. Uses OwOAccent's formatting on the name and description of an entity.",
+      "help": "owoify <id>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "paintloadurl",
+      "description": "Downloads an image and stretches it onto a paintable surface, such as a canvas.",
+      "help": "Usage: paintloadurl <entity uid> <http(s) url>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "panicbunker",
+      "description": "Переключает режим \"Бункер\", который включает более строгие ограничения на то, кто может подключаться к серверу.",
+      "help": "Использование: panicbunker",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "panicbunker_count_deadminned_admins",
+      "description": "Переключает, учитывать ли deadmin администраторов при автоматическом включении и выключении \"Бункер\".",
+      "help": "Использование: panicbunker_count_deadminned_admins",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "panicbunker_deny_vpn",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "panicbunker_disable_with_admins",
+      "description": "Переключает, будет ли \"Бункер\" выключаться при подключении администратора.",
+      "help": "Использование: panicbunker_disable_with_admins",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "panicbunker_enable_without_admins",
+      "description": "Переключает, будет ли \"Бункер\" включаться, когда последний администратор отключается.",
+      "help": "Использование: panicbunker_enable_without_admins",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "panicbunker_min_account_age",
+      "description": "Получает или задаёт минимальный возраст аккаунта в минутах, необходимый для подключения при включённом \"Бункере\".",
+      "help": "Использование: panicbunker_min_account_age <минуты>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "panicbunker_min_overall_minutes",
+      "description": "Получает или задаёт минимальное общее время игры в минутах, необходимое для подключения при включённом \"Бункере\".",
+      "help": "Использование: panicbunker_min_overall_minutes <минуты>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "panicbunker_show_reason",
+      "description": "Переключает, показывать ли подключающимся клиентам причину, по которой \"Бункер\" заблокировал их подключение.",
+      "help": "Использование: panicbunker_show_reason",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "pardon",
+      "description": "Снять чей-то бан.",
+      "help": "Использование: pardon <id бана>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "particlepanic",
+      "description": "Kills all active particle emitters and clears every live particle immediately.",
+      "help": "Usage: particlepanic",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "pathfinder",
+      "description": "Toggles visibility of pathfinding debuggers.",
+      "help": "Usage: pathfinder [options]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "pauseatmos",
+      "description": "Ставит или снимает с паузы симуляцию атмосферы для предоставленной сущности грида.",
+      "help": "Использование: pauseatmos <EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "paused",
+      "description": "Filters the input entities by whether or not they are paused.",
+      "help": "The behaviour of this command can be inverted using the \"not\" prefix.\r\nUsage:\r\n  <entities (IEnumerable<EntityUid>)> → [not] paused → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "pausemap",
+      "description": "Pauses a map, pausing all simulation processing on it.",
+      "help": "Usage: pausemap <map ID>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "permissions",
+      "description": "Открывает панель админ прав.",
+      "help": "Использование: permissions",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "persistencesave",
+      "description": "Saves server data to a persistence file to be loaded later.",
+      "help": "persistencesave [mapId] [filePath - default: game.map (CCVar) ]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "physics",
+      "description": "Показывает наложение отладочной физики. Аргумент определяет наложение.",
+      "help": "Использование: physics <aabbs / com / contactnormals / contactpoints / distance / joints / shapeinfo / shapes>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "physics:angular_velocity",
+      "description": "Returns the angular velocity of the given entities.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → physics:angular_velocity → IEnumerable<Single>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "physics:parent",
+      "description": "Returns the parent(s) of the input entities.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → physics:parent → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "physics:velocity",
+      "description": "Returns the velocity of the input entities.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → physics:velocity → IEnumerable<Single>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "pick",
+      "description": "Picks a random value from the input.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → pick → T",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "planet",
+      "description": "Конвертирует указанную карту в планету с определённым биомом.",
+      "help": "planet <mapid> <biome>.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "playanimation",
+      "description": "Plays animation on given entity.",
+      "help": "playanimation <entityUid> <animation>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "player:entity",
+      "description": "Returns the entities of the input sessions.",
+      "help": "Usage:\r\n  <sessions (IEnumerable<ICommonSession>)> → player:entity → IEnumerable<EntityUid>\r\n  <sessions (ICommonSession)> → player:entity → EntityUid\r\n  player:entity <sessions (ICommonSession)> → EntityUid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "player:imm",
+      "description": "Returns the session associated with the player given as argument.",
+      "help": "Usage:\r\n  player:imm <session (ICommonSession)> → ICommonSession",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "player:list",
+      "description": "Returns a list of all player sessions.",
+      "help": "Usage:\r\n  player:list → IEnumerable<ICommonSession>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "player:self",
+      "description": "Returns the current player session.",
+      "help": "Usage:\r\n  player:self → ICommonSession",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "playerpanel",
+      "description": "Отображает общую информацию и действия игрока",
+      "help": "Использование: playerpanel <name or user ID>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "playglobalsound",
+      "description": "Проигрывает глобальный звук для выбранного игрока или для каждого подключённого игрока, если не выбран конкретный.",
+      "help": "playglobalsound <path> [user 1] ... [user n]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "playtime_addoverall",
+      "description": "Добавляет указанное число минут к общему игровому времени игрока",
+      "help": "Использование: playtime_addoverall <user name> <minutes>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "playtime_addrole",
+      "description": "Добавляет указанное число минут к времени игрока на определённой роли",
+      "help": "Использование: playtime_addrole <user name> <role> <minutes>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "playtime_flush",
+      "description": "Записывает активные трекеры в хранение отслеживании игрового времени.",
+      "help": "Использование: playtime_flush [user name]\nЭто вызывает запись только во внутреннее хранилище, при это не записывая немедленно в БД.\nЕсли пользователь передан, то только этот пользователь будет обработан.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "playtime_getoverall",
+      "description": "Получить общее игровое время игрока в минутах",
+      "help": "Использование: playtime_getoverall <user name>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "playtime_getrole",
+      "description": "Получает все или один таймер роли от игрока",
+      "help": "Использование: playtime_getrole <user name> [role]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "playtime_save",
+      "description": "Сохранение игрового времени игрока в БД",
+      "help": "Использование: playtime_save <user name>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "polymorph",
+      "description": "Превращает указанную сущность в заданный прототип.",
+      "help": "Usage:\r\n  <input (EntityUid)> → polymorph <protoId (ProtoId<PolymorphPrototype>)> → Nullable<EntityUid>\r\n  <input (IEnumerable<EntityUid>)> → polymorph <protoId (ProtoId<PolymorphPrototype>)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "pos",
+      "description": "Returns an entity's coordinates.",
+      "help": "Usage:\r\n  <ent (EntityUid)> → pos → EntityCoordinates\r\n  <input (IEnumerable<EntityUid>)> → pos → IEnumerable<EntityCoordinates>\r\n  pos → EntityCoordinates",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "pow",
+      "description": "Computes the power of its lefthand to its righthand. x^y.",
+      "help": "Usage:\r\n  <x (T)> → pow <y (T)> → T\r\n  <x (IEnumerable<T>)> → pow <y (IEnumerable<T>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "power_validate",
+      "description": "Validate power network state integrity",
+      "help": "Usage: power_validate",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "powerstat",
+      "description": "Показывает статистику электропитания.",
+      "help": "Использование: powerstat",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "profsnap",
+      "description": "Сделать снимок профилирования.",
+      "help": "Использование: profsnap",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "promotehost",
+      "description": "Выдает клиенту временные полные права хоста-администратора. Используйте это для начальной настройки администраторов.",
+      "help": "Использование: promotehost <игрок>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "prototyped",
+      "description": "Filters the input entities by their prototype.",
+      "help": "The behaviour of this command can be inverted using the \"not\" prefix.\r\nUsage:\r\n  <input (IEnumerable<EntityUid>)> → [not] prototyped <prototype (EntProtoId)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "pulseanomaly",
+      "description": "Вызывает импульс аномалии",
+      "help": "pulseanomaly <uid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "pvs_override_info",
+      "description": "Prints information about any PVS overrides associated with an entity.",
+      "help": "pvs_override_info",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "querymappaused",
+      "description": "Check whether a map is paused or not.",
+      "help": "Usage: querymappaused <map ID>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "quickinspect",
+      "description": "Установить имя компонента, который откроется при наведении курсора на игрока и нажатии на клавишу \"Изучить серверный/клиентский компонент\".",
+      "help": "Использование: quickinspect <имя компонента>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "quit",
+      "description": "Корректное завершение работы клиента игры.",
+      "help": "Правильно завершает работу игрового клиента, уведомляя об этом подключённый сервер и т.д.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "readmin",
+      "description": "Повторно выдает вам права администратора, если ранее вы их сняли.",
+      "help": "Использование: readmin",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "readyall",
+      "description": "Переключает всех игроков в лобби в \"Готов\", кроме наблюдателей.",
+      "help": "Использование: readyall [bool]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "realtime",
+      "description": "The current realtime since startup (a TimeSpan)",
+      "help": "Usage:\r\n  realtime → TimeSpan",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "recallshuttle",
+      "description": "Отзывает аварийный шаттл.",
+      "help": "Использование: recallshuttle",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "reduce",
+      "description": "Given a block to use as a reducer, turns a sequence into a single value.\nThe left hand side of the block is implied, and the right hand is stored in $value.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → reduce <reducer (Block)> → T",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rejuvenate",
+      "description": "Восстанавливает указанную сущность: здоровье, статус и т.д.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → rejuvenate → IEnumerable<EntityUid>\r\n  rejuvenate",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "reloadtiletextures",
+      "description": "Reloads the tile texture atlas to allow hot reloading tile sprites.",
+      "help": "Usage: reloadtiletextures",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "removeextracomponents",
+      "description": "Удаляет все компоненты у всех сущностей с указанным id, если этих компонентов нет в их прототипе.\\nЕсли id не указан, применяется ко всем сущностям.",
+      "help": "removeextracomponents / removeextracomponents <entityId>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "removegas",
+      "description": "Removes an amount of gases.",
+      "help": "removegas <X> <Y> <GridId> <amount> <ratio>\nIf <ratio> is true, amount will be treated as the ratio of gas to be removed.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "removehand",
+      "description": "Removes a hand from your entity.",
+      "help": "Usage: removehand",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "removeview",
+      "description": "Позволяет отписаться от просмотра сущности в целях отладки.",
+      "help": "Использование: removeview <entityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rename",
+      "description": "Переименовывает сущность и её клонированные записи, ID-карты и КПК.",
+      "help": "rename <username|EntityUid> <Новое имя персонажа>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rep",
+      "description": "Repeats the input value N times to form a sequence.",
+      "help": "Usage:\r\n  <value (T)> → rep <amount (Int32)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "replace",
+      "description": "Replaces the input entities with the given prototype, preserving position and rotation (but nothing else)",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → replace <prototype (EntProtoId)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "replay_load",
+      "description": "Загрузить и начать повтор.",
+      "help": "replay_load <папка повтора>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "replay_pause",
+      "description": "Поставить повтор на паузу.",
+      "help": "replay_pause",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "replay_play",
+      "description": "Возобновить воспроизведение повтора.",
+      "help": "replay_play",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "replay_recording_start",
+      "description": "Начинает запись повтора, опционально с временным лимитом.",
+      "help": "Использование: replay_recording_start [имя] [перезаписать] [временной лимит]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "replay_recording_stats",
+      "description": "Отображает информацию о текущей записи повтора.",
+      "help": "Использование: replay_recording_stats",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "replay_recording_stop",
+      "description": "Останавливает запись повтора.",
+      "help": "Использование: replay_recording_stop",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "replay_set_time",
+      "description": "Перемотать вперёд или назад к определённому моменту времени.",
+      "help": "replay_set <тик или время>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "replay_skip",
+      "description": "Перемотать вперёд или назад.",
+      "help": "replay_skip <кол-во тиков или timespan>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "replay_stop",
+      "description": "Остановить и выгрузить повтор.",
+      "help": "replay_stop",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "replay_toggle",
+      "description": "Переключить паузу повтора.",
+      "help": "replay_toggle",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "replay_toggle_screenshot_mode",
+      "description": "Toggles screenshot mode for replays, hiding the replay control widget.",
+      "help": "replay_toggle_screenshot_mode",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "replay_toggleui",
+      "description": "Переключение пользовательского интерфейса управления воспроизведением.",
+      "help": "cmd-replay-toggleui-help",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "resave",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "resetallents",
+      "description": "Сбрасывает все сущности до последнего полученного от сервера состояния. Это затрагивает только сущности, которые не были удалены в null-space.",
+      "help": "Использование: resetallents",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "resetent",
+      "description": "Сбрасывает сущность до последнего полученного от сервера состояния. Это также сбросит сущности, которые были удалены в null-space.",
+      "help": "Использование: resetent <Entity UID>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "respawn",
+      "description": "Respawns a player, kicking them back to the lobby.",
+      "help": "respawn [player or UserId]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "restartround",
+      "description": "Ends the current round and starts the countdown for the next lobby.",
+      "help": "Usage: restartround",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "restartroundnow",
+      "description": "Moves the server from PostRound to a new PreRoundLobby.",
+      "help": "Usage: restartroundnow",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "revokeskill",
+      "description": "Убирает указанные навыки у указанной сущности.",
+      "help": "Использование: revokeskill <entityuid> <skills>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rldloc",
+      "description": "Перезагружает локализацию (клиент и сервер).",
+      "help": "Использование: rldloc",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "rldrsc",
+      "description": "Перезагружает ресурсы.",
+      "help": "Использование: rldrsc <path> <type>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "rldshader",
+      "description": "Перезагружает все шейдеры.",
+      "help": "Использование: rldshader",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "rmaction",
+      "description": "Удаляет действие у сущности.",
+      "help": "rmaction <EntityUid> <ActionUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rmbodypart",
+      "description": "Removes a given entity from it's containing body, if any.",
+      "help": "Usage: rmbodypart <uid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rmcomp",
+      "description": "Удаляет компонент у сущности.",
+      "help": "Использование: rmcomp <uid> <имя компонента>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rmcompc",
+      "description": "Удаляет компонент у сущности на клиенте.",
+      "help": "Использование: rmcompc <uid> <имя компонента>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "rmdecal",
+      "description": "removes a decal",
+      "help": "rmdecal <uid> <gridId>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rmgrid",
+      "description": "Удаляет грид с карты. Вы не можете удалить стандартный грид.",
+      "help": "Использование: rmgrid <gridId>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rmmap",
+      "description": "Удаляет карту из мира. Вы не можете удалить nullspace.",
+      "help": "Использование: rmmap <mapId>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rmmechanism",
+      "description": "Removes a given entity from it's containing bodypart, if any.",
+      "help": "Usage: rmmechanism <uid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rmobjective",
+      "description": "Убирает цель с разума игрока.",
+      "help": "rmobjective <username> <index>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rmrole",
+      "description": "Удаляет роль из разума игрока.",
+      "help": "Использование: rmrole <ID сессии> <Тип роли>\nТип роли — это фактическое имя типа C#.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rmstorage",
+      "description": "Removes a given entity from it's containing storage, if any.",
+      "help": "Usage: rmstorage <uid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rng:from",
+      "description": "Returns a number between the argument (inclusive) and the input (exclusive))",
+      "help": "Usage:\r\n  <to (Int32)> → rng:from <from (Int32)> → Int32\r\n  <to (Single)> → rng:from <from (Single)> → Single",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rng:prob",
+      "description": "Returns a boolean based on the input probability/chance (from 0 to 1)",
+      "help": "Usage:\r\n  <prob (Single)> → rng:prob → Boolean",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rng:to",
+      "description": "Returns a number between the input (inclusive) and the argument (exclusive).",
+      "help": "Usage:\r\n  <from (Int32)> → rng:to <to (Int32)> → Int32\r\n  <from (Single)> → rng:to <to (Single)> → Single",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "roleban",
+      "description": "Запрещает пользователю играть на роли",
+      "help": "Использование: roleban <name or user ID> <job> <reason> [продолжительность в минутах, не указывать или 0 для навсегда]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rolebanlist",
+      "description": "Список запретов ролей игрока",
+      "help": "Использование: <name or user ID> [include unbanned]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "roleunban",
+      "description": "Возвращает пользователю возможность играть на роли",
+      "help": "Использование: roleunban <role ban id>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "root",
+      "description": "Computes the Nth root of its input.",
+      "help": "Usage:\r\n  <x (T)> → root <y (Int32)> → T\r\n  <x (IEnumerable<T>)> → root <y (IEnumerable<Int32>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "rotateeyes",
+      "description": "Вращает глаза каждого игрока на указанное значение.",
+      "help": "rotateeyes <градусы (по умолчанию 0)>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "round",
+      "description": "Rounds the input value.",
+      "help": "Usage:\r\n  <x (T)> → round → T\r\n  <x (IEnumerable<T>)> → round → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "round2frac",
+      "description": "Rounds the input value to the specified number of fractional digits.",
+      "help": "Usage:\r\n  <x (T)> → round2frac <frac (Int32)> → T\r\n  <x (IEnumerable<T>)> → round2frac <frac (Int32)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "runverbas",
+      "description": "Отправляет всплывающее сообщение над указанными сущностями от имени заданного игрока.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → runverbas <runner (EntityUid)> <verb (String)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "s",
+      "description": "String constant.",
+      "help": "Usage:\r\n  s <value (String)> → String",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "salvageruler",
+      "description": "Измеряет сетки на этой карте для получения общего AABB мира. Используется для определения границ зоны обломков.",
+      "help": "Использование: salvageruler",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "saturateto",
+      "description": "Converts from the input numeric type to the target, saturating if the value is out of range.\nFor example, converting 382 to a byte would saturate to 255 (the maximum value of a byte).",
+      "help": "Usage:\r\n  <x (T)> → saturateto → TOut\r\n  <x (IEnumerable<T>)> → saturateto → IEnumerable<TOut>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "saveconfig",
+      "description": "Сохраняет конфигурацию клиента в файл конфигурации.",
+      "help": "Использование: saveconfig",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "savegrid",
+      "description": "Сериализует грид на диск.",
+      "help": "Использование: savegrid <gridID> <Path>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "savemap",
+      "description": "Сериализует карту на диск. Не будет сохранять карту после инициализации, если это не будет сделано принудительно.",
+      "help": "Использование: savemap <MapID> <Путь> [принудительно]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "say",
+      "description": "Отправляет сообщения в локальный чат или на указанный радиоканал.",
+      "help": "Использование: say <text>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "saylang",
+      "description": "Отправляет сообщение на выбранном языке. Для выбора языка можно использовать его название или номер в списке языков.",
+      "help": "Использование: saylang <language id> <message>. Пример: saylang TauCetiBasic \"Hello World!\". Пример: saylang 1 \"Привет Мир!\"",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "scale:get",
+      "description": "Получает текущий масштаб спрайта сущности, установленный ScaleVisualsComponent. Не включает изменения SpriteComponent.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → scale:get → IEnumerable<Vector2>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "scale:multiply",
+      "description": "Умножает масштаб спрайта сущности на заданный коэффициент (без изменения физической модели).",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → scale:multiply <factor (Single)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "scale:multiplyvector",
+      "description": "Умножает масштаб спрайта сущности на заданный 2D вектор (без изменения физической модели).",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → scale:multiplyvector <factor (Vector2)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "scale:multiplywithfixture",
+      "description": "Умножает масштаб спрайта сущности на коэффициент, включая физическую модель.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → scale:multiplywithfixture <factor (Single)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "scale:set",
+      "description": "Устанавливает масштаб спрайта сущности (не меняя её физические параметры).",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → scale:set <scale (Vector2)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "scene",
+      "description": "Немедленно сменяет UI сцены/состояния.",
+      "help": "Использование: scene <className>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "scsi",
+      "description": "Открывает интерактивную консоль C# на сервере.",
+      "help": "Использование: scsi",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "search",
+      "description": "Searches through the input for the provided value.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → search <term (String)> → IEnumerable<FormattedMessage>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "select",
+      "description": "Selects N objects or N% of objects from the input.\nOne can additionally invert this command with not to make it select everything except N objects instead.",
+      "help": "The behaviour of this command can be inverted using the \"not\" prefix.\r\nUsage:\r\n  <enumerable (IEnumerable<TR>)> → [not] select <quantity (Quantity)> → IEnumerable<TR>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "self",
+      "description": "Returns the current attached entity.",
+      "help": "Usage:\r\n  self → EntityUid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sendgarbage",
+      "description": "Отправляет мусор на сервер.",
+      "help": "Сервер ответит 'нет ты'.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "sendstationgoal",
+      "description": "Отправляет выбранную цель станции на всех факсы способные её принять",
+      "help": "Использование: sendstationgoal <entityuid-станции> <id-цели>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "servertime",
+      "description": "The current server game time, or zero if we are the server (a TimeSpan)",
+      "help": "Usage:\r\n  servertime → TimeSpan",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "set-motd",
+      "description": "Устанавливает или очищает Сообщение дня.",
+      "help": "set-motd [ message... ]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setadminooc",
+      "description": "Устанавливает цвет ваших OOC-сообщений. Цвет должен быть в формате HEX, пример: setadminooc #c43b23",
+      "help": "Использование: setadminooc <color>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setalertlevel",
+      "description": "Изменяет уровень угрозы на станции, на сетке которой находится игрок.",
+      "help": "Использование: setalertlevel <level> [locked]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setambientlight",
+      "description": "Позволяет установить эмбиентое освещение для указанной карты, в формате SRGB.",
+      "help": "Использование: {$command} [mapid] [r g b a]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "setatmostemp",
+      "description": "Sets a grid's temperature (in kelvin).",
+      "help": "Usage: setatmostemp <GridId> <Temperature>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setbatterypercent",
+      "description": "Разряжает или заряжает батарею по uid сущности и проценту, например: forall with Battery do setbatterypercent $ID 0",
+      "help": "Использование: setbatterypercent <id> <процент>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setclipboard",
+      "description": "Устанавливает системный буфер обмена",
+      "help": "Использование: setclipboard <text>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "setdchat",
+      "description": "Позволяет включить или отключить чат мёртвых.",
+      "help": "Использование: setdchat ИЛИ setdchat [значение]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setgamepreset",
+      "description": "Установить игровой пресет для текущего раунда.",
+      "help": "setgamepreset <id> [количество раундов, по умолчанию 1]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setinputcontext",
+      "description": "Устанавливает активный контекст ввода.",
+      "help": "Использование: setinputcontext <context>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "setlooc",
+      "description": "",
+      "help": "Использование: setlooc ИЛИ setlooc [value]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setmapatmos",
+      "description": "Sets a map's atmosphere",
+      "help": "setmapatmos <mapid> <space> [<temperature> [moles...]]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setmind",
+      "description": "Перемещает разум в указанную сущность. Сущность должна иметь MindContainerComponent. По умолчанию это заставит разум, который в данный момент посещает другие сущности, вернуться в своё основное тело.",
+      "help": "Использование: setmind <entityUid> <username> [unvisit]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setmonitor",
+      "description": "Установить монитор",
+      "help": "Использование: setmonitor <id>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "setnutrit",
+      "description": "изменить сытость и жажду",
+      "help": "устанавливает голод или жажду на один из заданных порогов",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setooc",
+      "description": "Позволяет включить или выключить OOC.",
+      "help": "Использование: setooc ИЛИ setooc [value]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setoutfit",
+      "description": "Устанавливает наряд указанной сущности. Сущность должна иметь InventoryComponent",
+      "help": "Использование: setoutfit <entityUid> | setoutfit <entityUid> <outfitId>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setsolutioncapacity",
+      "description": "Set the capacity (maximum volume) of some solution.",
+      "help": "Usage: setsolutioncapacity <target> <solution> <new capacity>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setsolutiontemperature",
+      "description": "Set the temperature of some solution.",
+      "help": "Usage: setsolutiontemperature <target> <solution> <new temperature>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "setsolutionthermalenergy",
+      "description": "Set the thermal energy of some solution.",
+      "help": "Usage: setsolutionthermalenergy <target> <solution> <new thermal energy>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "settemp",
+      "description": "Sets a tile's temperature (in kelvin).",
+      "help": "Usage: settemp <X> <Y> <GridId> <Temperature>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sggcell",
+      "description": "Перечисляет сущности в ячейке сетки привязки.",
+      "help": "Использование: sggcell <gridID> <vector2i>\\nЭтот vector2i параметр в форме x<int>,y<int>.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "shortestbitlength",
+      "description": "Returns the minimum number of bits needed to represent the input value.",
+      "help": "Usage:\r\n  <x (T)> → shortestbitlength → Int32\r\n  <x (IEnumerable<T>)> → shortestbitlength → IEnumerable<Int32>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "showaccessreaders",
+      "description": "Переключает отображение прав доступа ридеров на карте",
+      "help": "Информация о наложении:\n-Disabled | Ридер доступа отключен\n+Unrestricted | У ридера доступа нет ограничений\n+Set [Index]: [Tag Name] | Тег в наборе доступа (для доступа требуются все теги из набора)\n+Key [StationUid]: [StationRecordKeyId] | Разрешенный StationRecordKey\n-Tag [Tag Name] | Тег, который запрещен (имеет приоритет над другими разрешениями)",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showalert",
+      "description": "Shows an alert for a player, defaulting to current player",
+      "help": "showalert <alertType> <severity, -1 if no severity> <name or userID, omit for current player>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "showambient",
+      "description": "Показывает все AmbientSoundComponents в области просмотра.",
+      "help": "Использование: showambient",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showangvel",
+      "description": "Show the angular velocity of all entities on the screen.",
+      "help": "Usage: showangvel",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showatmos",
+      "description": "Toggles seeing atmos debug overlay.",
+      "help": "Usage: showatmos",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "showaudio",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showbiome",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showchunkbb",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showemergencyshuttle",
+      "description": "Показывает ожидаемую позицию аварийного шаттла.",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showfluids",
+      "description": "Toggles seeing puddle debug overlay.",
+      "help": "Usage: showfluids",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "showghosts",
+      "description": "makes all of the currently present ghosts visible. Cannot be reversed.",
+      "help": "showghosts <visible>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "showgridnodes",
+      "description": "Показывает узлы для разделения сетки.",
+      "help": "Использование: showgridnodes",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showgunspread",
+      "description": "Показывает наложение разброса оружия для отладки.",
+      "help": "Использование: showgunspread",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showhealthbars",
+      "description": "Переключает полоску здоровья над существами.",
+      "help": "Использование: showhealthbars [<DamageContainerId>]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showhtn",
+      "description": "Показывает текущий статус HTN NPC.",
+      "help": "Использование: showhtn",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showislands",
+      "description": "Показывает текущие физические тела, задействованные в каждом physics island.",
+      "help": "Использование: showislands",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showmarkers",
+      "description": "Toggles visibility of markers such as spawn points.",
+      "help": "Usage: showmarkers",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showmechanisms",
+      "description": "Makes mechanisms visible, even when they shouldn't be.",
+      "help": "Usage: showmechanisms",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showmeleespread",
+      "description": "Показывает дальность и градус текущего оружия для отладки.",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showplayervelocity",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showpos",
+      "description": "Включает отрисовку для всех позиций сущностей в игре.",
+      "help": "Использование: showpos",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showradiation",
+      "description": "Переключить отображение лучей радиации, исходящих от радиационных источников",
+      "help": "Использование: showradiation",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "showrot",
+      "description": "Show the rotation of all entities on the screen.",
+      "help": "Usage: showrot",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showrules",
+      "description": "Открывает окно правил для указанного игрока.",
+      "help": "Использование: showrules <username> [seconds]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "showspritebb",
+      "description": "Переключить отображение границ спрайта",
+      "help": "Использование: showspritebb",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showsubfloor",
+      "description": "Makes entities below the floor always visible.",
+      "help": "Usage: showsubfloor",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showtime",
+      "description": "Показывает время сервера.",
+      "help": "Использование: showtime",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "showvalues",
+      "description": "Выгружает всю статистику для определённой категории в таблицу.",
+      "help": "showvalues <cargosell / lathesell / melee / itemsize>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "showvel",
+      "description": "Show the local velocity of all entites on the screen.",
+      "help": "Usage: showvel",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "showwallmounts",
+      "description": "Переключает отображение зоны взаимодействия с настенными вещами.",
+      "help": "Использование: showwallmounts",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "shutdown",
+      "description": "Корректно выключает сервер.",
+      "help": "Использование: shutdown",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "significandbitcount",
+      "description": "Returns the exact bit length of the significand.",
+      "help": "Usage:\r\n  <x (T)> → significandbitcount → Int32\r\n  <x (IEnumerable<T>)> → significandbitcount → IEnumerable<Int32>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "significandbytecount",
+      "description": "Returns the number of bytes required to store the significand.",
+      "help": "Usage:\r\n  <x (T)> → significandbytecount → Int32\r\n  <x (IEnumerable<T>)> → significandbytecount → IEnumerable<Int32>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sin",
+      "description": "Computes the sine of the input.",
+      "help": "Usage:\r\n  <x (T)> → sin → T\r\n  <x (IEnumerable<T>)> → sin → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sinpi",
+      "description": "Computes the sine of the input multiplied by pi.",
+      "help": "Usage:\r\n  <x (T)> → sinpi → T\r\n  <x (IEnumerable<T>)> → sinpi → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "solution:adjreagent",
+      "description": "Изменяет количество указанного реагента в сущности.",
+      "help": "Usage:\r\n  <input (SolutionRef)> → solution:adjreagent <proto (ProtoId<ReagentPrototype>)> <amount (Single)> → SolutionRef\r\n  <input (IEnumerable<SolutionRef>)> → solution:adjreagent <name (ProtoId<ReagentPrototype>)> <amount (Single)> → IEnumerable<SolutionRef>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "solution:get",
+      "description": "Извлекает указанное химическое вещество из сущности.",
+      "help": "Usage:\r\n  <input (EntityUid)> → solution:get <name (String)> → Nullable<SolutionRef>\r\n  <input (IEnumerable<EntityUid>)> → solution:get <name (String)> → IEnumerable<SolutionRef>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sort",
+      "description": "Sorts the input least to greatest.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → sort → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sortby",
+      "description": "Sorts the input least to greatest by the computed key.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → sortby <orderer (Block<T,TOrd>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sortdown",
+      "description": "Sorts the input greatest to least.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → sortdown → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sortdownby",
+      "description": "Sorts the input greatest to least by the computed key.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → sortdownby <orderer (Block<T,TOrd>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sortmapby",
+      "description": "Sorts the input least to greatest by the computed key, replacing the value with it's computed key afterward.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → sortmapby <orderer (Block<T,TOrd>)> → IEnumerable<TOrd>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sortmapdownby",
+      "description": "Sorts the input greatest to least by the computed key, replacing the value with it's computed key afterward.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → sortmapdownby <orderer (Block<T,TOrd>)> → IEnumerable<TOrd>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "spawn",
+      "description": "Создаёт сущность определённого типа.",
+      "help": "spawn <прототип> ИЛИ spawn <прототип> <относительная сущность ID> ИЛИ spawn <прототип> <x> <y>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "spawn:at",
+      "description": "Spawns an entity at the given coordinates.",
+      "help": "Usage:\r\n  <target (EntityCoordinates)> → spawn:at <proto (EntProtoId)> → EntityUid\r\n  <target (IEnumerable<EntityCoordinates>)> → spawn:at <proto (EntProtoId)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "spawn:attached",
+      "description": "Spawns an entity attached to the given entity, at (0 0) relative to it.",
+      "help": "Usage:\r\n  <target (EntityUid)> → spawn:attached <proto (EntProtoId)> → EntityUid\r\n  <target (IEnumerable<EntityUid>)> → spawn:attached <proto (EntProtoId)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "spawn:in",
+      "description": "Spawns an entity in the given container on the given entity, dropping it at its coordinates if it doesn't fit",
+      "help": "Usage:\r\n  <target (EntityUid)> → spawn:in <containerId (String)> <proto (EntProtoId)> → EntityUid\r\n  <target (IEnumerable<EntityUid>)> → spawn:in <containerId (String)> <proto (EntProtoId)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "spawn:on",
+      "description": "Spawns an entity on the given entity, at it's coordinates.",
+      "help": "Usage:\r\n  <target (EntityUid)> → spawn:on <proto (EntProtoId)> → EntityUid\r\n  <target (IEnumerable<EntityUid>)> → spawn:on <proto (EntProtoId)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "spawnentitylist",
+      "description": "Создаёт список сущностей вокруг вас.",
+      "help": "Использование: spawnentitylist <entityListPrototypeId>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "spin",
+      "description": "Заставляет сущность вращаться. Сущность по умолчанию является надклассом прикреплённого игрока.",
+      "help": "Использование: spin velocity [drag] [entityUid]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sqrt",
+      "description": "Computes the square root of its input.",
+      "help": "Usage:\r\n  <x (T)> → sqrt → T\r\n  <x (IEnumerable<T>)> → sqrt → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "startround",
+      "description": "Ends PreRoundLobby state and starts the round.",
+      "help": "Usage: startround",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "startsingularityengine",
+      "description": "Автоматически включает ускоритель частиц и излучатели контенментного поля.",
+      "help": "Использование: startsingularityengine",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stationevent:lsprob",
+      "description": "Показывает вероятность различных событий станции из всего пула.",
+      "help": "Usage:\r\n  stationevent:lsprob <eventSchedulerProto (EntProtoId)> → IEnumerable<ValueTuple<String,Single>>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stationevent:lsprobtheoretical",
+      "description": "Для прототипа BasicStationEventScheduler, количества игроков и времени раунда показывает вероятность событий на станции.",
+      "help": "Usage:\r\n  stationevent:lsprobtheoretical <eventSchedulerProto (EntProtoId)> <playerCount (Int32)> <time (Single)> → IEnumerable<ValueTuple<String,Single>>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stationevent:prob",
+      "description": "Отображает вероятность одного события станции из всего пула.",
+      "help": "Usage:\r\n  stationevent:prob <eventSchedulerProto (EntProtoId)> <eventId (String)> → Single",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stationevent:simulate",
+      "description": "Симулирует N раундов событий и выводит частоту каждого события.",
+      "help": "Usage:\r\n  stationevent:simulate <eventSchedulerProto (EntProtoId)> <rounds (Int32)> <playerCount (Int32)> <roundEndMean (Single)> <roundEndStdDev (Single)> → IEnumerable<ValueTuple<String,Single>>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stations:addgrid",
+      "description": "Добавляет грид к указанной станции.",
+      "help": "Usage:\r\n  <input (EntityUid)> → stations:addgrid <grid (EntityUid)>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stations:config",
+      "description": "Отображает конфигурацию для указанной станции, если она есть.",
+      "help": "Usage:\r\n  <input (EntityUid)> → stations:config → StationConfig\r\n  <input (IEnumerable<EntityUid>)> → stations:config → IEnumerable<StationConfig>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stations:get",
+      "description": "Отображает активную станцию, если она одна.",
+      "help": "Usage:\r\n  stations:get → EntityUid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stations:getowningstation",
+      "description": "Определяет станцию, которой принадлежит указанная сущность.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → stations:getowningstation → IEnumerable<Nullable<EntityUid>>\r\n  <input (EntityUid)> → stations:getowningstation → Nullable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stations:grids",
+      "description": "Отображает все гриды, связанные с указанной станцией.",
+      "help": "Usage:\r\n  <input (EntityUid)> → stations:grids → IEnumerable<EntityUid>\r\n  <input (IEnumerable<EntityUid>)> → stations:grids → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stations:largestgrid",
+      "description": "Отображает самый большой грид на указанной станции, если она есть.",
+      "help": "Usage:\r\n  <input (EntityUid)> → stations:largestgrid → Nullable<EntityUid>\r\n  <input (IEnumerable<EntityUid>)> → stations:largestgrid → IEnumerable<Nullable<EntityUid>>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stations:list",
+      "description": "Отображает список всех станций.",
+      "help": "Usage:\r\n  stations:list → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stations:rename",
+      "description": "Переименовывает указанную станцию.",
+      "help": "Usage:\r\n  <input (EntityUid)> → stations:rename <name (String)>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stations:rerollBounties",
+      "description": "Сбрасывает все текущие награды на станции и выбирает новые.",
+      "help": "Usage:\r\n  <input (EntityUid)> → stations:rerollBounties",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stations:rmgrid",
+      "description": "Удаляет грид из указанной станции.",
+      "help": "Usage:\r\n  <input (EntityUid)> → stations:rmgrid <grid (EntityUid)>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "statuseffect:add",
+      "description": "Adds time in seconds to a given status effect's duration, or creates one with a duration equal to time.",
+      "help": "Usage:\r\n  <input (EntityUid)> → statuseffect:add <status (EntProtoId)> <time (Single)> [delay (Single)] → Nullable<EntityUid>\r\n  <input (IEnumerable<EntityUid>)> → statuseffect:add <status (EntProtoId)> <time (Single)> [delay (Single)] → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "statuseffect:remove",
+      "description": "Removes a time from a given status effect by prototype. If time isn't set, removes the status effect.",
+      "help": "Usage:\r\n  <input (EntityUid)> → statuseffect:remove <status (EntProtoId)> [time (Single)] → Nullable<EntityUid>\r\n  <input (IEnumerable<EntityUid>)> → statuseffect:remove <status (EntProtoId)> [time (Single)] → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "statuseffect:set",
+      "description": "Sets the duration of a status effect to the inputted time in seconds. If time is 0, duration will be infinite.",
+      "help": "Usage:\r\n  <input (EntityUid)> → statuseffect:set <status (EntProtoId)> [time (Single)] [delay (Single)] → Nullable<EntityUid>\r\n  <input (IEnumerable<EntityUid>)> → statuseffect:set <status (EntProtoId)> [time (Single)] [delay (Single)] → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "statuseffect:update",
+      "description": "Sets the duration of a status effect to the higher of the inputted time or existing time. If time is 0, duration will be infinite.",
+      "help": "Usage:\r\n  <input (EntityUid)> → statuseffect:update <status (EntProtoId)> <time (Single)> [delay (Single)] → Nullable<EntityUid>\r\n  <input (IEnumerable<EntityUid>)> → statuseffect:update <status (EntProtoId)> <time (Single)> [delay (Single)] → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stealthmin",
+      "description": "Переключение видимости вас через adminwho.",
+      "help": "Использование: stealthmin\nИспользуйте stealthmin для переключения отображение вас в результате вывода команды adminwho.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stepnext",
+      "description": "Steps to the next float value, adding one to the significand with carry.",
+      "help": "Usage:\r\n  <x (T)> → stepnext → T\r\n  <x (IEnumerable<T>)> → stepnext → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stepprev",
+      "description": "Steps to the previous float value, subtracting one from the significand with carry.",
+      "help": "Usage:\r\n  <x (T)> → stepprev → T\r\n  <x (IEnumerable<T>)> → stepprev → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stopwatch",
+      "description": "Measures the execution time of the given expression.",
+      "help": "Usage:\r\n  stopwatch <expr (CommandRun)> → Object",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "storage:fasttake",
+      "description": "Takes the most recently placed item from the piped storage entity.",
+      "help": "Usage:\r\n  <storageEnts (IEnumerable<EntityUid>)> → storage:fasttake → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "storage:insert",
+      "description": "Inserts the piped entity into the given storage entity.",
+      "help": "Usage:\r\n  <entsToInsert (IEnumerable<EntityUid>)> → storage:insert <targetEnt (EntityUid)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "stripall",
+      "description": "Снимает всё из слотов и рук сущности",
+      "help": "Использование: stripall <EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "substepatmos",
+      "description": "Substeps the atmosphere simulation by a single atmostick for the provided grid entity. Implicitly pauses atmospherics simulation.",
+      "help": "Usage: substepatmos <EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sudo",
+      "description": "sudo make me a sandwich",
+      "help": "sudo <command>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "suicide",
+      "description": "Совершает самоубийство",
+      "help": "Команда самоубийства даёт вам возможность быстро выйти из раунда, оставаясь в образе персонажа.\nСпособы бывают разные, сначала вы попытаетесь использовать предмет, находящийся у вас в активной руке.\nЕсли это не удастся, то будет сделана попытка использовать предмет рядом с вами.\nНаконец, если ни один из вышеперечисленных способов не сработал, вы умрёте, прикусив язык.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "sum",
+      "description": "Computes the sum of the input.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → sum → T",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "supercriticalanomaly",
+      "description": "Целевая аномалия переходит в суперкритическое состояние",
+      "help": "supercriticalanomaly <uid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "svbind",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "synchronizedevicelists",
+      "description": "Синхронизирует списки устройств в компонентах устройств и их сетях",
+      "help": "",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "system_font_debug",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "szr_stats",
+      "description": "Сообщить статистику сериализатора.",
+      "help": "Использование: szr_stats",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "tag:add",
+      "description": "Добавляет тег к указанным сущностям.",
+      "help": "Usage:\r\n  <input (EntityUid)> → tag:add <tag (ProtoId<TagPrototype>)> → EntityUid\r\n  <input (IEnumerable<EntityUid>)> → tag:add <tag (ProtoId<TagPrototype>)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tag:addmany",
+      "description": "Добавляет список тегов к указанным сущностям.",
+      "help": "Usage:\r\n  <input (EntityUid)> → tag:addmany <tags (IEnumerable<ProtoId<TagPrototype>>)> → EntityUid\r\n  <input (IEnumerable<EntityUid>)> → tag:addmany <tags (IEnumerable<ProtoId<TagPrototype>>)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tag:list",
+      "description": "Отображает теги для указанных сущностей.",
+      "help": "Usage:\r\n  <ent (IEnumerable<EntityUid>)> → tag:list → IEnumerable<ProtoId<TagPrototype>>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tag:rm",
+      "description": "Удаляет тег с указанных сущностей.",
+      "help": "Usage:\r\n  <input (EntityUid)> → tag:rm <tag (ProtoId<TagPrototype>)> → EntityUid\r\n  <input (IEnumerable<EntityUid>)> → tag:rm <tag (ProtoId<TagPrototype>)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tag:rmmany",
+      "description": "Удаляет список тегов с указанных сущностей.",
+      "help": "Usage:\r\n  <input (EntityUid)> → tag:rmmany <tags (IEnumerable<ProtoId<TagPrototype>>)> → EntityUid\r\n  <input (IEnumerable<EntityUid>)> → tag:rmmany <tags (IEnumerable<ProtoId<TagPrototype>>)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tag:with",
+      "description": "Отображает только сущности с указанным тегом из переданного списка.",
+      "help": "Usage:\r\n  <entities (IEnumerable<EntityUid>)> → tag:with <tag (ProtoId<TagPrototype>)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "take",
+      "description": "Takes N values from the input sequence",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → take <amount (Int32)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tan",
+      "description": "Computes the tangent of the input.",
+      "help": "Usage:\r\n  <x (T)> → tan → T\r\n  <x (IEnumerable<T>)> → tan → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tanpi",
+      "description": "Computes the tangent of the input multiplied by pi.",
+      "help": "Usage:\r\n  <x (T)> → tanpi → T\r\n  <x (IEnumerable<T>)> → tanpi → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tee",
+      "description": "Tees the input into the given block, ignoring the block's result.\nThis essentially lets you have a branch in your code to do multiple operations on one value.",
+      "help": "Usage:\r\n  <value (IEnumerable<TIn>)> → tee <block (Block<TIn,TOut>)> → IEnumerable<TIn>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "testlog",
+      "description": "Записывает протокол тестов в sawmill.",
+      "help": "Использование: testlog <sawmill> <level> <message>\nsawmill: Метка, префиксируемая логированному сообщению.\nlevel: Уровень логирования. Должно соответствовать одному из значений перечисления LogLevel.\nmessage: Логируемое сообщение. Заключите в двойные кавычки, если хотите использовать пробелы.",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "testopenfile",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "textedit_debugoverlay",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "textedit_queuelinebreak",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "textedit_rebalance",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "textedit_ropeviz",
+      "description": "",
+      "help": "",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "thirsty",
+      "description": "вызвать жажду",
+      "help": "устанавливает уровень жажды на Засуха",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "throwscoreboard",
+      "description": "Показать окно результатов раунда для всех игроков, но не завершать раунд",
+      "help": "Использование: throwscoreboard",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tilepry",
+      "description": "Поднимает все плитки в радиусе вокруг пользователя.",
+      "help": "Использование: tilepry <радиус>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tilereplace",
+      "description": "Replaces one tile with another.",
+      "help": "Usage: tilereplace [<gridId>] <src> <dst>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tilewalls",
+      "description": "Puts an underplating tile below every wall on a grid.",
+      "help": "Usage: tilewalls <gridId> | tilewalls",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "timetransferpanel",
+      "description": "Открыть меню передачи времени",
+      "help": "",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tip",
+      "description": "Спавн случайного игрового совета.",
+      "help": "",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tippy",
+      "description": "Передать сообщение от имени клоуна Типпи.",
+      "help": "tippy <user | all> <сообщение> [прототип сущности | null] [время сообщения] [время появления] [интервал ковыляния]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "to",
+      "description": "Returns a list of numbers N to M.",
+      "help": "Usage:\r\n  <start (T)> → to <end (T)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "toggleautosave",
+      "description": "Toggles autosaving for a map.",
+      "help": "autosave <map> <path if enabling>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "toggledecals",
+      "description": "Переключает наложение декалей.",
+      "help": "Использование: toggledecals",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "toggledisallowlatejoin",
+      "description": "Разрешает или запрещает позднее подключение в раунд.",
+      "help": "Использование: toggledisallowlatejoin <disallow>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "togglefov",
+      "description": "Переключает поле зрения клиента.",
+      "help": "Использование: togglefov",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "toggleghostvisibility",
+      "description": "Переключает видимость призраков на клиенте.",
+      "help": "Использование: toggleghostvisibility [true/false]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "togglehardfov",
+      "description": "Включает жёсткое поле зрения клиента. (для отладки space-station-14#2353)",
+      "help": "Использование: togglehardfov",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "togglelight",
+      "description": "Переключает рендеринг света.",
+      "help": "Использование: togglelight",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "togglelightbuf",
+      "description": "Переключение рендеринга освещения. Сюда входят тени, но не поле зрения.",
+      "help": "Использование: togglelightbuf",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "togglelookup",
+      "description": "Показывает/скрывает границы списка сущностей с помощью наложения.",
+      "help": "Использование: togglelookup",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "toggleoutline",
+      "description": "Toggles outline drawing on entities.",
+      "help": "Usage: toggleoutline",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "toggleready",
+      "description": "Переключить статус готовности.",
+      "help": "Использование: toggleready <ready>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "toggleselfghost",
+      "description": "Переключает отображение собственного призрака.",
+      "help": "Использование: toggleselfghost",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "toggleshadows",
+      "description": "Переключение рендеринга теней.",
+      "help": "Использование: toggleshadows",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "tp",
+      "description": "Телепортирует игрока в любую точку в раунде.",
+      "help": "Использование: tp <x> <y> [<mapID>]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tp:coords",
+      "description": "Teleports the given entities to the target coordinates.",
+      "help": "Usage:\r\n  <teleporter (EntityUid)> → tp:coords <target (EntityCoordinates)> → EntityUid\r\n  <teleporters (IEnumerable<EntityUid>)> → tp:coords <target (EntityCoordinates)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tp:into",
+      "description": "Teleports the given entities \"into\" the target entity, attaching it at (0 0) relative to it.",
+      "help": "Usage:\r\n  <teleporter (EntityUid)> → tp:into <target (EntityUid)> → EntityUid\r\n  <teleporters (IEnumerable<EntityUid>)> → tp:into <target (EntityUid)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tp:to",
+      "description": "Teleports the given entities to the target entity.",
+      "help": "Usage:\r\n  <teleporter (EntityUid)> → tp:to <target (EntityUid)> → EntityUid\r\n  <teleporters (IEnumerable<EntityUid>)> → tp:to <target (EntityUid)> → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tpgrid",
+      "description": "Телепортирует грид в новое место.",
+      "help": "Использование: tpgrid <gridId> <X> <Y> [<MapId>]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tpto",
+      "description": "Телепортирует текущего игрока или указанных игроков/сущностей к местоположению первого игрока/сущности.",
+      "help": "Использование: tpto <имя пользователя|uid> [имя пользователя|NetEntity]...",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "transfer_test",
+      "description": "",
+      "help": "Usage: transfer_test <buffer count>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "translator:addlang",
+      "description": "Добавляет новый целевой язык у выбранного переводчика. Смотри language:add for details.",
+      "help": "Usage:\r\n  <input (EntityUid)> → translator:addlang <language (ProtoId<LanguagePrototype>)> [addSpeak (Boolean)] [addUnderstand (Boolean)] → EntityUid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "translator:addrequired",
+      "description": "Добавляет новый обязательный язык у выбранного переводчика. Пример:: 'ent 1234 translator:addrequired \"TauCetiBasic\"'",
+      "help": "Usage:\r\n  <input (EntityUid)> → translator:addrequired <language (ProtoId<LanguagePrototype>)> → EntityUid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "translator:lsrequired",
+      "description": "Показывает все обязательные языки у выбранного переводчика. Пример: 'ent 1234 translator:lsrequired'",
+      "help": "Usage:\r\n  <input (EntityUid)> → translator:lsrequired → IEnumerable<ProtoId<LanguagePrototype>>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "translator:lsspoken",
+      "description": "Показывает все говоримые языки у выбранного переводчика. Пример: 'ent 1234 translator:lsspoken'",
+      "help": "Usage:\r\n  <input (EntityUid)> → translator:lsspoken → IEnumerable<ProtoId<LanguagePrototype>>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "translator:lsunderstood",
+      "description": "Показывает все понимаемые языки у выбранного переводчика. Пример: 'ent 1234 translator:lssunderstood'",
+      "help": "Usage:\r\n  <input (EntityUid)> → translator:lsunderstood → IEnumerable<ProtoId<LanguagePrototype>>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "translator:rmlang",
+      "description": "Удаляет целевой язык у выбранного переводчика. Смотри language:rm for details.",
+      "help": "Usage:\r\n  <input (EntityUid)> → translator:rmlang <language (ProtoId<LanguagePrototype>)> [removeSpeak (Boolean)] [removeUnderstand (Boolean)] → EntityUid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "translator:rmrequired",
+      "description": "Удаляет обязательный язык у выбранного переводчика. Пример: 'ent 1234 translator:rmrequired \"TauCetiBasic\"'",
+      "help": "Usage:\r\n  <input (EntityUid)> → translator:rmrequired <language (ProtoId<LanguagePrototype>)> → EntityUid",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "trunc",
+      "description": "Truncates the input value.",
+      "help": "Usage:\r\n  <x (T)> → trunc → T\r\n  <x (IEnumerable<T>)> → trunc → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "truncto",
+      "description": "Converts from the input numeric type to the target, with truncation.\nIn the case of integers, this is a bit cast with sign extension.",
+      "help": "Usage:\r\n  <x (T)> → truncto → TOut\r\n  <x (IEnumerable<T>)> → truncto → IEnumerable<TOut>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tsay",
+      "description": "Send chat messages to the telepathic.",
+      "help": "tsay <text>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "tubeconnections",
+      "description": "Показывает все направления, в которых может соединяться труба.",
+      "help": "Использование: tubeconnections <entityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "types:consumers",
+      "description": "Provides all commands that can consume the given type.",
+      "help": "Usage:\r\n  <input (Object)> → types:consumers",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "types:fullname",
+      "description": "Returns the full name of the input type according to CoreCLR.",
+      "help": "Usage:\r\n  <input (Type)> → types:fullname → String",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "types:gettype",
+      "description": "Returns the type of the input.",
+      "help": "Usage:\r\n  <input (Object)> → types:gettype → Type",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "types:tree",
+      "description": "Debug tool to return all types the command interpreter can downcast the input to.",
+      "help": "Usage:\r\n  <input (Object)> → types:tree → IEnumerable<Type>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "uitest",
+      "description": "Открыть UI окно для тестирования",
+      "help": "Использование: uitest",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "uitest2",
+      "description": "Открывает UI контрольного тестирования ОС",
+      "help": "Использование: uitest2 <tab>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "unique",
+      "description": "Filters the input sequence for uniqueness, removing duplicate values.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → unique → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "unlocknode",
+      "description": "Разблокировать узел указаного артефакта",
+      "help": "Использование: unlocknode <artifact uid> <node uid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "unpausemap",
+      "description": "Unpauses a map, resuming all simulation processing on it.",
+      "help": "Usage: unpausemap <map ID>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "unpolymorph",
+      "description": "Отменяет раннее превращение.",
+      "help": "Usage:\r\n  <input (EntityUid)> → unpolymorph → Nullable<EntityUid>\r\n  <input (IEnumerable<EntityUid>)> → unpolymorph → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "upgradeaction",
+      "description": "Повышает уровень действия на один или до указанного уровня, если это возможно.",
+      "help": "Использование: upgradeaction <entityUid> [уровень]",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "uploadfile",
+      "description": "Uploads a resource to the server.",
+      "help": "uploadfile [relative path for the resource]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "uploadfolder",
+      "description": "Загружает папку из вашей папки UserData рекурсивно в серверный contentDB.",
+      "help": "uploadfolder [папка в userdata/UploadFolder, которую вы хотите загрузить]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "val",
+      "description": "Casts the given value, block, or variable to the given type. This is mostly a workaround for current limitations of variables.",
+      "help": "Usage:\r\n  val <value (T)> → T",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "var",
+      "description": "Returns the contents of the given variable. This will attempt to automatically infer a variables type. Compound commands that modify a variable may need to use the 'val' command instead.",
+      "help": "Usage:\r\n  var <var (VarRef<T>)> → T",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "variantize",
+      "description": "Рандомизирует все варианты плиток пола в заданной области.",
+      "help": "variantize <grid id>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "vars",
+      "description": "Provides a list of all variables set in this session.",
+      "help": "Usage:\r\n  vars",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "vfs_ls",
+      "description": "Перечислить содержимое каталогов в VFS.",
+      "help": "Использование: vfs_list <path>\nПример:\nvfs_list /Assemblies",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "visualize",
+      "description": "Берёт список сущностей и отображает его в окне интерфейса для удобного просмотра.",
+      "help": "Usage:\r\n  <input (IEnumerable<EntityUid>)> → visualize",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "visualizefire",
+      "description": "Toggles visualization of firing directions for a FireControllable entity",
+      "help": "visualizefire <entity id>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "vote",
+      "description": "Голосует в активном голосовании",
+      "help": "vote <voteId> <option>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "votemenu",
+      "description": "Открывает меню голосования.",
+      "help": "Использование: votemenu",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "vram",
+      "description": "Отображает статистику использования видеопамяти игрой.",
+      "help": "Использование: vram",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "vv",
+      "description": "Открывает просмотр переменных.",
+      "help": "Использование: vv <сущность ID|IoC имя интерфейса|SIoC имя интерфейса>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "vvinvoke",
+      "description": "Вызов/запуск пути с аргументами с помощью VV.",
+      "help": "Использование: vvinvoke <path> [arguments...]",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "vvread",
+      "description": "Получить значение пути с помощью VV (View Variables).",
+      "help": "Usage: vvread <path>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "vvwrite",
+      "description": "Изменить значение пути с помощью VV (View Variables).",
+      "help": "Использование: vvwrite <path>",
+      "allowed": true,
+      "server": false
+    },
+    {
+      "name": "warp",
+      "description": "Teleports you to predefined areas on the map.",
+      "help": "warp <location>\nLocations you can teleport to are predefined by the map. You can specify '?' as location to get a list of valid locations.",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "weather",
+      "description": "Устанавливает погоду для текущей карты.",
+      "help": "weather <mapId> <prototype / null>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "where",
+      "description": "Given some input sequence IEnumerable<T>, takes a block of signature T -> bool that decides if each input value should be included in the output sequence.",
+      "help": "Usage:\r\n  <input (IEnumerable<T>)> → where <check (Block<T,Boolean>)> → IEnumerable<T>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "whisper",
+      "description": "Отправляет сообщения в чат шёпотом.",
+      "help": "Использование: whisper <text>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "whitelistadd",
+      "description": "Добавить игрока в белый список сервера.",
+      "help": "Использование: whitelistadd <username или  User ID>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "whitelistremove",
+      "description": "Удалить игрока с белого списка сервера.",
+      "help": "Использование: whitelistremove <username или  User ID>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "with",
+      "description": "Filters the input entities by whether or not they have the given component.",
+      "help": "The behaviour of this command can be inverted using the \"not\" prefix.\r\nUsage:\r\n  <input (IEnumerable<EntityUid>)> → [not] with <component (Type)> → IEnumerable<EntityUid>\r\n  <input (IEnumerable<EntityPrototype>)> → [not] with <component (Type)> → IEnumerable<EntityPrototype>\r\n  <input (IEnumerable<ProtoId<T>>)> → [not] with <protoId (ProtoId<T>)> → IEnumerable<ProtoId<T>>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "xenoartifact:averageResearch",
+      "description": "Рассчитывает среднее количество очков исследования, которое артефакт выдаст при полной активации.",
+      "help": "Usage:\r\n  xenoartifact:averageResearch → Single",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "xenoartifact:list",
+      "description": "Список всех EntityUid созданных артефактов.",
+      "help": "Usage:\r\n  xenoartifact:list → IEnumerable<EntityUid>",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "xenoartifact:printMatrix",
+      "description": "Выводит матрицу, показывающую связи между узлами артефакта.",
+      "help": "Usage:\r\n  <artifactEntitUid (EntityUid)> → xenoartifact:printMatrix → String",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "xenoartifact:totalResearch",
+      "description": "Получает все исследовательские очки, которые можно извлечь из артефакта прямо сейчас.",
+      "help": "Usage:\r\n  <artifactEntityUid (EntityUid)> → xenoartifact:totalResearch → Int32",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "xenoartifact:unlockAllNodes",
+      "description": "Разблокирует все узлы артефакта.",
+      "help": "Usage:\r\n  <artifactEntityUid (EntityUid)> → xenoartifact:unlockAllNodes",
+      "allowed": true,
+      "server": true
+    },
+    {
+      "name": "zoom",
+      "description": "Sets the zoom of the main eye. Optionally also changes the eye's PVS range.",
+      "help": "zoom ( <scale> | <X-scale> <Y-scale> [bool])",
+      "allowed": true,
+      "server": false
+    }
+  ]
+}

@@ -1,0 +1,1152 @@
+{
+  "date": "2026-11-28",
+  "scope": "isolated localhost only; all game calls through official MCP SDK ss14-gm",
+  "contentCommit": "e55c74b7b06a1110ef2f91927e2900e0a7148a8b",
+  "engineCommit": "74d17821d2eea2fc0e7e6906ee5e04075c8a1cb9",
+  "historicalProcessIdsOnly": true,
+  "server": "127.0.0.1:12418",
+  "processId": 23464,
+  "serverProcessId": 22108,
+  "session": "9795ea2a811446ef81105c883494d466",
+  "serverAutomation": false,
+  "externalCorvaxUsed": false,
+  "sources": [
+    {
+      "path": ".artifacts/gm-knowledge-atmos/flow-results.json",
+      "sha256": "30d77f4a96f4636664b2bb1a191ddc3a0f60d5df112fac689addb9ef1fb605f6"
+    },
+    {
+      "path": ".artifacts/gm-knowledge-atmos/pump-results.json",
+      "sha256": "c34be37a64fe5dbe96bb212d450b850ef72f04a527a5cbf8b1c745a9d8523754"
+    },
+    {
+      "path": ".artifacts/gm-knowledge-atmos/alarm-results.json",
+      "sha256": "fdc3bffd64ee3f5987478005901f675b05b66268f3a7945409d74d0254f1e1ce"
+    }
+  ],
+  "cases": [
+    {
+      "case": "vent-Releasing",
+      "status": "passed",
+      "method": "ordinary entity; native VV settings; real atmos ticks",
+      "before": {
+        "room": [
+          174.46978800000002,
+          656.33877,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pipe": {
+          "Moles": [
+            105,
+            395,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 3046.731,
+          "Temperature": 293.15
+        }
+      },
+      "after": {
+        "room": [
+          174.857502,
+          657.7972689999999,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pipe": {
+          "Moles": [
+            104.6123,
+            393.54147,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 3035.481,
+          "Temperature": 293.15
+        }
+      },
+      "stopped": {
+        "room": [
+          174.857502,
+          657.7972689999999,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pipe": {
+          "Moles": [
+            104.6123,
+            393.54147,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 3035.481,
+          "Temperature": 293.15
+        }
+      },
+      "config": {
+        "GasVentPump/PumpDirection": "Releasing",
+        "GasVentPump/ExternalPressureBound": 200,
+        "GasVentPump/Enabled": false,
+        "ApcPowerReceiver/Powered": true
+      }
+    },
+    {
+      "case": "vent-Siphoning",
+      "status": "passed",
+      "method": "ordinary entity; native VV settings; real atmos ticks",
+      "before": {
+        "room": [
+          174.46978800000002,
+          656.33877,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pipe": {
+          "Moles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 0,
+          "Temperature": 293.15
+        }
+      },
+      "after": {
+        "room": [
+          174.387083,
+          656.0276,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pipe": {
+          "Moles": [
+            0.08271161,
+            0.31115323,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 2.4000003,
+          "Temperature": 293.15
+        }
+      },
+      "stopped": {
+        "room": [
+          174.387083,
+          656.0276,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pipe": {
+          "Moles": [
+            0.08271161,
+            0.31115323,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 2.4000003,
+          "Temperature": 293.15
+        }
+      },
+      "config": {
+        "GasVentPump/PumpDirection": "Siphoning",
+        "GasVentPump/ExternalPressureBound": 0,
+        "GasVentPump/Enabled": false,
+        "ApcPowerReceiver/Powered": true
+      }
+    },
+    {
+      "case": "scrubber-selective-stop",
+      "status": "passed",
+      "method": "ordinary entity; native VV settings; real atmos ticks",
+      "before": {
+        "room": [
+          196.423911,
+          729.574515,
+          9.3535191,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pipe": {
+          "Moles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 0,
+          "Temperature": 293.15
+        }
+      },
+      "after": {
+        "room": [
+          196.423908,
+          729.574524,
+          9.20037575,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pipe": {
+          "Moles": [
+            0,
+            0,
+            0.1531437,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 0.93317527,
+          "Temperature": 293.15
+        }
+      },
+      "stopped": {
+        "room": [
+          196.423913,
+          729.57453,
+          9.2003761,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pipe": {
+          "Moles": [
+            0,
+            0,
+            0.1531437,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 0.93317527,
+          "Temperature": 293.15
+        }
+      }
+    },
+    {
+      "case": "pressure-ui-target-off",
+      "status": "passed",
+      "targetKPa": 100,
+      "before": {
+        "in": {
+          "Moles": [
+            0,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 304.6731,
+          "Temperature": 293.15
+        },
+        "out": {
+          "Moles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 0,
+          "Temperature": 293.15
+        }
+      },
+      "after": {
+        "in": {
+          "Moles": [
+            0,
+            33.588966,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 204.67307,
+          "Temperature": 293.15
+        },
+        "out": {
+          "Moles": [
+            0,
+            16.411032,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 100,
+          "Temperature": 293.15
+        }
+      },
+      "offEmptyOutputBefore": {
+        "Moles": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "Volume": 400,
+        "Pressure": 0,
+        "Temperature": 293.15
+      },
+      "offEmptyOutputAfter": {
+        "Moles": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "Volume": 400,
+        "Pressure": 0,
+        "Temperature": 293.15
+      }
+    },
+    {
+      "case": "volume-ui-rate-off",
+      "status": "passed",
+      "nominalLitresPerSecond": 10,
+      "before": {
+        "in": {
+          "Moles": [
+            0,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 304.6731,
+          "Temperature": 293.15
+        },
+        "out": {
+          "Moles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 0,
+          "Temperature": 293.15
+        }
+      },
+      "after": {
+        "in": {
+          "Moles": [
+            0,
+            34.0736,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 207.62617,
+          "Temperature": 293.15
+        },
+        "out": {
+          "Moles": [
+            0,
+            15.926399,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 97.046906,
+          "Temperature": 293.15
+        }
+      },
+      "stopped": {
+        "in": {
+          "Moles": [
+            0,
+            34.0736,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 207.62617,
+          "Temperature": 293.15
+        },
+        "out": {
+          "Moles": [
+            0,
+            15.926399,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 400,
+          "Pressure": 97.046906,
+          "Temperature": 293.15
+        }
+      }
+    },
+    {
+      "case": "valve-native-split-join",
+      "status": "passed",
+      "before": {
+        "in": {
+          "Moles": [
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 300,
+          "Pressure": 243.73846,
+          "Temperature": 293.15
+        },
+        "out": {
+          "Moles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 300,
+          "Pressure": 0,
+          "Temperature": 293.15
+        }
+      },
+      "closedStable": {
+        "in": {
+          "Moles": [
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 300,
+          "Pressure": 243.73846,
+          "Temperature": 293.15
+        },
+        "out": {
+          "Moles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 300,
+          "Pressure": 0,
+          "Temperature": 293.15
+        }
+      },
+      "after": {
+        "in": {
+          "Moles": [
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 600,
+          "Pressure": 121.86923,
+          "Temperature": 293.15
+        },
+        "out": {
+          "Moles": [
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Volume": 600,
+          "Pressure": 121.86923,
+          "Temperature": 293.15
+        }
+      },
+      "note": "Stock valve node100L + halfpipe200L =>300L per side,600L merged; initial plan assumed400L per side incorrectly"
+    },
+    {
+      "case": "air-alarm-pressure-warning-danger-normal",
+      "status": "passed",
+      "registration": "ordinary NetworkConfigurator Use vent/scrubber/sensor then Use alarm and Set UI",
+      "before": {
+        "sensor": "Normal",
+        "alarm": "Normal",
+        "network": "Normal",
+        "ui": {
+          "CPressureLabel": "101,32 кПа",
+          "CStatusLabel": "[color=#3C854AFF]Нормально[/color]",
+          "CDeviceTotal": "3"
+        }
+      },
+      "warning": {
+        "sensor": "Warning",
+        "alarm": "Warning",
+        "network": "Warning",
+        "ui": {
+          "CPressureLabel": "101,32 кПа",
+          "CStatusLabel": "[color=#C18E35FF]Предупреждение[/color]",
+          "CDeviceTotal": "3"
+        }
+      },
+      "danger": {
+        "sensor": "Danger",
+        "alarm": "Danger",
+        "network": "Danger",
+        "ui": {
+          "CPressureLabel": "101,32 кПа",
+          "CStatusLabel": "[color=#B62124FF]Опасно[/color]",
+          "CDeviceTotal": "3"
+        }
+      },
+      "restored": {
+        "sensor": "Normal",
+        "alarm": "Normal",
+        "network": "Normal",
+        "ui": {
+          "CPressureLabel": "101,32 кПа",
+          "CStatusLabel": "[color=#3C854AFF]Нормально[/color]",
+          "CDeviceTotal": "3"
+        }
+      },
+      "originalThresholds": {
+        "AtmosMonitor/PressureThreshold/_upperBound": {
+          "threshold": 550,
+          "enabled": true
+        },
+        "AtmosMonitor/PressureThreshold/UpperWarningBound": {
+          "threshold": 385,
+          "enabled": true
+        }
+      },
+      "method": "GM native VV thresholds; actual sensor ticks and native alarm UI readback"
+    },
+    {
+      "case": "air-alarm-co2-physical-recovery",
+      "status": "passed",
+      "warning": {
+        "sensor": "Warning",
+        "alarm": "Warning",
+        "network": "Warning",
+        "ui": "[color=#C18E35FF]Предупреждение[/color]"
+      },
+      "danger": {
+        "sensor": "Danger",
+        "alarm": "Danger",
+        "network": "Danger",
+        "ui": "[color=#B62124FF]Опасно[/color]"
+      },
+      "normal": {
+        "sensor": "Normal",
+        "alarm": "Normal",
+        "network": "Normal",
+        "ui": "[color=#3C854AFF]Нормально[/color]"
+      },
+      "before": {
+        "room": [
+          196.423911,
+          731.4452100000001,
+          7.482815459999999,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pipes": {
+          "scrubber": {
+            "Moles": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Volume": 400,
+            "Pressure": 0,
+            "Temperature": 293.15
+          },
+          "scrubber2": {
+            "Moles": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Volume": 400,
+            "Pressure": 0,
+            "Temperature": 293.15
+          },
+          "scrubber3": {
+            "Moles": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Volume": 400,
+            "Pressure": 0,
+            "Temperature": 293.15
+          }
+        }
+      },
+      "after": {
+        "room": [
+          196.42389300000002,
+          731.4452100000001,
+          0.645870854,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pipes": {
+          "scrubber": {
+            "Moles": [
+              0,
+              0,
+              2.015198,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Volume": 400,
+            "Pressure": 12.279532,
+            "Temperature": 293.15
+          },
+          "scrubber2": {
+            "Moles": [
+              0,
+              0,
+              1.86629,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Volume": 400,
+            "Pressure": 11.372167,
+            "Temperature": 293.15
+          },
+          "scrubber3": {
+            "Moles": [
+              0,
+              0,
+              2.955457,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Volume": 400,
+            "Pressure": 18.008965,
+            "Temperature": 293.15
+          }
+        }
+      },
+      "stockCO2Warning": 0.003,
+      "stockCO2Danger": 0.006,
+      "coverage": "Three stock WideNet scrubbers at(1,3),(1,1),(3,2) cover all9 tiles. One corner scrubber alone did not restore remote sensor after55seconds. No gas writes between danger and native Normal."
+    }
+  ],
+  "cleanup": "Owned test client23464 and isolated server22108 stopped; both absent in fresh CIM inventory. Test fixtures disposed with server. Previous client-selection file restored without launch/reconnect."
+}

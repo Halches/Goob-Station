@@ -1,0 +1,1493 @@
+{
+  "verifiedDate": "2026-11-28",
+  "timezone": "Europe/Moscow",
+  "server": "127.0.0.1:12415",
+  "serverAutomation": false,
+  "contentRevision": "e55c74b7b06a1110ef2f91927e2900e0a7148a8b",
+  "scenarios": 9,
+  "passed": 9,
+  "additionalSuccessfulRepeats": 1,
+  "chain": "GeneratorBasic15kW → CableHV → SubstationBasicEmpty → CableMV → APCBasic → PoweredSmallLight + Poweredlight",
+  "normalActor": "MobHuman; native APC UI with EngineeringIDCard; actual human vision for renders",
+  "powerBypassUsed": false,
+  "noDirectPoweredOrCurrentLitWrites": true,
+  "actualLightReadback": "PoweredLightVisuals.BulbState and PointLight.Enabled on server/client; CurrentLit not exposed to nativeVV",
+  "sourceOfActualReceivedPower": "ApcPowerReceiver.NetworkLoad.ReceivingPower",
+  "evidence": [
+    {
+      "path": "bin/GmKnowledge/power-light-trials.jsonl",
+      "sha256": "af0a10d34bf5a4ed37a15be8c1dcca5dfd3e1f720cbf227efd47a15aaf7dd0e5"
+    },
+    {
+      "path": "bin/GmKnowledge/power-switch-repeat.jsonl",
+      "sha256": "0fcb2e3a49ccb1d12170c00971a6a94997ece71ee9bc6476196eb10066464fa3"
+    }
+  ],
+  "stoppedAttempts": [
+    {
+      "case": "power-apc-breaker:APCBasic",
+      "error": "Actual light did not settle: small"
+    },
+    {
+      "case": "power-light-switch:APCBasic",
+      "error": "Fixture identity/anchoring differs"
+    },
+    {
+      "case": "power-light-switch:APCBasic",
+      "error": "Operation requires reconciliation: {\"operationId\": \"5b4078b45e034934aba42e1e7d1283fd\", \"op\": \"ui.act\", \"status\": \"failed\", \"error\": \"UI target is stale, changed or unavailable. Read ui again.\"}"
+    }
+  ],
+  "reconciliationsAndResumes": [
+    {
+      "case": "power-apc-breaker:APCBasic",
+      "event": "reconciled",
+      "note": "Read-only CurrentLit is not exposed to native VV; real appearance + server/client PointLight will be used. Returned observer and deleted all explicit own roots with readback."
+    },
+    {
+      "case": "power-light-switch:APCBasic",
+      "event": "resumed",
+      "note": "Reconciled unique placed switch126044: stock SignalSwitch is intentionally unanchored. No mutation was uncertain. Reusing verified existing chain; no respawn."
+    },
+    {
+      "case": "power-light-switch:APCBasic",
+      "event": "resumed",
+      "note": "Failed stale UI handle is rejected by ResolveControl before Effect.Mark/press. Observed native screenshot: existing On→On line only, no Off or Status link. Fresh UI will add only missing Off→Off; no On retry."
+    }
+  ],
+  "offlineTests": {
+    "scenarioSuite": 72,
+    "knowledgeSuite": 16,
+    "status": "passed"
+  },
+  "renderVerification": {
+    "images": {
+      "render_before": {
+        "path": "Tools/GmBridge/Knowledge/evidence/power-light-before.png",
+        "sha256": "0370084d2cfebf88b2b76dd754d96bb9cff2ecbd93dc1674104fe7246a00be20",
+        "bytes": 109563
+      },
+      "render_after": {
+        "path": "Tools/GmBridge/Knowledge/evidence/power-light-after.png",
+        "sha256": "438fba607bbe73849f85a35b16519d15db711a3c173adbdf1a7f11ef0a49e2e4",
+        "bytes": 76948
+      },
+      "links": {
+        "path": "Tools/GmBridge/Knowledge/evidence/power-light-links.png",
+        "sha256": "271781e0281ea6115afd9785955e772562141d5cde92f680c6ce4d25ed333ee2"
+      }
+    },
+    "visuallyInspected": true,
+    "finding": "Living MobHuman at same viewpoint; warm broad floor pool changed to smaller blue pool, not just unshaded fixture sprite."
+  },
+  "repeat": {
+    "scenario": "power-light-switch",
+    "status": "passed",
+    "cleanupVerified": true,
+    "note": "Fresh complete CLI run after stock switch anchoring and port UI refresh fixes; no manual continuation.",
+    "switchSequence": [
+      {
+        "label": "switch_True",
+        "states": {
+          "linked": {
+            "powered": true,
+            "received": 60,
+            "load": 60,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          },
+          "unlinked": {
+            "powered": true,
+            "received": 25,
+            "load": 25,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          }
+        }
+      },
+      {
+        "label": "switch_False",
+        "states": {
+          "linked": {
+            "powered": true,
+            "received": 0,
+            "load": 0,
+            "on": false,
+            "visual": "Off",
+            "lit": false,
+            "lightEnabled": false,
+            "clientLightEnabled": false,
+            "clientLit": false,
+            "clientVisual": "Off"
+          },
+          "unlinked": {
+            "powered": true,
+            "received": 25,
+            "load": 25,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          }
+        }
+      },
+      {
+        "label": "switch_True",
+        "states": {
+          "linked": {
+            "powered": true,
+            "received": 60,
+            "load": 60,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          },
+          "unlinked": {
+            "powered": true,
+            "received": 25,
+            "load": 25,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          }
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Stock chain/prototypes and stated revision only; not all generators or station networks.",
+    "MV cable break/restoration tested; LV wireless bypass/range and multiple APC selection were not tested.",
+    "Source outage proof intentionally emptied substation/APC buffers; separate fallback test observed natural APC discharge from1%.",
+    "Broken stock bulb replacement tested; impact breakage/light replacer not tested.",
+    "Zero-load Powered flag is not supply proof; Empty/Broken cases used a lit tube control receiving25W.",
+    "Ambient background set black for visual inspection; full ambient-color management not independently verified.",
+    "Remote server battery charge readback is required; UI charge display is rounded."
+  ],
+  "cases": [
+    {
+      "id": "APCBasic",
+      "scenario": "power-apc-breaker",
+      "status": "passed",
+      "gameplayMechanics": "power_apc_breaker_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T21:28:54.082653+00:00",
+      "elapsedSeconds": 28.908,
+      "observations": {
+        "small_lit": {
+          "powered": true,
+          "received": 60,
+          "load": 60,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "tube_lit": {
+          "powered": true,
+          "received": 25,
+          "load": 25,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "baseline": {
+          "generator": {
+            "PowerSupplier/Enabled": true,
+            "PowerSupplier/CurrentSupply": 5084.961
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 5084.961,
+            "PowerNetworkBattery/CurrentSupply": 84.96103,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 47000.082
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 84.96102,
+            "PowerNetworkBattery/CurrentSupply": 85,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 50000,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "breaker_False": {
+          "Apc/MainBreakerEnabled": false,
+          "PowerNetworkBattery/CanDischarge": false
+        },
+        "small_dark": {
+          "powered": false,
+          "received": 0,
+          "load": 60,
+          "on": true,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        },
+        "tube_dark": {
+          "powered": false,
+          "received": 0,
+          "load": 25,
+          "on": true,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        },
+        "breaker_off_lights": {
+          "small": {
+            "powered": false,
+            "received": 0,
+            "load": 60,
+            "on": true,
+            "visual": "Off",
+            "lit": false,
+            "lightEnabled": false,
+            "clientLightEnabled": false,
+            "clientLit": false,
+            "clientVisual": "Off"
+          },
+          "tube": {
+            "powered": false,
+            "received": 0,
+            "load": 25,
+            "on": true,
+            "visual": "Off",
+            "lit": false,
+            "lightEnabled": false,
+            "clientLightEnabled": false,
+            "clientLit": false,
+            "clientVisual": "Off"
+          }
+        },
+        "breaker_off_network": {
+          "generator": {
+            "PowerSupplier/Enabled": true,
+            "PowerSupplier/CurrentSupply": 5000
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 5000,
+            "PowerNetworkBattery/CurrentSupply": 0,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 66503.05
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": false,
+            "PowerNetworkBattery/CanDischarge": false,
+            "PowerNetworkBattery/CurrentReceiving": 0,
+            "PowerNetworkBattery/CurrentSupply": 0,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 50000,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "breaker_True": {
+          "Apc/MainBreakerEnabled": true,
+          "PowerNetworkBattery/CanDischarge": true
+        },
+        "breaker_on_lights": {
+          "small": {
+            "powered": true,
+            "received": 60,
+            "load": 60,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          },
+          "tube": {
+            "powered": true,
+            "received": 25,
+            "load": 25,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          }
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "121450",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "APCBasic",
+      "scenario": "power-source-restore",
+      "status": "passed",
+      "gameplayMechanics": "power_source_restore_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T21:29:32.880620+00:00",
+      "elapsedSeconds": 38.756,
+      "observations": {
+        "small_lit": {
+          "powered": true,
+          "received": 60,
+          "load": 60,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "tube_lit": {
+          "powered": true,
+          "received": 25,
+          "load": 25,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "baseline": {
+          "generator": {
+            "PowerSupplier/Enabled": true,
+            "PowerSupplier/CurrentSupply": 5084.961
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 5084.961,
+            "PowerNetworkBattery/CurrentSupply": 84.96103,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 50333.44
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 84.96102,
+            "PowerNetworkBattery/CurrentSupply": 85,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 50000,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "small_dark": {
+          "powered": false,
+          "received": 0,
+          "load": 60,
+          "on": true,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        },
+        "tube_dark": {
+          "powered": false,
+          "received": 0,
+          "load": 25,
+          "on": true,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        },
+        "source_off_lights": {
+          "small": {
+            "powered": false,
+            "received": 0,
+            "load": 60,
+            "on": true,
+            "visual": "Off",
+            "lit": false,
+            "lightEnabled": false,
+            "clientLightEnabled": false,
+            "clientLit": false,
+            "clientVisual": "Off"
+          },
+          "tube": {
+            "powered": false,
+            "received": 0,
+            "load": 25,
+            "on": true,
+            "visual": "Off",
+            "lit": false,
+            "lightEnabled": false,
+            "clientLightEnabled": false,
+            "clientLit": false,
+            "clientVisual": "Off"
+          }
+        },
+        "source_off_network": {
+          "generator": {
+            "PowerSupplier/Enabled": false,
+            "PowerSupplier/CurrentSupply": 0
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 0,
+            "PowerNetworkBattery/CurrentSupply": 0,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 0
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 0,
+            "PowerNetworkBattery/CurrentSupply": 0,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 0,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "recharged": {
+          "before": 0,
+          "after": 986.72205,
+          "network": {
+            "generator": {
+              "PowerSupplier/Enabled": true,
+              "PowerSupplier/CurrentSupply": 1338.1849
+            },
+            "substation": {
+              "PowerNetworkBattery/CurrentReceiving": 1403.9125,
+              "PowerNetworkBattery/CurrentSupply": 1381.8699,
+              "PowerNetworkBattery/NetworkBattery/CurrentStorage": 46.79704
+            },
+            "apc": {
+              "Apc/MainBreakerEnabled": true,
+              "PowerNetworkBattery/CanDischarge": true,
+              "PowerNetworkBattery/CurrentReceiving": 1448.4012,
+              "PowerNetworkBattery/CurrentSupply": 85,
+              "PowerNetworkBattery/NetworkBattery/CurrentStorage": 1446.4644,
+              "Battery/MaxCharge": 50000,
+              "Battery/ChargeRate": 0
+            }
+          }
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "121892",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "APCBasic",
+      "scenario": "power-battery-backup",
+      "status": "passed",
+      "gameplayMechanics": "power_battery_backup_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T21:30:04.283537+00:00",
+      "elapsedSeconds": 31.375,
+      "observations": {
+        "small_lit": {
+          "powered": true,
+          "received": 60,
+          "load": 60,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "tube_lit": {
+          "powered": true,
+          "received": 25,
+          "load": 25,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "baseline": {
+          "generator": {
+            "PowerSupplier/Enabled": true,
+            "PowerSupplier/CurrentSupply": 5084.961
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 5084.961,
+            "PowerNetworkBattery/CurrentSupply": 84.96103,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 46666.746
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 84.96102,
+            "PowerNetworkBattery/CurrentSupply": 85,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 50000,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "backup_charge_before": 420.66638,
+        "backup_charge_after": 346.99945,
+        "backup_network": {
+          "generator": {
+            "PowerSupplier/Enabled": false,
+            "PowerSupplier/CurrentSupply": 0
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 0,
+            "PowerNetworkBattery/CurrentSupply": 0,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 0
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 0,
+            "PowerNetworkBattery/CurrentSupply": 85,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 321.49936,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "small_dark": {
+          "powered": false,
+          "received": 0,
+          "load": 60,
+          "on": true,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        },
+        "tube_dark": {
+          "powered": false,
+          "received": 0,
+          "load": 25,
+          "on": true,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        },
+        "source_off_lights": {
+          "small": {
+            "powered": false,
+            "received": 0,
+            "load": 60,
+            "on": true,
+            "visual": "Off",
+            "lit": false,
+            "lightEnabled": false,
+            "clientLightEnabled": false,
+            "clientLit": false,
+            "clientVisual": "Off"
+          },
+          "tube": {
+            "powered": false,
+            "received": 0,
+            "load": 25,
+            "on": true,
+            "visual": "Off",
+            "lit": false,
+            "lightEnabled": false,
+            "clientLightEnabled": false,
+            "clientLit": false,
+            "clientVisual": "Off"
+          }
+        },
+        "source_off_network": {
+          "generator": {
+            "PowerSupplier/Enabled": false,
+            "PowerSupplier/CurrentSupply": 0
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 0,
+            "PowerNetworkBattery/CurrentSupply": 0,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 0
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 0,
+            "PowerNetworkBattery/CurrentSupply": 0,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 0,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "recharged": {
+          "before": 0,
+          "after": 738.62067,
+          "network": {
+            "generator": {
+              "PowerSupplier/Enabled": true,
+              "PowerSupplier/CurrentSupply": 1231.2676
+            },
+            "substation": {
+              "PowerNetworkBattery/CurrentReceiving": 1295.0278,
+              "PowerNetworkBattery/CurrentSupply": 1273.6449,
+              "PowerNetworkBattery/NetworkBattery/CurrentStorage": 43.167553
+            },
+            "apc": {
+              "Apc/MainBreakerEnabled": true,
+              "PowerNetworkBattery/CanDischarge": true,
+              "PowerNetworkBattery/CurrentReceiving": 1338.1849,
+              "PowerNetworkBattery/CurrentSupply": 85,
+              "PowerNetworkBattery/NetworkBattery/CurrentStorage": 1226.6237,
+              "Battery/MaxCharge": 50000,
+              "Battery/ChargeRate": 0
+            }
+          }
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "122554",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "APCBasic",
+      "scenario": "power-cable-repair",
+      "status": "passed",
+      "gameplayMechanics": "power_cable_repair_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T21:30:32.007376+00:00",
+      "elapsedSeconds": 27.702,
+      "observations": {
+        "small_lit": {
+          "powered": true,
+          "received": 60,
+          "load": 60,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "tube_lit": {
+          "powered": true,
+          "received": 25,
+          "load": 25,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "baseline": {
+          "generator": {
+            "PowerSupplier/Enabled": true,
+            "PowerSupplier/CurrentSupply": 5084.961
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 5084.961,
+            "PowerNetworkBattery/CurrentSupply": 84.96103,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 49666.77
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 84.96102,
+            "PowerNetworkBattery/CurrentSupply": 85,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 50000,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "small_dark": {
+          "powered": false,
+          "received": 0,
+          "load": 60,
+          "on": true,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        },
+        "tube_dark": {
+          "powered": false,
+          "received": 0,
+          "load": 25,
+          "on": true,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        },
+        "broken_cable_lights": {
+          "small": {
+            "powered": false,
+            "received": 0,
+            "load": 60,
+            "on": true,
+            "visual": "Off",
+            "lit": false,
+            "lightEnabled": false,
+            "clientLightEnabled": false,
+            "clientLit": false,
+            "clientVisual": "Off"
+          },
+          "tube": {
+            "powered": false,
+            "received": 0,
+            "load": 25,
+            "on": true,
+            "visual": "Off",
+            "lit": false,
+            "lightEnabled": false,
+            "clientLightEnabled": false,
+            "clientLit": false,
+            "clientVisual": "Off"
+          }
+        },
+        "broken_cable_network": {
+          "generator": {
+            "PowerSupplier/Enabled": true,
+            "PowerSupplier/CurrentSupply": 5000
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 5000,
+            "PowerNetworkBattery/CurrentSupply": 0,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 61836.363
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 0,
+            "PowerNetworkBattery/CurrentSupply": 0,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 0,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "repaired_cable_lights": {
+          "small": {
+            "powered": true,
+            "received": 60,
+            "load": 60,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          },
+          "tube": {
+            "powered": true,
+            "received": 25,
+            "load": 25,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          }
+        },
+        "repaired_network": {
+          "generator": {
+            "PowerSupplier/Enabled": true,
+            "PowerSupplier/CurrentSupply": 9387
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 9600.821,
+            "PowerNetworkBattery/CurrentSupply": 5085,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 70333.03
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 5085,
+            "PowerNetworkBattery/CurrentSupply": 85,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 12336.166,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "123033",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "APCBasic",
+      "scenario": "power-consumer-disable",
+      "status": "passed",
+      "gameplayMechanics": "power_consumer_disable_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T21:30:56.495935+00:00",
+      "elapsedSeconds": 24.448,
+      "observations": {
+        "small_lit": {
+          "powered": true,
+          "received": 60,
+          "load": 60,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "tube_lit": {
+          "powered": true,
+          "received": 25,
+          "load": 25,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "baseline": {
+          "generator": {
+            "PowerSupplier/Enabled": true,
+            "PowerSupplier/CurrentSupply": 5084.961
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 5084.961,
+            "PowerNetworkBattery/CurrentSupply": 84.96103,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 49666.77
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 84.96102,
+            "PowerNetworkBattery/CurrentSupply": 85,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 50000,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "small_dark": {
+          "powered": false,
+          "received": 0,
+          "load": 60,
+          "on": true,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "123501",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "APCBasic",
+      "scenario": "power-bulb-remove",
+      "status": "passed",
+      "gameplayMechanics": "power_bulb_remove_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T21:31:51.143716+00:00",
+      "elapsedSeconds": 36.777,
+      "observations": {
+        "small_lit": {
+          "powered": true,
+          "received": 60,
+          "load": 60,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "tube_lit": {
+          "powered": true,
+          "received": 25,
+          "load": 25,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "baseline": {
+          "generator": {
+            "PowerSupplier/Enabled": true,
+            "PowerSupplier/CurrentSupply": 5084.961
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 5084.961,
+            "PowerNetworkBattery/CurrentSupply": 84.96103,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 51000.113
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 84.96102,
+            "PowerNetworkBattery/CurrentSupply": 85,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 50000,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "breaker_False": {
+          "Apc/MainBreakerEnabled": false,
+          "PowerNetworkBattery/CanDischarge": false
+        },
+        "small_dark": {
+          "powered": true,
+          "received": 0,
+          "load": 0,
+          "on": true,
+          "visual": "Empty",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Empty"
+        },
+        "tube_dark": {
+          "powered": false,
+          "received": 0,
+          "load": 25,
+          "on": true,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        },
+        "breaker_True": {
+          "Apc/MainBreakerEnabled": true,
+          "PowerNetworkBattery/CanDischarge": true
+        },
+        "empty_with_live_control": {
+          "fixture": {
+            "powered": true,
+            "received": 0,
+            "load": 0,
+            "on": true,
+            "visual": "Empty",
+            "lit": false,
+            "lightEnabled": false,
+            "clientLightEnabled": false,
+            "clientLit": false,
+            "clientVisual": "Empty"
+          },
+          "control": {
+            "powered": true,
+            "received": 25,
+            "load": 25,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          }
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "124529",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "APCBasic",
+      "scenario": "power-bulb-replace",
+      "status": "passed",
+      "gameplayMechanics": "power_bulb_replace_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T21:32:28.958908+00:00",
+      "elapsedSeconds": 37.785,
+      "observations": {
+        "small_lit": {
+          "powered": true,
+          "received": 60,
+          "load": 60,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "tube_lit": {
+          "powered": true,
+          "received": 25,
+          "load": 25,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "baseline": {
+          "generator": {
+            "PowerSupplier/Enabled": true,
+            "PowerSupplier/CurrentSupply": 5084.961
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 5084.961,
+            "PowerNetworkBattery/CurrentSupply": 84.96103,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 40666.7
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 84.96102,
+            "PowerNetworkBattery/CurrentSupply": 85,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 50000,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "breaker_False": {
+          "Apc/MainBreakerEnabled": false,
+          "PowerNetworkBattery/CanDischarge": false
+        },
+        "small_dark": {
+          "powered": true,
+          "received": 0,
+          "load": 0,
+          "on": true,
+          "visual": "Empty",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Empty"
+        },
+        "tube_dark": {
+          "powered": false,
+          "received": 0,
+          "load": 25,
+          "on": true,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        },
+        "breaker_True": {
+          "Apc/MainBreakerEnabled": true,
+          "PowerNetworkBattery/CanDischarge": true
+        },
+        "broken_with_live_control": {
+          "fixture": {
+            "powered": true,
+            "received": 0,
+            "load": 0,
+            "on": true,
+            "visual": "Broken",
+            "lit": false,
+            "lightEnabled": false,
+            "clientLightEnabled": false,
+            "clientLit": false,
+            "clientVisual": "Broken"
+          },
+          "control": {
+            "powered": true,
+            "received": 25,
+            "load": 25,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          }
+        },
+        "broken_bulb": {
+          "LightBulb/State": "Broken"
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "125147",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "APCBasic",
+      "scenario": "power-light-tune",
+      "status": "passed",
+      "gameplayMechanics": "power_light_tune_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T21:33:03.219028+00:00",
+      "elapsedSeconds": 34.235,
+      "observations": {
+        "small_lit": {
+          "powered": true,
+          "received": 60,
+          "load": 60,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "tube_lit": {
+          "powered": true,
+          "received": 25,
+          "load": 25,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "baseline": {
+          "generator": {
+            "PowerSupplier/Enabled": true,
+            "PowerSupplier/CurrentSupply": 5084.961
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 5084.961,
+            "PowerNetworkBattery/CurrentSupply": 84.96103,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 42333.38
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 84.96102,
+            "PowerNetworkBattery/CurrentSupply": 85,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 50000,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "tube_dark": {
+          "powered": false,
+          "received": 0,
+          "load": 25,
+          "on": true,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        },
+        "breaker_False": {
+          "Apc/MainBreakerEnabled": false,
+          "PowerNetworkBattery/CanDischarge": false
+        },
+        "small_dark": {
+          "powered": true,
+          "received": 0,
+          "load": 0,
+          "on": true,
+          "visual": "Empty",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Empty"
+        },
+        "breaker_True": {
+          "Apc/MainBreakerEnabled": true,
+          "PowerNetworkBattery/CanDischarge": true
+        },
+        "tuned_client_light": {
+          "PointLight/Color": "#4D8DFFFF",
+          "PointLight/Radius": 3,
+          "PointLight/Energy": 1.5
+        },
+        "tuned_bulb": {
+          "LightBulb/Color": "#4D8DFFFF",
+          "LightBulb/LightRadius": 3,
+          "LightBulb/LightEnergy": 1.5
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "125677",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "APCBasic",
+      "scenario": "power-light-switch",
+      "status": "passed",
+      "gameplayMechanics": "power_light_switch_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T21:37:11.925018+00:00",
+      "elapsedSeconds": 248.65,
+      "observations": {
+        "small_lit": {
+          "powered": true,
+          "received": 60,
+          "load": 60,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "tube_lit": {
+          "powered": true,
+          "received": 25,
+          "load": 25,
+          "on": true,
+          "visual": "On",
+          "lit": true,
+          "lightEnabled": true,
+          "clientLightEnabled": true,
+          "clientLit": true,
+          "clientVisual": "On"
+        },
+        "baseline": {
+          "generator": {
+            "PowerSupplier/Enabled": true,
+            "PowerSupplier/CurrentSupply": 5084.961
+          },
+          "substation": {
+            "PowerNetworkBattery/CurrentReceiving": 5084.961,
+            "PowerNetworkBattery/CurrentSupply": 84.96103,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 43166.72
+          },
+          "apc": {
+            "Apc/MainBreakerEnabled": true,
+            "PowerNetworkBattery/CanDischarge": true,
+            "PowerNetworkBattery/CurrentReceiving": 84.96102,
+            "PowerNetworkBattery/CurrentSupply": 85,
+            "PowerNetworkBattery/NetworkBattery/CurrentStorage": 50000,
+            "Battery/MaxCharge": 50000,
+            "Battery/ChargeRate": 0
+          }
+        },
+        "switch_True": {
+          "linked": {
+            "powered": true,
+            "received": 60,
+            "load": 60,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          },
+          "unlinked": {
+            "powered": true,
+            "received": 25,
+            "load": 25,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          }
+        },
+        "small_dark": {
+          "powered": true,
+          "received": 0,
+          "load": 0,
+          "on": false,
+          "visual": "Off",
+          "lit": false,
+          "lightEnabled": false,
+          "clientLightEnabled": false,
+          "clientLit": false,
+          "clientVisual": "Off"
+        },
+        "switch_False": {
+          "linked": {
+            "powered": true,
+            "received": 0,
+            "load": 0,
+            "on": false,
+            "visual": "Off",
+            "lit": false,
+            "lightEnabled": false,
+            "clientLightEnabled": false,
+            "clientLit": false,
+            "clientVisual": "Off"
+          },
+          "unlinked": {
+            "powered": true,
+            "received": 25,
+            "load": 25,
+            "on": true,
+            "visual": "On",
+            "lit": true,
+            "lightEnabled": true,
+            "clientLightEnabled": true,
+            "clientLit": true,
+            "clientVisual": "On"
+          }
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "129002",
+        "ownedFixturesDeleted": true
+      },
+      "switchSequence": [
+        {
+          "label": "switch_True",
+          "states": {
+            "linked": {
+              "powered": true,
+              "received": 60,
+              "load": 60,
+              "on": true,
+              "visual": "On",
+              "lit": true,
+              "lightEnabled": true,
+              "clientLightEnabled": true,
+              "clientLit": true,
+              "clientVisual": "On"
+            },
+            "unlinked": {
+              "powered": true,
+              "received": 25,
+              "load": 25,
+              "on": true,
+              "visual": "On",
+              "lit": true,
+              "lightEnabled": true,
+              "clientLightEnabled": true,
+              "clientLit": true,
+              "clientVisual": "On"
+            }
+          }
+        },
+        {
+          "label": "switch_False",
+          "states": {
+            "linked": {
+              "powered": true,
+              "received": 0,
+              "load": 0,
+              "on": false,
+              "visual": "Off",
+              "lit": false,
+              "lightEnabled": false,
+              "clientLightEnabled": false,
+              "clientLit": false,
+              "clientVisual": "Off"
+            },
+            "unlinked": {
+              "powered": true,
+              "received": 25,
+              "load": 25,
+              "on": true,
+              "visual": "On",
+              "lit": true,
+              "lightEnabled": true,
+              "clientLightEnabled": true,
+              "clientLit": true,
+              "clientVisual": "On"
+            }
+          }
+        },
+        {
+          "label": "switch_True",
+          "states": {
+            "linked": {
+              "powered": true,
+              "received": 60,
+              "load": 60,
+              "on": true,
+              "visual": "On",
+              "lit": true,
+              "lightEnabled": true,
+              "clientLightEnabled": true,
+              "clientLit": true,
+              "clientVisual": "On"
+            },
+            "unlinked": {
+              "powered": true,
+              "received": 25,
+              "load": 25,
+              "on": true,
+              "visual": "On",
+              "lit": true,
+              "lightEnabled": true,
+              "clientLightEnabled": true,
+              "clientLit": true,
+              "clientVisual": "On"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "testPairStopped": {
+    "client": 14880,
+    "server": 11524,
+    "verified": true,
+    "userPairPreserved": [
+      22136,
+      26072
+    ]
+  }
+}

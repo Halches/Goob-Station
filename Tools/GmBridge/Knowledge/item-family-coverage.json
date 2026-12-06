@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-28",
+  "familyCount": 16,
+  "completedPrimaryRoutes": 16,
+  "allCatalogGameplayVerified": false,
+  "families": [
+    {
+      "id": "trigger.timer",
+      "representatives": "ExGrenade, GrenadeFlashBang, SmokeGrenade",
+      "verification": "in_game_representative",
+      "scope": "Штатная активация/сброс; дополнительно реальное разрушение ExGrenade, Flashed и защита очками GrenadeFlashBang, Smoke spread/expiry. Оглушение/химический дым отдельно.",
+      "evidence": "catalog-functions-verification.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "item.toggle",
+      "representatives": "Welder",
+      "verification": "in_game_representative",
+      "scope": "Включение/выключение с реальными Enabled и сменой размера.",
+      "evidence": "item-functions-completion.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "light.handheld",
+      "representatives": "FlashlightLantern и другие перечисленные варианты",
+      "verification": "in_game_representative",
+      "scope": "Штатное включение/выключение света; ограничения питания сохраняются.",
+      "evidence": "item-catalog-verification.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "tool.multiple",
+      "representatives": "Omnitool и пять других инструментов",
+      "verification": "in_game_representative",
+      "scope": "Режимы; у Omnitool дополнительно фактическое открепление/крепление Rack.",
+      "evidence": "item-functions-completion.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "tool.welder",
+      "representatives": "Welder",
+      "verification": "in_game_representative",
+      "scope": "Нативный ремонт Railing5→0 и расход топлива, затем выключение.",
+      "evidence": "item-functions-completion.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "power.cell",
+      "representatives": "PowerCellSmall, прочие перечисленные батареи, WeaponLaserGun",
+      "verification": "in_game_representative",
+      "scope": "GM заряд50/100%; настоящий заряд PowerCellSmall в заряднике и извлечение; расход лазера.",
+      "evidence": "item-functions-completion.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "storage.grid",
+      "representatives": "ClothingBackpack",
+      "verification": "in_game_representative",
+      "scope": "Открытие/закрытие окна, Use-вставка Crowbar; Toolshed insertion/removal отдельно.",
+      "evidence": "inventory-verification.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "storage.entity",
+      "representatives": "CrateGenericSteel",
+      "verification": "in_game_representative",
+      "scope": "Открытие/закрытие, вставка/извлечение собственной вещи.",
+      "evidence": "inventory-verification.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "atmos.gas_tank",
+      "representatives": "OxygenTankFilled, AirTankFilled, EmergencyOxygenTankFilled",
+      "verification": "in_game_representative",
+      "scope": "Выход газа/закрытие; реальное дыхание с двумя масками и отключение.",
+      "evidence": "priority-item-functions-verification.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "medical.healing",
+      "representatives": "Ointment, Brutepack",
+      "verification": "in_game_representative",
+      "scope": "Лечение лёгкой Heat/Blunt раны груди с фактическим расходом стека.",
+      "evidence": "priority-item-functions-verification.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "chemistry.injector",
+      "representatives": "Syringe",
+      "verification": "in_game_representative",
+      "scope": "Нативные draw/inject по бутылке и живому MobHuman; настоящий bloodstream, кровь с DNA, mixed medicine dose и уменьшение урона.",
+      "evidence": "catalog-functions-verification.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "weapon.gun",
+      "representatives": "WeaponPistolMk58, WeaponLaserGun",
+      "verification": "in_game_representative",
+      "scope": "Попадание и расход патрона/энергии, пустой пистолет — отрицательный случай.",
+      "evidence": "priority-item-functions-verification.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "weapon.ammunition",
+      "representatives": "Mk58 и его магазин/патроны",
+      "verification": "in_game_representative",
+      "scope": "Извлечение/возврат магазина, затвор и досылание с учётом новых ID.",
+      "evidence": "priority-item-functions-verification.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "inventory.clothing",
+      "representatives": "ClothingUniformJumpsuitColorGrey, цилиндр и прочие слоты из опыта",
+      "verification": "in_game_representative",
+      "scope": "QuickEquip и точные слоты; полный PassengerGear,false отдельно.",
+      "evidence": "inventory-verification.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "access.id",
+      "representatives": "ID-карта и AirlockSecurityLocked",
+      "verification": "in_game_representative",
+      "scope": "Прямые поля карты; штатная ID-консоль с default/configured gate, имя/должность/Engineering, PDA swap/light/pen.",
+      "evidence": "catalog-functions-verification.json",
+      "allMatchingPrototypesVerified": false
+    },
+    {
+      "id": "instrument.midi",
+      "representatives": "HarmonicaInstrument",
+      "verification": "in_game_representative",
+      "scope": "Реальный локальный MIDI, продвижение тактов и серверный Playing, штатный Stop.",
+      "evidence": "item-functions-completion.json",
+      "allMatchingPrototypesVerified": false
+    }
+  ],
+  "remainingVariants": [
+    "Конкретные взрыв/вспышка/дым гранат; отсчёт сам по себе не доказывает эффект.",
+    "Инъекции в живой организм и реактивные/смешанные лекарства.",
+    "Расширенные операции PDA/ID-консоли, особые замки и права.",
+    "Поведение всех вариантов9717 прототипов и всех их компонентных комбинаций.",
+    "Ручная стыковка dock, многоклиентская слышимость и MIDI-группы."
+  ]
+}

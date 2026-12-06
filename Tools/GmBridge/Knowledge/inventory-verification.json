@@ -1,0 +1,160 @@
+{
+  "date": "2026-11-28",
+  "scope": "isolated localhost only; all game calls through official MCP SDK ss14-gm",
+  "contentCommit": "e55c74b7b06a1110ef2f91927e2900e0a7148a8b",
+  "engineCommit": "74d17821d2eea2fc0e7e6906ee5e04075c8a1cb9",
+  "historicalProcessIdsOnly": true,
+  "server": "127.0.0.1:12418",
+  "processId": 23464,
+  "serverProcessId": 22108,
+  "session": "9795ea2a811446ef81105c883494d466",
+  "serverAutomation": false,
+  "externalCorvaxUsed": false,
+  "sources": [
+    {
+      "path": ".artifacts/gm-knowledge-atmos/inventory-results.json",
+      "sha256": "ab6bc2e141e70c27f8608fa346d966ea6b5380ff4be8ebe05a1fd5f934a533ed"
+    }
+  ],
+  "cases": [
+    {
+      "case": "inventory-spawn-ensure",
+      "status": "passed",
+      "slot": "head",
+      "firstHat": "132556",
+      "preservedAfterEnsure": [
+        "132556"
+      ],
+      "noCandidateLeak": true
+    },
+    {
+      "case": "inventory-tryput-occupied",
+      "status": "passed",
+      "result": "replaced_and_old_item_on_floor",
+      "warning": "This build implements tryput as Put, so it DOES NOT refuse occupied slots",
+      "oldHat": "132556",
+      "newHat": "131796",
+      "oldParent": "116663"
+    },
+    {
+      "case": "inventory-forceput",
+      "status": "passed",
+      "equipped": "132556",
+      "deletedOldOwnedHat": "131796"
+    },
+    {
+      "case": "inventory-copy-equipment",
+      "status": "passed",
+      "source": "132556",
+      "toolshedCopy": "132600",
+      "classicCopyFalse": "132617",
+      "classicCopyTrue": "132630",
+      "sourcePreserved": true,
+      "falseDropsOld": true,
+      "trueDeletesOld": true,
+      "scope": "head clothing only; held items/backpack contents not claimed"
+    },
+    {
+      "case": "inventory-forcespawn",
+      "status": "passed",
+      "newHat": "132638",
+      "deletedOldHat": "132556"
+    },
+    {
+      "case": "inventory-setoutfit",
+      "status": "passed",
+      "startingGear": "PassengerGear",
+      "doSpecial": false,
+      "containers": {
+        "body_part_slot_right hand": [],
+        "body_part_slot_left hand": [],
+        "shoes": [
+          "132661"
+        ],
+        "jumpsuit": [
+          "132658"
+        ],
+        "outerClothing": [],
+        "gloves": [],
+        "neck": [],
+        "mask": [],
+        "eyes": [],
+        "ears": [
+          "132647"
+        ],
+        "head": [],
+        "pocket1": [],
+        "pocket2": [],
+        "suitstorage": [],
+        "id": [
+          "132649"
+        ],
+        "belt": [],
+        "back": [
+          "132660"
+        ],
+        "body_root_part": [
+          "131704"
+        ],
+        "identity": [
+          "131699"
+        ],
+        "Cuffable": [],
+        "ensnare": [],
+        "diseaseContainer": [],
+        "actions": [
+          "131700",
+          "131701"
+        ],
+        "solution@bloodstream": [
+          "131702"
+        ],
+        "solution@bloodstreamTemporary": [
+          "131703"
+        ]
+      },
+      "oldHatPreservedOnFloor": "132630",
+      "scope": "whole outfit replacement; job specials disabled; not a single-slot edit"
+    },
+    {
+      "case": "storage-toolshed-insert-fasttake",
+      "status": "passed",
+      "inserted": [
+        "131839"
+      ],
+      "after": {
+        "storagebase": []
+      },
+      "removedItemParent": "116663"
+    },
+    {
+      "case": "storage-entitystorage-add-remove",
+      "status": "passed",
+      "container": {
+        "entity_storage": [
+          "131839"
+        ],
+        "paper_label": []
+      },
+      "after": {
+        "entity_storage": [],
+        "paper_label": []
+      },
+      "item": "131839",
+      "locker": "132530",
+      "prototype": "CrateGenericSteel"
+    }
+  ],
+  "cleanup": "Owned test client23464 and isolated server22108 stopped; both absent in fresh CIM inventory. Test fixtures disposed with server. Previous client-selection file restored without launch/reconnect.",
+  "supplementalEvidence": {
+    "case": "storage-entitystorage-add-remove",
+    "source": ".artifacts/gm-knowledge-atmos/inventory-results.jsonl",
+    "sha256": "6558da239a076d1f79d751e32c25d5990f4c3f96c3efb1cec009331918e1e64a",
+    "line": 269,
+    "tool": "gm_observe",
+    "observedEntity": "131839",
+    "observedParent": "116663",
+    "prototype": "Crowbar",
+    "scope": "Last actual native entity read after rmstorage; original8 case records kept unchanged"
+  }
+}

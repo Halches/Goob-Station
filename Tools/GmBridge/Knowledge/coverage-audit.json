@@ -1,0 +1,711 @@
+{
+  "auditDate": "2026-11-28",
+  "timezone": "Europe/Moscow",
+  "baselineCommit": "cd69b1bd1",
+  "baseline": {
+    "recipes": 107,
+    "in_game": 53,
+    "catalog_only": 54
+  },
+  "current": {
+    "recipes": 335,
+    "in_game": 335,
+    "catalog_only": 0
+  },
+  "remainingExistingUnverified": 0,
+  "safeRemainingExistingUnverified": 0,
+  "excludedFromNewRuns": 0,
+  "reusedProof": {
+    "sourceLog": "bin/GmKnowledge/item-behavior-trials.jsonl",
+    "case": "storage:ClothingBackpack",
+    "at": "2026-11-27T19:53:57.229798+00:00",
+    "status": "passed",
+    "cleanupVerified": true,
+    "resultRowSha256": "959bf8623541114725ec35cba78c310d2b41a79b30583222aab929587da62503",
+    "checks": [
+      "native open/close input",
+      "actual StorageWindow appeared/disappeared",
+      "native pickup/insert",
+      "Crowbar in storagebase",
+      "actor hand empty"
+    ],
+    "scope": "storage_ui_and_insertion_only",
+    "newGameplayRun": false
+  },
+  "blocker": {
+    "id": "B1",
+    "action": "Start isolated Content.Client.exe for127.0.0.1:12415",
+    "reason": "Automatic approval review rejected command: blocked by policy; no detailed reason supplied",
+    "clientProcessCreated": false,
+    "noEquivalentRetry": true,
+    "renewedUserAuthorization": true,
+    "retryAfterAuthorization": "Rejected before command execution: blocked by policy; no more detailed reason supplied",
+    "requiredNextStep": "Environment permits normal isolated launch, or user starts private test pair and supplies test client PID; never use working client",
+    "status": "resolved",
+    "resolution": "Subsequent explicitly authorized isolated pair started normally on127.0.0.1:12418; live MCP verification succeeded. Old launch rejection remains historical, not a current blocker."
+  },
+  "scope": {
+    "workingRoundUsed": false,
+    "doorsRetested": false,
+    "powerRetested": false,
+    "networkAccessChanged": false,
+    "permissionsChanged": false,
+    "remoteControlMechanismsChanged": false,
+    "published": false,
+    "externalCorvaxUsed": false,
+    "externalCorvaxRequiresDirectRequest": true,
+    "ordinaryRolesOfOwnTestActorsChanged": true,
+    "accountPermissionsChanged": false,
+    "powerFixtureReused": true
+  },
+  "sections": [
+    {
+      "id": "atmosphere",
+      "title": "Атмосфера",
+      "recipeIds": [
+        "atmos.inspect",
+        "atmos.addgas",
+        "atmos.fillgas",
+        "atmos.removegas",
+        "atmos.temperature",
+        "atmos.map",
+        "atmos.repair",
+        "atmos.pause"
+      ],
+      "status": "passed",
+      "items": [
+        {
+          "id": "atmos.inspect",
+          "title": "Посмотреть газ и давление",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "atmos.addgas",
+          "title": "Добавить газ в тайл",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "atmos.fillgas",
+          "title": "Заполнить грид газом",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "atmos.removegas",
+          "title": "Убрать газ или создать вакуум",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "atmos.temperature",
+          "title": "Изменить температуру тайла или грида",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "atmos.map",
+          "title": "Настроить атмосферу карты",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "atmos.repair",
+          "title": "Восстановить инфраструктуру атмосферы",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "atmos.pause",
+          "title": "Приостановить расчёт атмосферы",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "title": "Инвентарь и хранение",
+      "recipeIds": [
+        "inventory.outfit",
+        "inventory.spawn",
+        "inventory.move",
+        "inventory.copy",
+        "storage.inspect",
+        "storage.insert",
+        "storage.add"
+      ],
+      "status": "passed",
+      "items": [
+        {
+          "id": "inventory.outfit",
+          "title": "Выдать экипировку или наряд",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/inventory.md; inventory-verification.json; isolated MCP client12418,2026-11-28; eight cases"
+        },
+        {
+          "id": "inventory.spawn",
+          "title": "Выдать предмет в конкретный слот",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/inventory.md; inventory-verification.json; isolated MCP client12418,2026-11-28; eight cases"
+        },
+        {
+          "id": "inventory.move",
+          "title": "Переместить существующий предмет в слот",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/inventory.md; inventory-verification.json; isolated MCP client12418,2026-11-28; eight cases"
+        },
+        {
+          "id": "inventory.copy",
+          "title": "Скопировать экипировку",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/inventory.md; inventory-verification.json; isolated MCP client12418,2026-11-28; eight cases"
+        },
+        {
+          "id": "storage.inspect",
+          "title": "Посмотреть содержимое хранилища",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/coverage-audit.json; bin/GmKnowledge/item-behavior-trials.jsonl, storage:ClothingBackpack, 2026-11-27T19:53:57Z, passed+cleanupVerified; reused on2026-11-28, no new live test"
+        },
+        {
+          "id": "storage.insert",
+          "title": "Положить предмет в хранилище",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/inventory-verification.json; прежний native Use: coverage-audit.json reusedProof"
+        },
+        {
+          "id": "storage.add",
+          "title": "Поместить сущность в существующий шкаф или ящик и извлечь",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/inventory.md; inventory-verification.json; isolated MCP client12418,2026-11-28; eight cases"
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "title": "Реагенты и растворы",
+      "recipeIds": [
+        "chemistry.reagent",
+        "chemistry.solution"
+      ],
+      "status": "passed",
+      "items": [
+        {
+          "id": "chemistry.reagent",
+          "title": "Добавить реагент в раствор",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/chemistry-body.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "chemistry.solution",
+          "title": "Изменить объём и температуру раствора",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/chemistry-body.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "transforms",
+      "title": "Размер и положение",
+      "recipeIds": [
+        "entity.scale",
+        "entity.rotate"
+      ],
+      "status": "passed",
+      "items": [
+        {
+          "id": "entity.scale",
+          "title": "Изменить размер объекта",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/chemistry-body.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "entity.rotate",
+          "title": "Повернуть или переподчинить объект",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/chemistry-body.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "title": "Части тела, защита и питание организма",
+      "recipeIds": [
+        "body.add-hand",
+        "body.parts",
+        "body.godmode",
+        "body.nutrition"
+      ],
+      "status": "passed",
+      "items": [
+        {
+          "id": "body.add-hand",
+          "title": "Добавить отдельную рабочую кисть",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/chemistry-body.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "body.parts",
+          "title": "Работать с ногами головой и органами",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/chemistry-body.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "body.godmode",
+          "title": "Включить бессмертие",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/chemistry-body.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "body.nutrition",
+          "title": "Изменить голод и жажду",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/chemistry-body.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "station",
+      "title": "Собственная тестовая станция",
+      "recipeIds": [
+        "station.rename",
+        "station.grid-membership",
+        "station.alert",
+        "station.announcement",
+        "station.logs",
+        "station.fax",
+        "station.bounties"
+      ],
+      "status": "passed",
+      "items": [
+        {
+          "id": "station.rename",
+          "title": "Переименовать станцию",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "station.grid-membership",
+          "title": "Добавить или убрать грид станции",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "station.alert",
+          "title": "Изменить уровень угрозы",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "station.announcement",
+          "title": "Сделать объявление",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "station.logs",
+          "title": "Открыть административные логи",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "station.fax",
+          "title": "Работать с факсом и админскими панелями",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "station.bounties",
+          "title": "Обновить награды станции",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "title": "Собственные карты и декали",
+      "recipeIds": [
+        "map.load-map",
+        "map.initialize",
+        "map.tiles",
+        "map.decals"
+      ],
+      "status": "passed",
+      "items": [
+        {
+          "id": "map.load-map",
+          "title": "Загрузить целую карту",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "map.initialize",
+          "title": "Инициализировать загруженную карту",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "map.tiles",
+          "title": "Заменить тайлы пола и стен",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "map.decals",
+          "title": "Добавить изменить или убрать декали",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "title": "Безопасные события, погода и звук",
+      "recipeIds": [
+        "event.rules-list",
+        "event.rule-start",
+        "event.rule-stop",
+        "event.probability",
+        "event.weather",
+        "event.sound"
+      ],
+      "status": "passed",
+      "items": [
+        {
+          "id": "event.rules-list",
+          "title": "Посмотреть активные игровые правила",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "event.rule-start",
+          "title": "Запустить игровое событие или правило",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "event.rule-stop",
+          "title": "Остановить выбранное событие",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "event.probability",
+          "title": "Оценить вероятность событий",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "event.weather",
+          "title": "Задать погоду на карте",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "event.sound",
+          "title": "Проиграть звук всем или выбранным игрокам",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "shuttles",
+      "title": "Собственный шаттл и тестовая эвакуация",
+      "recipeIds": [
+        "shuttle.call",
+        "shuttle.recall",
+        "shuttle.launch",
+        "shuttle.move"
+      ],
+      "status": "passed",
+      "items": [
+        {
+          "id": "shuttle.call",
+          "title": "Вызвать эвакуационный шаттл",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "shuttle.recall",
+          "title": "Отозвать эвакуационный шаттл",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "shuttle.launch",
+          "title": "Досрочно запустить шаттл",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "shuttle.move",
+          "title": "Переместить или стыковать грид",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "lookup",
+      "title": "Поиск прототипов без повторного спавна",
+      "recipeIds": [
+        "prototype.find"
+      ],
+      "status": "passed",
+      "items": [
+        {
+          "id": "prototype.find",
+          "title": "Найти подходящий прототип",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/native-mind-control.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "mind",
+      "recipeIds": [
+        "mind.ghost",
+        "mind.sentient",
+        "mind.ghostrole",
+        "mind.role",
+        "mind.objective"
+      ],
+      "items": [
+        {
+          "id": "mind.ghost",
+          "title": "Стать админ-призраком",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "mind.sentient",
+          "title": "Сделать объект управляемым",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/native-mind-control.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "mind.ghostrole",
+          "title": "Создать роль для призраков",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "mind.role",
+          "title": "Добавить или убрать роль разума",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "mind.objective",
+          "title": "Назначить или убрать цель",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "native_control",
+      "recipeIds": [
+        "control.cancel",
+        "vv.invoke"
+      ],
+      "items": [
+        {
+          "id": "control.cancel",
+          "title": "Отменить ожидающую операцию",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/native-mind-control.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "vv.invoke",
+          "title": "Вызвать штатный системный метод",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/native-mind-control.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "ambient_station_light",
+      "recipeIds": [
+        "light.ambient",
+        "light.station"
+      ],
+      "items": [
+        {
+          "id": "light.ambient",
+          "title": "Изменить фоновое освещение карты",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/atmos-map-commands.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        },
+        {
+          "id": "light.station",
+          "title": "Выключить или включить освещение станции",
+          "status": "passed",
+          "verification": "in_game",
+          "evidence": "Tools/GmBridge/Knowledge/station-events-shuttles.md; gm-completion-verification.json; isolated MCP fixture12418,2026-11-28"
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "newAtmosFamilies": [
+    {
+      "id": "ventilation",
+      "status": "covered_in_game_stated_scope",
+      "evidence": "atmos-devices-verification.json"
+    },
+    {
+      "id": "scrubber",
+      "status": "covered_in_game_stated_scope",
+      "evidence": "atmos-devices-verification.json"
+    },
+    {
+      "id": "pressure_and_volume_pumps",
+      "status": "covered_in_game_stated_scope",
+      "evidence": "atmos-devices-verification.json"
+    },
+    {
+      "id": "air_alarm",
+      "status": "covered_in_game_stated_scope",
+      "evidence": "atmos-devices-verification.json"
+    }
+  ],
+  "cleanup": {
+    "clientProcessId": 4928,
+    "serverProcessId": 20408,
+    "clientClosed": true,
+    "serverClosed": true,
+    "processExecutableAndConfigCheckedBeforeStop": true,
+    "selectionFileRestored": true,
+    "launchOrReconnectPerformed": false,
+    "afterTrialSessionObserved": "2a18ea068cba4392accae473f77b41f0",
+    "note": "After the completed recorded trial the same isolated pair entered a new session. No old-session gameplay mutations were sent; only owned local processes were closed."
+  },
+  "offlineVerification": {
+    "knowledgeTests": 39,
+    "scenarioTests": 87,
+    "mcpTests": 26,
+    "result": "passed"
+  },
+  "newProof": {
+    "atmosphere": "atmos-devices-verification.json",
+    "inventory": "inventory-verification.json"
+  },
+  "cleanupHistory": {
+    "startedPrivateServer": 1272,
+    "privateServerStopped": true,
+    "testClientLaunchRejectedBeforeCreation": true,
+    "workingPairObservedAlive": [
+      22136,
+      26072
+    ],
+    "historicalPidsNotFutureTargets": true
+  },
+  "completion": {
+    "baselineCommit": "aedd106c8",
+    "initialUnverified": 47,
+    "actualPassedRecipes": 47,
+    "documented": 47,
+    "remainingRecipes": [],
+    "proof": "gm-completion-verification.json",
+    "status": "complete",
+    "additionalItemRecipes": 5,
+    "successfulRunnerPhases": 45,
+    "review": {
+      "mode": "fresh-context read-only whole-task review",
+      "rawJournalHashesChecked": 68,
+      "operationIdsLocated": 305,
+      "pinnedLoopbackStatusResponses": 148,
+      "materialFindings": "Natural-language retrieval gaps fixed by scoped keywords and red/green lookup tests; stale audit fields finalized. No other substantial evidence/instruction findings.",
+      "resolutions": [
+        "5 explicit item action recipes added for MCP lookup",
+        "grid move, event stop, solution temperature, station fax natural requests covered",
+        "MIDI adjective and Omnitool mode phrases covered"
+      ]
+    },
+    "liveMcpSearchVerified": true
+  },
+  "historicalQueue": {
+    "remainingExistingUnverified": 47,
+    "safeRemainingExistingUnverified": 38,
+    "excludedFromNewRuns": 9,
+    "newGameplayRuns": 16,
+    "caveat": "New4 atmospheric families verified in8 cases; original8 native atmos command cards remain untested. Inventory7/7 with narrowly stated gear/slot/storage examples. Other sections remain pending, not blocked by B1.",
+    "nextAfterAtmosphere": "inventory completed in stated scope; next chemistry",
+    "excludedRecipeIds": [
+      "mind.ghost",
+      "mind.sentient",
+      "mind.ghostrole",
+      "mind.role",
+      "mind.objective",
+      "control.cancel",
+      "vv.invoke",
+      "light.ambient",
+      "light.station"
+    ]
+  },
+  "itemFamilyCoverage": "item-family-coverage.json",
+  "excludedRecipeIds": [],
+  "nextAfterAtmosphere": null,
+  "caveat": "All47 initial gaps have scoped in-game cases. Five additional exact item recipes make tested routes directly searchable. All16 families have representative primary routes; not all gameplay combinations of9717 prototypes.",
+  "overallStatus": "in_progress",
+  "overallProgress": "catalog-progress.json"
+}

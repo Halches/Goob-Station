@@ -1,0 +1,11 @@
+diff --git a/Robust.Client/UserInterface/FileDialogManager.cs b/Robust.Client/UserInterface/FileDialogManager.cs
+index 27342c8..f7f6819 100644
+--- a/Robust.Client/UserInterface/FileDialogManager.cs
++++ b/Robust.Client/UserInterface/FileDialogManager.cs
+@@ -26,2 +26,6 @@ internal sealed class FileDialogManager(IClydeInternal clyde) : IFileDialogManag
+     {
++#if GM_CLIENT_BRIDGE
++        if (Content.GmBridge.GmHost.Enabled)
++            return await Content.GmBridge.GmNative.PromptFile(isSave, filters);
++#endif
+         if (clyde.FileDialogImpl is { } impl)

@@ -1,0 +1,868 @@
+{
+  "verifiedDate": "2026-11-28",
+  "timezone": "Europe/Moscow",
+  "verificationLocalDates": [
+    "2026-11-27",
+    "2026-11-28"
+  ],
+  "server": "127.0.0.1:12415",
+  "serverAutomation": false,
+  "contentRevision": "e55c74b7b06a1110ef2f91927e2900e0a7148a8b",
+  "primaryPrototype": "AirlockSecurityLocked",
+  "normalActor": "MobHuman, no Ghost/BypassInteractionChecks/own Access; ID slot empty, explicit cards only",
+  "scenarios": 9,
+  "passed": 9,
+  "evidence": "bin/GmKnowledge/door-access-trials.jsonl",
+  "evidenceSha256": "046b0e42d71e600cb03b3b7b9ec39aa31b17f555761534c7fe6d8579c31122b9",
+  "runner": "Tools/GmBridge/Scenarios/door_access_trials.py",
+  "room": "Sealed air-filled 0..8 grid, x=4 wall column with doorway(4,4); inherent gravity prepared for physical walking cases",
+  "fixturePower": "ApcPowerReceiver.NeedsPower=false and PowerDisabled=false; receiver/Airlock/DoorBolt Powered=true via native system update",
+  "noDirectDoorStateWrites": true,
+  "reconciledStoppedAttempts": [
+    {
+      "case": "door-open-close:AirlockSecurityLocked",
+      "error": "Original map/world position was not restored; fixtures retained"
+    },
+    {
+      "case": "door-bolts-closed:AirlockSecurityLocked",
+      "error": "Actor position preparation did not read back"
+    }
+  ],
+  "reconciliations": [
+    {
+      "case": "door-open-close:AirlockSecurityLocked",
+      "note": "Observed AdminObserver; client-only move reverted; authoritative server VV scalar restored 4.5,4.5, deleted four explicit own roots and verified absence"
+    },
+    {
+      "case": "door-bolts-closed:AirlockSecurityLocked",
+      "note": "Observed actor, restored observer/map/world position, deleted all four own roots and verified absence. Arena inherent gravity enabled before next actors."
+    }
+  ],
+  "offlineTests": {
+    "scenarioSuite": 65,
+    "knowledgeSuite": 15,
+    "status": "passed"
+  },
+  "limitations": [
+    "Only stated prototype and content revision; not all doors or power failures/welding/hacking.",
+    "Open/closed airtight flags checked; pressure differential and actual atmospheric flow were not measured.",
+    "VV AccessLists edits do not reproduce configurator configuration events.",
+    "Universal configurator was dropped before permission tests; normal AccessConfigurator not tested.",
+    "IDs in observations are historical test-round IDs, never live targets."
+  ],
+  "cases": [
+    {
+      "id": "AirlockSecurityLocked",
+      "scenario": "door-open-close",
+      "status": "passed",
+      "gameplayMechanics": "door_open_close_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T20:55:15.777891+00:00",
+      "elapsedSeconds": 14.551,
+      "reader": {
+        "provider": "board",
+        "initialAccessLists": [
+          [
+            "Security"
+          ]
+        ],
+        "enabled": true,
+        "denyTags": [],
+        "accessKeys": []
+      },
+      "observations": {
+        "power_preparation": {
+          "ApcPowerReceiver/Powered": true,
+          "Airlock/Powered": true,
+          "DoorBolt/Powered": true
+        },
+        "opened": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        },
+        "closed": {
+          "Door/State": "Closed",
+          "Airtight/AirBlocked": true,
+          "Physics/CanCollide": true,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "127625",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "AirlockSecurityLocked",
+      "scenario": "door-access-matrix",
+      "status": "passed",
+      "gameplayMechanics": "door_access_matrix_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T20:55:35.310517+00:00",
+      "elapsedSeconds": 19.495,
+      "reader": {
+        "provider": "board",
+        "initialAccessLists": [
+          [
+            "Security"
+          ]
+        ],
+        "enabled": true,
+        "denyTags": [],
+        "accessKeys": []
+      },
+      "observations": {
+        "power_preparation": {
+          "ApcPowerReceiver/Powered": true,
+          "Airlock/Powered": true,
+          "DoorBolt/Powered": true
+        },
+        "matrix_none": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "matrix_Security": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        },
+        "matrix_Engineering": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "matrix": {
+          "Security": true,
+          "Engineering": false
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "128014",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "AirlockSecurityLocked",
+      "scenario": "door-bolts-closed",
+      "status": "passed",
+      "gameplayMechanics": "door_bolts_closed_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T20:57:49.242667+00:00",
+      "elapsedSeconds": 20.742,
+      "reader": {
+        "provider": "board",
+        "initialAccessLists": [
+          [
+            "Security"
+          ]
+        ],
+        "enabled": true,
+        "denyTags": [],
+        "accessKeys": []
+      },
+      "observations": {
+        "arena_gravity": {
+          "Gravity/Enabled": true,
+          "Gravity/Inherent": true
+        },
+        "power_preparation": {
+          "ApcPowerReceiver/Powered": true,
+          "Airlock/Powered": true,
+          "DoorBolt/Powered": true
+        },
+        "bolted_blocked_walk": {
+          "map": "28",
+          "worldX": 3.6550007,
+          "worldY": 4.5
+        },
+        "unbolted_passage": {
+          "map": "28",
+          "worldX": 7.4398494,
+          "worldY": 4.5
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "130062",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "AirlockSecurityLocked",
+      "scenario": "door-bolts-open",
+      "status": "passed",
+      "gameplayMechanics": "door_bolts_open_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T20:58:06.223965+00:00",
+      "elapsedSeconds": 16.943,
+      "reader": {
+        "provider": "board",
+        "initialAccessLists": [
+          [
+            "Security"
+          ]
+        ],
+        "enabled": true,
+        "denyTags": [],
+        "accessKeys": []
+      },
+      "observations": {
+        "arena_gravity": {
+          "Gravity/Enabled": true,
+          "Gravity/Inherent": true
+        },
+        "power_preparation": {
+          "ApcPowerReceiver/Powered": true,
+          "Airlock/Powered": true,
+          "DoorBolt/Powered": true
+        },
+        "bolted_open": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": true,
+          "Airlock/EmergencyAccess": false
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "130349",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "AirlockSecurityLocked",
+      "scenario": "door-emergency",
+      "status": "passed",
+      "gameplayMechanics": "door_emergency_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T20:58:20.425386+00:00",
+      "elapsedSeconds": 14.167,
+      "reader": {
+        "provider": "board",
+        "initialAccessLists": [
+          [
+            "Security"
+          ]
+        ],
+        "enabled": true,
+        "denyTags": [],
+        "accessKeys": []
+      },
+      "observations": {
+        "arena_gravity": {
+          "Gravity/Enabled": true,
+          "Gravity/Inherent": true
+        },
+        "power_preparation": {
+          "ApcPowerReceiver/Powered": true,
+          "Airlock/Powered": true,
+          "DoorBolt/Powered": true
+        },
+        "initial_no_card": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "emergency_no_card": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": true
+        },
+        "restored_no_card": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "130598",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "AirlockSecurityLocked",
+      "scenario": "door-vv-access",
+      "status": "passed",
+      "gameplayMechanics": "door_vv_access_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T20:59:00.815633+00:00",
+      "elapsedSeconds": 40.359,
+      "reader": {
+        "provider": "board",
+        "initialAccessLists": [
+          [
+            "Security"
+          ]
+        ],
+        "enabled": true,
+        "denyTags": [],
+        "accessKeys": []
+      },
+      "observations": {
+        "arena_gravity": {
+          "Gravity/Enabled": true,
+          "Gravity/Inherent": true
+        },
+        "power_preparation": {
+          "ApcPowerReceiver/Powered": true,
+          "Airlock/Powered": true,
+          "DoorBolt/Powered": true
+        },
+        "before_none": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "before_Security": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        },
+        "before_Engineering": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "before": {
+          "Security": true,
+          "Engineering": false
+        },
+        "after_none": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "after_Security": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "after_Engineering": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        },
+        "after": {
+          "Security": false,
+          "Engineering": true
+        },
+        "restored_none": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "restored_Security": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        },
+        "restored_Engineering": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "restored": {
+          "Security": true,
+          "Engineering": false
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "131217",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "AirlockSecurityLocked",
+      "scenario": "door-access-groups",
+      "status": "passed",
+      "gameplayMechanics": "door_access_groups_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T20:59:37.714796+00:00",
+      "elapsedSeconds": 36.876,
+      "reader": {
+        "provider": "board",
+        "initialAccessLists": [
+          [
+            "Security"
+          ]
+        ],
+        "enabled": true,
+        "denyTags": [],
+        "accessKeys": []
+      },
+      "observations": {
+        "arena_gravity": {
+          "Gravity/Enabled": true,
+          "Gravity/Inherent": true
+        },
+        "power_preparation": {
+          "ApcPowerReceiver/Powered": true,
+          "Airlock/Powered": true,
+          "DoorBolt/Powered": true
+        },
+        "OR_security": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        },
+        "OR_engineering": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        },
+        "OR_no_card": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "AND_security": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "AND_engineering": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "AND_both_hands": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        },
+        "restored_security": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "131780",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "AirlockSecurityLocked",
+      "scenario": "door-reader-disable",
+      "status": "passed",
+      "gameplayMechanics": "door_reader_disable_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T20:59:54.986104+00:00",
+      "elapsedSeconds": 17.23,
+      "reader": {
+        "provider": "board",
+        "initialAccessLists": [
+          [
+            "Security"
+          ]
+        ],
+        "enabled": true,
+        "denyTags": [],
+        "accessKeys": []
+      },
+      "observations": {
+        "arena_gravity": {
+          "Gravity/Enabled": true,
+          "Gravity/Inherent": true
+        },
+        "power_preparation": {
+          "ApcPowerReceiver/Powered": true,
+          "Airlock/Powered": true,
+          "DoorBolt/Powered": true
+        },
+        "enabled_no_card": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "disabled_no_card": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        },
+        "reenabled_no_card": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "132100",
+        "ownedFixturesDeleted": true
+      }
+    },
+    {
+      "id": "AirlockSecurityLocked",
+      "scenario": "door-ui-access",
+      "status": "passed",
+      "gameplayMechanics": "door_ui_access_only",
+      "cleanupVerified": true,
+      "completedAtUtc": "2026-11-27T21:00:52.827591+00:00",
+      "elapsedSeconds": 57.799,
+      "reader": {
+        "provider": "board",
+        "initialAccessLists": [
+          [
+            "Security"
+          ]
+        ],
+        "enabled": true,
+        "denyTags": [],
+        "accessKeys": []
+      },
+      "observations": {
+        "arena_gravity": {
+          "Gravity/Enabled": true,
+          "Gravity/Inherent": true
+        },
+        "power_preparation": {
+          "ApcPowerReceiver/Powered": true,
+          "Airlock/Powered": true,
+          "DoorBolt/Powered": true
+        },
+        "before_none": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "before_Security": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        },
+        "before_Engineering": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "before": {
+          "Security": true,
+          "Engineering": false
+        },
+        "after_none": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "after_Security": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "after_Engineering": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        },
+        "after": {
+          "Security": false,
+          "Engineering": true
+        },
+        "restored_none": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "restored_Security": {
+          "Door/State": "Open",
+          "Airtight/AirBlocked": false,
+          "Physics/CanCollide": false,
+          "DoorBolt/BoltsDown": false,
+          "Airlock/EmergencyAccess": false
+        },
+        "restored_Engineering": {
+          "states": [
+            "Denying",
+            "Denying",
+            "Closed"
+          ],
+          "frame": {
+            "Door/State": "Closed",
+            "Airtight/AirBlocked": true,
+            "Physics/CanCollide": true,
+            "DoorBolt/BoltsDown": false,
+            "Airlock/EmergencyAccess": false
+          }
+        },
+        "restored": {
+          "Security": true,
+          "Engineering": false
+        }
+      },
+      "cleanup": {
+        "originalActorRestored": true,
+        "returnedActor": "132866",
+        "ownedFixturesDeleted": true
+      },
+      "uiChangeHistory": [
+        {
+          "label": "ui_Engineering",
+          "accessLists": [
+            [
+              "Engineering"
+            ],
+            [
+              "Security"
+            ]
+          ]
+        },
+        {
+          "label": "ui_Security",
+          "accessLists": [
+            [
+              "Engineering"
+            ]
+          ]
+        },
+        {
+          "label": "ui_Security",
+          "accessLists": [
+            [
+              "Engineering"
+            ],
+            [
+              "Security"
+            ]
+          ]
+        },
+        {
+          "label": "ui_Engineering",
+          "accessLists": [
+            [
+              "Security"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

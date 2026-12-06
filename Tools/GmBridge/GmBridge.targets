@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <OutputPath>$(MSBuildThisFileDirectory)../../bin/GmBuild/$(MSBuildProjectName)/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Content.Client'">
+    <StartupObject>Content.GmBridge.GmClientProgram</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Robust.Client'">
+    <DefineConstants>$(DefineConstants);GM_CLIENT_BRIDGE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Content.Client'">
+    <Compile Include="$(MSBuildThisFileDirectory)Content/*.cs" Link="GmBridge/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Robust.Client'">
+    <Compile Include="$(MSBuildThisFileDirectory)Core/*.cs" Link="GmBridge/Core/%(Filename)%(Extension)" />
+    <Compile Include="$(MSBuildThisFileDirectory)Engine/*.cs" Link="GmBridge/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

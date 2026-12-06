@@ -1,0 +1,228 @@
+{
+  "verifiedDate": "2026-11-27",
+  "server": "127.0.0.1:12415",
+  "serverAutomation": false,
+  "room": "Prepared sealed room with ordinary air",
+  "scenarios": 14,
+  "uniquePrimaryItems": 9,
+  "evidence": "bin/GmKnowledge/item-behavior-trials.jsonl",
+  "evidenceSha256": "775e454688695e5a699fb1ac654b5a6447476b91b5c9f8e3919811db5c8abd8f",
+  "cases": [
+    {
+      "id": "Syringe",
+      "scenario": "syringe-transfer",
+      "status": "passed",
+      "checks": [
+        "native pickup",
+        "bottle IgnoreClosed readback",
+        "native Water draw",
+        "source and destination Volume + reagent conservation",
+        "native in-hand mode switch",
+        "native beaker injection",
+        "automatic draw mode when empty"
+      ],
+      "gameplayMechanics": "syringe_container_draw_and_inject_only"
+    },
+    {
+      "id": "Syringe",
+      "scenario": "syringe-autofill",
+      "status": "passed",
+      "checks": [
+        "native pickup",
+        "bottle IgnoreClosed readback",
+        "native Water draw",
+        "source and destination Volume + reagent conservation",
+        "automatic inject mode when full",
+        "native beaker injection",
+        "automatic draw mode when empty"
+      ],
+      "gameplayMechanics": "syringe_container_draw_and_inject_only"
+    },
+    {
+      "id": "OxygenTankFilled",
+      "scenario": "gas-valve",
+      "status": "passed",
+      "checks": [
+        "native pickup",
+        "native alternative valve open/close",
+        "tank moles and chamber moles verified",
+        "closed tank retains positive gas reserve"
+      ],
+      "gameplayMechanics": "valve_release_to_atmosphere_and_close_only"
+    },
+    {
+      "id": "AirTankFilled",
+      "scenario": "gas-valve",
+      "status": "passed",
+      "checks": [
+        "native pickup",
+        "native alternative valve open/close",
+        "tank moles and chamber moles verified",
+        "closed tank retains positive gas reserve"
+      ],
+      "gameplayMechanics": "valve_release_to_atmosphere_and_close_only"
+    },
+    {
+      "id": "EmergencyOxygenTankFilled",
+      "scenario": "gas-valve",
+      "status": "passed",
+      "checks": [
+        "native pickup",
+        "native alternative valve open/close",
+        "tank moles and chamber moles verified",
+        "closed tank retains positive gas reserve"
+      ],
+      "gameplayMechanics": "valve_release_to_atmosphere_and_close_only"
+    },
+    {
+      "id": "OxygenTank",
+      "scenario": "gas-valve",
+      "status": "passed",
+      "checks": [
+        "native pickup",
+        "native alternative valve open/close",
+        "empty tank has no transferable gas",
+        "closed tank retains gas"
+      ],
+      "gameplayMechanics": "empty_tank_valve_negative_only"
+    },
+    {
+      "id": "WeaponPistolMk58",
+      "scenario": "pistol-fire",
+      "status": "passed",
+      "checks": [
+        "owned target damage increased",
+        "Gun.NextFire changed",
+        "one round consumed",
+        "original CartridgeAmmo.Spent false -> true",
+        "ammo and damage stable after release"
+      ],
+      "gameplayMechanics": "native_pistol_shot_hit_and_consumption"
+    },
+    {
+      "id": "Ointment",
+      "scenario": "topical-burn",
+      "status": "passed",
+      "checks": [
+        "owned attached chest identity",
+        "native TargetChest",
+        "normal damage command fixture",
+        "real wound severity and damage before use",
+        "passive healing disabled on fixture",
+        "native in-hand treatment DoAfter",
+        "chest damage and wound severity reached zero",
+        "exactly one item consumed",
+        "no extra consumption after completed treatment"
+      ],
+      "gameplayMechanics": "topical_light_chest_heat_wound_only"
+    },
+    {
+      "id": "Brutepack",
+      "scenario": "topical-blunt",
+      "status": "passed",
+      "checks": [
+        "owned attached chest identity",
+        "native TargetChest",
+        "normal damage command fixture",
+        "real wound severity and damage before use",
+        "passive healing disabled on fixture",
+        "native in-hand treatment DoAfter",
+        "chest damage and wound severity reached zero",
+        "exactly one item consumed",
+        "no extra consumption after completed treatment"
+      ],
+      "gameplayMechanics": "topical_light_chest_blunt_wound_only"
+    },
+    {
+      "id": "WeaponPistolMk58",
+      "scenario": "pistol-reload",
+      "status": "passed",
+      "checks": [
+        "same magazine removed to hands and reinserted",
+        "empty active hand after insertion",
+        "open bolt ejects live chambered round",
+        "close bolt chambers one magazine round",
+        "native rack ejects live round and chambers next",
+        "magazine count decreased exactly twice"
+      ],
+      "gameplayMechanics": "magazine_chamber_bolt_and_rack"
+    },
+    {
+      "id": "OxygenTankFilled",
+      "scenario": "gas-internals-ClothingMaskGas",
+      "status": "passed",
+      "checks": [
+        "native mask quick-equip",
+        "native tank pickup and UI connect/disconnect",
+        "tank user and body tank endpoints agree",
+        "actual breathing consumes tank gas",
+        "both endpoints clear after disconnect"
+      ],
+      "gameplayMechanics": "mask_tank_internals_connection_and_breathing_only"
+    },
+    {
+      "id": "OxygenTankFilled",
+      "scenario": "gas-internals-ClothingMaskBreath",
+      "status": "passed",
+      "checks": [
+        "native mask quick-equip",
+        "native tank pickup and UI connect/disconnect",
+        "tank user and body tank endpoints agree",
+        "actual breathing consumes tank gas",
+        "both endpoints clear after disconnect"
+      ],
+      "gameplayMechanics": "mask_tank_internals_connection_and_breathing_only"
+    },
+    {
+      "id": "WeaponPistolMk58",
+      "scenario": "pistol-empty",
+      "status": "passed",
+      "checks": [
+        "magazine absent",
+        "chamber empty",
+        "combat mode true",
+        "native fire attempted: Gun.NextFire changed",
+        "target damage unchanged",
+        "ammo remains zero",
+        "previously ejected live cartridge remains unspent"
+      ],
+      "gameplayMechanics": "native_empty_gun_negative_case"
+    },
+    {
+      "id": "WeaponLaserGun",
+      "scenario": "laser-fire",
+      "status": "passed",
+      "checks": [
+        "owned target damage increased",
+        "Gun.NextFire changed",
+        "one FireCost consumed",
+        "battery readback",
+        "charge and target damage stable after release"
+      ],
+      "gameplayMechanics": "native_laser_hit_and_charge_consumption"
+    }
+  ],
+  "importantConditions": [
+    "Valve retention tests prepare output pressure1kPa and retain positive gas; internals tests keep stock output.",
+    "Topical medicine tests disable both passive healing mechanisms only on disposable mannequin; native medicine unchanged.",
+    "Weapon fire needs graphical pointer input, verified centred east firing lane and actual damage+ammo/charge.",
+    "Syringe tests transfer Water between containers; body injections and other injectors not verified."
+  ],
+  "review": "No remaining confirmed P1/P2. Filled zero-to-zero retention corrected and repeated with positive reserve; native reload repeated after predicted-UID guard.",
+  "offlineTests": {
+    "scenarios": 59,
+    "knowledge": 14
+  },
+  "userRoundPreserved": {
+    "processId": 22136,
+    "server": "127.0.0.1:12414",
+    "session": "d0eefc5c88794bfc90cb7e529463d7c7",
+    "actor": "330649",
+    "connected": true
+  },
+  "priorityTestProcesses": {
+    "client": 21780,
+    "server": 27708,
+    "closed": true
+  }
+}

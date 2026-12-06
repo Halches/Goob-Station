@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-28",
+  "server": "127.0.0.1:12418",
+  "serverAutomation": false,
+  "externalCorvaxUsed": false,
+  "cases": [
+    {
+      "id": "Welder",
+      "scenario": "item-toggle-completion",
+      "families": [
+        "item.toggle"
+      ],
+      "status": "passed",
+      "gameplayMechanics": "native_toggle_with_size_and_welder_effect_then_off",
+      "checks": [
+        "ordinary Use pickup",
+        "native ActivateItemInHand on",
+        "ItemToggle.Activated and Welder.Enabled true; sizeSmall→Large",
+        "native off after actual cooldown; Small restored"
+      ],
+      "case": "item_routes_finish",
+      "evidence": "gm-completion-verification.json",
+      "session": "fda0d5daf0eb49b2bd28f3aef0d1dd14",
+      "sourceRevision": "e55c74b7b06a1110ef2f91927e2900e0a7148a8b",
+      "scope": "exact_item_and_scenario_only",
+      "recipeId": "item.welder.toggle"
+    },
+    {
+      "id": "Welder",
+      "scenario": "welding-repair-completion",
+      "families": [
+        "tool.welder"
+      ],
+      "status": "passed",
+      "gameplayMechanics": "native_repair_of_owned_damaged_railing_and_fuel_use",
+      "checks": [
+        "Railing real Blunt damage5→0",
+        "ordinary held Welder Use on Railing",
+        "fuel100→93.5 including ignition/burning and repair; not isolated repair cost"
+      ],
+      "case": "item_routes_finish",
+      "evidence": "gm-completion-verification.json",
+      "session": "fda0d5daf0eb49b2bd28f3aef0d1dd14",
+      "sourceRevision": "e55c74b7b06a1110ef2f91927e2900e0a7148a8b",
+      "scope": "exact_item_and_scenario_only",
+      "recipeId": "item.welder.repair"
+    },
+    {
+      "id": "HarmonicaInstrument",
+      "scenario": "midi-play-stop-completion",
+      "families": [
+        "instrument.midi"
+      ],
+      "status": "passed",
+      "gameplayMechanics": "native_local_midi_file_playback_and_server_start_stop",
+      "checks": [
+        "native file dialog with own generated20-second MIDI",
+        "client IsMidiOpen=true and renderer alive",
+        "PlayerTick190→872 of19200",
+        "server Instrument.Playing true→false after native Stop"
+      ],
+      "case": "midi_server_shuttle_prepare",
+      "evidence": "gm-completion-verification.json",
+      "session": "fda0d5daf0eb49b2bd28f3aef0d1dd14",
+      "sourceRevision": "e55c74b7b06a1110ef2f91927e2900e0a7148a8b",
+      "scope": "exact_item_and_scenario_only",
+      "recipeId": "item.instrument.midi"
+    },
+    {
+      "id": "PowerCellSmall",
+      "scenario": "charging-completion",
+      "families": [
+        "power.cell"
+      ],
+      "status": "passed",
+      "gameplayMechanics": "native_charger_insertion_real_charge_and_empty_hand_ejection",
+      "checks": [
+        "ordinary held cell Use on powered PowerCellRecharger",
+        "cell in charger_slot",
+        "LastCharge72/MaxCharge360, ChargeRate25W",
+        "empty-hand Use ejects same cell",
+        "after extraction360J and ChargeRate0"
+      ],
+      "case": "battery_route_reconcile",
+      "evidence": "gm-completion-verification.json",
+      "session": "fda0d5daf0eb49b2bd28f3aef0d1dd14",
+      "sourceRevision": "e55c74b7b06a1110ef2f91927e2900e0a7148a8b",
+      "scope": "exact_item_and_scenario_only",
+      "recipeId": "item.cell.charge"
+    },
+    {
+      "id": "Omnitool",
+      "scenario": "anchoring-completion",
+      "families": [
+        "tool.multiple"
+      ],
+      "status": "passed",
+      "gameplayMechanics": "native_mode_select_and_actual_anchor_unanchor",
+      "checks": [
+        "two ActivateItemInHand from initial Screwing select Anchoring",
+        "Tool.Qualities=[Anchoring]",
+        "ordinary Use on Rack",
+        "Transform.Anchored true→false→true after completed tool actions"
+      ],
+      "case": "battery_route_reconcile",
+      "evidence": "gm-completion-verification.json",
+      "session": "fda0d5daf0eb49b2bd28f3aef0d1dd14",
+      "sourceRevision": "e55c74b7b06a1110ef2f91927e2900e0a7148a8b",
+      "scope": "exact_item_and_scenario_only",
+      "recipeId": "item.multitool.anchor"
+    }
+  ],
+  "limits": [
+    "One local client; no claim about MIDI audibility for a second recipient.",
+    "One representative per newly filled route, not all matching prototypes.",
+    "Welder fuel delta combines ignition, idle burn and repair."
+  ]
+}

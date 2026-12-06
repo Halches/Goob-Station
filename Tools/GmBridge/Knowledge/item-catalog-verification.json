@@ -1,0 +1,1385 @@
+{
+  "verifiedDate": "2026-11-27",
+  "server": "127.0.0.1:12415",
+  "serverAutomation": false,
+  "sourceItemCount": 9717,
+  "runtimeAvailable": 9717,
+  "processedItemCount": 9717,
+  "gmOperationCounts": {
+    "gm_operations_verified": 9713,
+    "requires_individual_scenario": 4
+  },
+  "specialCases": [
+    {
+      "event": "result",
+      "id": "CarcTileSpawner",
+      "scenario": "map-init-replacement",
+      "status": "passed",
+      "checks": [
+        "spawner_removed",
+        "expected_replacement_spawned",
+        "replacement_deleted"
+      ],
+      "replacement": "CarcTileRRFF",
+      "rawUid": "147175",
+      "session": "a603f13c70654da78922c3534e278c28",
+      "gameplayMechanics": "single_random_replacement_verified"
+    },
+    {
+      "event": "result",
+      "id": "ClothingRandomSpawner",
+      "scenario": "map-init-replacement",
+      "status": "passed",
+      "checks": [
+        "spawner_removed",
+        "expected_replacement_spawned",
+        "replacement_deleted"
+      ],
+      "replacement": "ClothingUniformRandomShirt",
+      "rawUid": "147186",
+      "session": "a603f13c70654da78922c3534e278c28",
+      "gameplayMechanics": "single_random_replacement_verified"
+    },
+    {
+      "event": "result",
+      "id": "ShardCrystalRandom",
+      "scenario": "map-init-replacement",
+      "status": "passed",
+      "checks": [
+        "spawner_removed",
+        "expected_replacement_spawned",
+        "replacement_deleted"
+      ],
+      "replacement": "ShardCrystalBlack",
+      "rawUid": "147195",
+      "session": "a603f13c70654da78922c3534e278c28",
+      "gameplayMechanics": "single_random_replacement_verified"
+    },
+    {
+      "event": "result",
+      "id": "UniqueBlueshieldOfficerLockerTeleporter",
+      "scenario": "unique-marker-duplicate-rejection",
+      "status": "passed",
+      "checks": [
+        "existing_BlueshieldLocker_marker_read",
+        "new_duplicate_removed"
+      ],
+      "existingMarkerUids": [
+        "112210",
+        "112318"
+      ],
+      "rawUid": "147203",
+      "session": "a603f13c70654da78922c3534e278c28",
+      "gameplayMechanics": "duplicate_rejection_only_locker_delivery_not_tested"
+    }
+  ],
+  "successfulBatchCount": 405,
+  "sumSuccessfulBatchSeconds": 118.625,
+  "evidence": "bin/GmKnowledge/item-preflight.jsonl",
+  "evidenceSha256": "ee0f0446ea2b74d0e71aac8cf0b0d02b5ff4d91094f19fd40b9a16cd3417385a",
+  "limits": "GM spawn, Item.Size mutation/restore and deletion are checked. This does not verify every gameplay mechanic, combinations or every payload.",
+  "behaviorScenarios": {
+    "passed": 99,
+    "counts": {
+      "map-init-replacement": 3,
+      "unique-marker-duplicate-rejection": 1,
+      "battery": 46,
+      "light": 23,
+      "multiple-tool": 6,
+      "storage": 1,
+      "timer-use": 3,
+      "timer-activate": 1,
+      "clothing-equip": 1,
+      "syringe-transfer": 1,
+      "syringe-autofill": 1,
+      "gas-valve": 4,
+      "pistol-fire": 1,
+      "topical-burn": 1,
+      "topical-blunt": 1,
+      "pistol-reload": 1,
+      "gas-internals-ClothingMaskGas": 1,
+      "gas-internals-ClothingMaskBreath": 1,
+      "pistol-empty": 1,
+      "laser-fire": 1
+    },
+    "uniqueItems": 93,
+    "evidence": "bin/GmKnowledge/item-behavior-trials.jsonl",
+    "evidenceSha256": "775e454688695e5a699fb1ac654b5a6447476b91b5c9f8e3919811db5c8abd8f",
+    "cases": [
+      {
+        "id": "CarcTileSpawner",
+        "scenario": "map-init-replacement",
+        "status": "passed",
+        "gameplayMechanics": "single_random_replacement_verified",
+        "checks": [
+          "spawner_removed",
+          "expected_replacement_spawned",
+          "replacement_deleted"
+        ]
+      },
+      {
+        "id": "ClothingRandomSpawner",
+        "scenario": "map-init-replacement",
+        "status": "passed",
+        "gameplayMechanics": "single_random_replacement_verified",
+        "checks": [
+          "spawner_removed",
+          "expected_replacement_spawned",
+          "replacement_deleted"
+        ]
+      },
+      {
+        "id": "ShardCrystalRandom",
+        "scenario": "map-init-replacement",
+        "status": "passed",
+        "gameplayMechanics": "single_random_replacement_verified",
+        "checks": [
+          "spawner_removed",
+          "expected_replacement_spawned",
+          "replacement_deleted"
+        ]
+      },
+      {
+        "id": "UniqueBlueshieldOfficerLockerTeleporter",
+        "scenario": "unique-marker-duplicate-rejection",
+        "status": "passed",
+        "gameplayMechanics": "duplicate_rejection_only_locker_delivery_not_tested",
+        "checks": [
+          "existing_BlueshieldLocker_marker_read",
+          "new_duplicate_removed"
+        ]
+      },
+      {
+        "id": "PowerCellMedium",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "FlashlightLantern",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false",
+          "new observer restored",
+          "owned fixtures deleted"
+        ]
+      },
+      {
+        "id": "BatteryDisposable",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "BlueShieldShield",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "BlueShieldShieldFilled",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "BlueshieldMace",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "EnergyMagRifleDisabler",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "EnergyMagRifleIon",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "EnergyMagRifleLethal",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "EnergyMagRifleOverchargeLethal",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "MilitaryPowerCellBluespaceLMG",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "MilitaryPowerCellLMG",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "ModsuitCorePlasma",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "OrganSynthPowerCell",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCageHigh",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCageHighEmpty",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCageMedium",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCageMediumEmpty",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCageSmall",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCageSmallEmpty",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellBluespaceRevolver",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellBluespaceSMG",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellBluespaceSniper",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellHigh",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellHighPrinted",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellHyper",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellHyperPrinted",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellIRRevolver",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellIRSMG",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellIRSniper",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellIonRevolver",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellIonSMG",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellIonSniper",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellMediumPrinted",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellOverchargedRevolver",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellOverchargedSMG",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellOverchargedSniper",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellPotato",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellPulseSMG",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellPulseSniper",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellSmall",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellSmallPrinted",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellXrayRevolver",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellXraySMG",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerCellXraySniper",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerSink",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "Stunprod",
+        "scenario": "battery",
+        "status": "passed",
+        "gameplayMechanics": "gm_battery_charge_command_only",
+        "checks": [
+          "native setbatterypercent 50",
+          "LastCharge/MaxCharge=0.5",
+          "native setbatterypercent 100",
+          "LastCharge/MaxCharge=1",
+          "ChargeRate=0"
+        ]
+      },
+      {
+        "id": "PowerDrill",
+        "scenario": "multiple-tool",
+        "status": "passed",
+        "gameplayMechanics": "mode_switch_only",
+        "checks": [
+          "native mode input",
+          "CurrentEntry full cycle",
+          "Tool.Qualities for each mode",
+          "original mode restored"
+        ]
+      },
+      {
+        "id": "ClothingBackpack",
+        "scenario": "storage",
+        "status": "passed",
+        "gameplayMechanics": "storage_ui_and_insertion_only",
+        "checks": [
+          "native open/close input",
+          "actual StorageWindow appeared/disappeared",
+          "native pickup/insert",
+          "Crowbar in storagebase",
+          "actor hand empty"
+        ]
+      },
+      {
+        "id": "ExGrenade",
+        "scenario": "timer-use",
+        "status": "passed",
+        "gameplayMechanics": "timer_activation_only",
+        "checks": [
+          "Delay=10 readback",
+          "native activation",
+          "ActiveTimerTrigger",
+          "NextTrigger changed",
+          "outside actor hand",
+          "fixture deleted"
+        ]
+      },
+      {
+        "id": "GrenadeFlashBang",
+        "scenario": "timer-use",
+        "status": "passed",
+        "gameplayMechanics": "timer_activation_only",
+        "checks": [
+          "Delay=10 readback",
+          "native activation",
+          "ActiveTimerTrigger",
+          "NextTrigger changed",
+          "outside actor hand",
+          "fixture deleted"
+        ]
+      },
+      {
+        "id": "SmokeGrenade",
+        "scenario": "timer-use",
+        "status": "passed",
+        "gameplayMechanics": "timer_activation_only",
+        "checks": [
+          "Delay=10 readback",
+          "native activation",
+          "ActiveTimerTrigger",
+          "NextTrigger changed",
+          "outside actor hand",
+          "fixture deleted"
+        ]
+      },
+      {
+        "id": "ExGrenade",
+        "scenario": "timer-activate",
+        "status": "passed",
+        "gameplayMechanics": "timer_activation_only",
+        "checks": [
+          "Delay=10 readback",
+          "native activation",
+          "ActiveTimerTrigger",
+          "NextTrigger changed",
+          "outside actor hand",
+          "fixture deleted"
+        ]
+      },
+      {
+        "id": "BalloonAgent",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "BalloonCommander",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "BalloonElite",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "BalloonJuggernaut",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "BalloonOperative",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "ClothingHeadHatHardhatArmored",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "ClothingHeadHatHardhatBlue",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "ClothingHeadHatHardhatOrange",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "ClothingHeadHatHardhatRed",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "ClothingHeadHatHardhatWhite",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "ClothingHeadHatHardhatYellow",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "ClothingHeadHatHardhatYellowDark",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "ClothingHeadHelmetAtmosFire",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "ClothingHeadHelmetFire",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "FlashlightSeclite",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "Floodlight",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "Lamp",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "LampBanana",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "LampGold",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "LampInterrogator",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "Lantern",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "LanternFlash",
+        "scenario": "light",
+        "status": "passed",
+        "gameplayMechanics": "handheld_light_toggle_only",
+        "checks": [
+          "native world activation on/off",
+          "HandheldLight.Activated true/false",
+          "client PointLight.Enabled true/false"
+        ]
+      },
+      {
+        "id": "ClothingUniformJumpsuitColorGrey",
+        "scenario": "clothing-equip",
+        "status": "passed",
+        "gameplayMechanics": "native_quick_equip_only",
+        "checks": [
+          "native pickup",
+          "ActivateItemInHand",
+          "jumpsuit slot contains exact item",
+          "active hand empty",
+          "observer and owned cleanup"
+        ]
+      },
+      {
+        "id": "JawsOfLife",
+        "scenario": "multiple-tool",
+        "status": "passed",
+        "gameplayMechanics": "mode_switch_only",
+        "checks": [
+          "native mode input",
+          "CurrentEntry full cycle",
+          "Tool.Qualities for each mode",
+          "original mode restored"
+        ]
+      },
+      {
+        "id": "Omnitool",
+        "scenario": "multiple-tool",
+        "status": "passed",
+        "gameplayMechanics": "mode_switch_only",
+        "checks": [
+          "native mode input",
+          "CurrentEntry full cycle",
+          "Tool.Qualities for each mode",
+          "original mode restored"
+        ]
+      },
+      {
+        "id": "SonicScrewdriver",
+        "scenario": "multiple-tool",
+        "status": "passed",
+        "gameplayMechanics": "mode_switch_only",
+        "checks": [
+          "native mode input",
+          "CurrentEntry full cycle",
+          "Tool.Qualities for each mode",
+          "original mode restored"
+        ]
+      },
+      {
+        "id": "SyndicateJawsOfLife",
+        "scenario": "multiple-tool",
+        "status": "passed",
+        "gameplayMechanics": "mode_switch_only",
+        "checks": [
+          "native mode input",
+          "CurrentEntry full cycle",
+          "Tool.Qualities for each mode",
+          "original mode restored"
+        ]
+      },
+      {
+        "id": "ToolDebug",
+        "scenario": "multiple-tool",
+        "status": "passed",
+        "gameplayMechanics": "mode_switch_only",
+        "checks": [
+          "native mode input",
+          "CurrentEntry full cycle",
+          "Tool.Qualities for each mode",
+          "original mode restored"
+        ]
+      },
+      {
+        "id": "Syringe",
+        "scenario": "syringe-transfer",
+        "status": "passed",
+        "gameplayMechanics": "syringe_container_draw_and_inject_only",
+        "checks": [
+          "native pickup",
+          "bottle IgnoreClosed readback",
+          "native Water draw",
+          "source and destination Volume + reagent conservation",
+          "native in-hand mode switch",
+          "native beaker injection",
+          "automatic draw mode when empty"
+        ]
+      },
+      {
+        "id": "Syringe",
+        "scenario": "syringe-autofill",
+        "status": "passed",
+        "gameplayMechanics": "syringe_container_draw_and_inject_only",
+        "checks": [
+          "native pickup",
+          "bottle IgnoreClosed readback",
+          "native Water draw",
+          "source and destination Volume + reagent conservation",
+          "automatic inject mode when full",
+          "native beaker injection",
+          "automatic draw mode when empty"
+        ]
+      },
+      {
+        "id": "OxygenTankFilled",
+        "scenario": "gas-valve",
+        "status": "passed",
+        "gameplayMechanics": "valve_release_to_atmosphere_and_close_only",
+        "checks": [
+          "native pickup",
+          "native alternative valve open/close",
+          "tank moles and chamber moles verified",
+          "closed tank retains positive gas reserve"
+        ]
+      },
+      {
+        "id": "AirTankFilled",
+        "scenario": "gas-valve",
+        "status": "passed",
+        "gameplayMechanics": "valve_release_to_atmosphere_and_close_only",
+        "checks": [
+          "native pickup",
+          "native alternative valve open/close",
+          "tank moles and chamber moles verified",
+          "closed tank retains positive gas reserve"
+        ]
+      },
+      {
+        "id": "EmergencyOxygenTankFilled",
+        "scenario": "gas-valve",
+        "status": "passed",
+        "gameplayMechanics": "valve_release_to_atmosphere_and_close_only",
+        "checks": [
+          "native pickup",
+          "native alternative valve open/close",
+          "tank moles and chamber moles verified",
+          "closed tank retains positive gas reserve"
+        ]
+      },
+      {
+        "id": "OxygenTank",
+        "scenario": "gas-valve",
+        "status": "passed",
+        "gameplayMechanics": "empty_tank_valve_negative_only",
+        "checks": [
+          "native pickup",
+          "native alternative valve open/close",
+          "empty tank has no transferable gas",
+          "closed tank retains gas"
+        ]
+      },
+      {
+        "id": "WeaponPistolMk58",
+        "scenario": "pistol-fire",
+        "status": "passed",
+        "gameplayMechanics": "native_pistol_shot_hit_and_consumption",
+        "checks": [
+          "owned target damage increased",
+          "Gun.NextFire changed",
+          "one round consumed",
+          "original CartridgeAmmo.Spent false -> true",
+          "ammo and damage stable after release"
+        ]
+      },
+      {
+        "id": "Ointment",
+        "scenario": "topical-burn",
+        "status": "passed",
+        "gameplayMechanics": "topical_light_chest_heat_wound_only",
+        "checks": [
+          "owned attached chest identity",
+          "native TargetChest",
+          "normal damage command fixture",
+          "real wound severity and damage before use",
+          "passive healing disabled on fixture",
+          "native in-hand treatment DoAfter",
+          "chest damage and wound severity reached zero",
+          "exactly one item consumed",
+          "no extra consumption after completed treatment"
+        ]
+      },
+      {
+        "id": "Brutepack",
+        "scenario": "topical-blunt",
+        "status": "passed",
+        "gameplayMechanics": "topical_light_chest_blunt_wound_only",
+        "checks": [
+          "owned attached chest identity",
+          "native TargetChest",
+          "normal damage command fixture",
+          "real wound severity and damage before use",
+          "passive healing disabled on fixture",
+          "native in-hand treatment DoAfter",
+          "chest damage and wound severity reached zero",
+          "exactly one item consumed",
+          "no extra consumption after completed treatment"
+        ]
+      },
+      {
+        "id": "WeaponPistolMk58",
+        "scenario": "pistol-reload",
+        "status": "passed",
+        "gameplayMechanics": "magazine_chamber_bolt_and_rack",
+        "checks": [
+          "same magazine removed to hands and reinserted",
+          "empty active hand after insertion",
+          "open bolt ejects live chambered round",
+          "close bolt chambers one magazine round",
+          "native rack ejects live round and chambers next",
+          "magazine count decreased exactly twice"
+        ]
+      },
+      {
+        "id": "OxygenTankFilled",
+        "scenario": "gas-internals-ClothingMaskGas",
+        "status": "passed",
+        "gameplayMechanics": "mask_tank_internals_connection_and_breathing_only",
+        "checks": [
+          "native mask quick-equip",
+          "native tank pickup and UI connect/disconnect",
+          "tank user and body tank endpoints agree",
+          "actual breathing consumes tank gas",
+          "both endpoints clear after disconnect"
+        ]
+      },
+      {
+        "id": "OxygenTankFilled",
+        "scenario": "gas-internals-ClothingMaskBreath",
+        "status": "passed",
+        "gameplayMechanics": "mask_tank_internals_connection_and_breathing_only",
+        "checks": [
+          "native mask quick-equip",
+          "native tank pickup and UI connect/disconnect",
+          "tank user and body tank endpoints agree",
+          "actual breathing consumes tank gas",
+          "both endpoints clear after disconnect"
+        ]
+      },
+      {
+        "id": "WeaponPistolMk58",
+        "scenario": "pistol-empty",
+        "status": "passed",
+        "gameplayMechanics": "native_empty_gun_negative_case",
+        "checks": [
+          "magazine absent",
+          "chamber empty",
+          "combat mode true",
+          "native fire attempted: Gun.NextFire changed",
+          "target damage unchanged",
+          "ammo remains zero",
+          "previously ejected live cartridge remains unspent"
+        ]
+      },
+      {
+        "id": "WeaponLaserGun",
+        "scenario": "laser-fire",
+        "status": "passed",
+        "gameplayMechanics": "native_laser_hit_and_charge_consumption",
+        "checks": [
+          "owned target damage increased",
+          "Gun.NextFire changed",
+          "one FireCost consumed",
+          "battery readback",
+          "charge and target damage stable after release"
+        ]
+      }
+    ]
+  },
+  "knownTrialAdjustments": [
+    "Disposable AdminObserver is deleted by controlmob: return via aghost and verify new actor/map/position.",
+    "LampInterrogator and JawsOfLife require real UseDelay before the next activation; delays were honoured without editing cooldown."
+  ],
+  "tests": {
+    "scenarioUnitTests": 59,
+    "knowledgeUnitTests": 14,
+    "finalReview": "P2 durable pre-spawn journal and preserved route preconditions fixed; new red-green regressions passed."
+  },
+  "runtimeOnlyDiagnosticPrototypes": {
+    "count": 2,
+    "description": "GmBridgeSmoke test clones of Crowbar; outside stock source catalog; not spawned on server12415."
+  },
+  "userRoundPreserved": {
+    "processId": 22136,
+    "server": "127.0.0.1:12414",
+    "session": "d0eefc5c88794bfc90cb7e529463d7c7",
+    "actor": "330649",
+    "connected": true
+  },
+  "testProcessesClosed": {
+    "client": 24432,
+    "server": 26944,
+    "closed": true
+  },
+  "priorityContinuation": "Tools/GmBridge/Knowledge/priority-item-functions-verification.json",
+  "priorityTestProcesses": {
+    "client": 21780,
+    "server": 27708,
+    "closed": true
+  }
+}

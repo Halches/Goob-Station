@@ -1,0 +1,22 @@
+{
+  "verified": true,
+  "testedDate": "2026-11-27",
+  "contentBaseCommit": "e55c74b7b06a1110ef2f91927e2900e0a7148a8b",
+  "server": "127.0.0.1:12414",
+  "serverAutomation": false,
+  "newPrototypeLoaded": false,
+  "prototype": "SyndicateBomb",
+  "mapId": 44,
+  "bombNetEntity": "174805",
+  "operatorNetEntity": "174807",
+  "changedField": "TimerTrigger.Delay",
+  "beforeSeconds": 60,
+  "afterSeconds": 10,
+  "inactiveAfterEdit": true,
+  "activation": "invokeverb / Начать обратный отсчёт",
+  "activeTimerVerified": true,
+  "boltedVerified": true,
+  "removedAfterSeconds": 10.297,
+  "serverExplosionLogVerified": true,
+  "rawEvidence": "bin/GmClient/bomb-component-test.json"
+}

@@ -1,0 +1,1185 @@
+{
+  "schemaVersion": 1,
+  "title": "Штатные действия предметов Goob Station: кандидаты предварительной проверки",
+  "verification": "source_only",
+  "sourceRevision": "081868b555a18c260995e0d595a672fcd90bd334",
+  "reviewedAt": "2026-11-27",
+  "recipeCatalog": "Tools/GmBridge/Knowledge/recipes.json",
+  "scope": "Исследованы локальные C# и YAML. Игра, клиентский API и серверные процессы не запускались. Это планы будущих проверок, не результаты игровых испытаний.",
+  "executionPolicy": {
+    "default": "inspect_only",
+    "fixtureMode": "Только собственные фикстуры на отдельном тестовом endpoint в рамках порученной проверки; текущие игроки и станция не используются как испытательные цели.",
+    "dispatch": "Свежие session, actor и NetEntity; фиксированный allowlist целей; для зависимых действий читать результат предыдущего шага. После unknown/таймаута сначала выяснить итог, не повторять действие вслепую.",
+    "verbs": "listverbs <actorNetEntity> <targetNetEntity> требует Moderator; invokeverb <actorNetEntity> <targetNetEntity> \"<точный возвращённый verb>\" требует Admin. invokeverb собирает verbs с force=true и вызывает ExecuteVerb(forced=true): это штатный админский путь ГМ, а не доказательство обычной доступности/дальности/предусловий UI игрока. Конкретный callback может дополнительно проверять условия. Предпочитать точный verb по тексту, не тип первого попавшегося verb.",
+    "proof": "Квитанция input/console и изменение одного флага не доказывают механику. Проверять фактический побочный эффект, а затем штатно восстанавливать fixture либо удалять только собственные тестовые сущности.",
+    "composition": "Компоненты — классификаторы, не взаимоисключающие семейства. До выполнения изучить весь состав: другой обработчик может перехватить UseInHand/ActivateInWorld и запустить дополнительный эффект.",
+    "observations": "Сведения вне PVS, серверные поля и удаление могут быть недоступны клиенту. Для серверного VV нужны реальные права; отсутствие наблюдения означает unknown, а не pass.",
+    "preparation": "spawn/VV/добавление готовых компонентов допустимы как подготовка при наличии прав. Нельзя считать прямую запись Activated/Enabled или вызов метода системы доказательством штатной активации.",
+    "neverBatchBlindly": [
+      "взрывчатка и неизвестные trigger-эффекты",
+      "стрельба и заряжание оружия",
+      "инъекции и лечение живых игроков",
+      "открытие газовых клапанов",
+      "вскрытие занятого/герметичного контейнера",
+      "смена экипировки пользователя"
+    ],
+    "cooldown": "Перед повторной активацией учитывать реальный UseDelay/Delays[default]/Length и завершение предыдущего действия; не менять cooldown ради успешного теста. После unknown сначала прочитать квитанцию и состояние. Положительный readback не отменяет задержку перед следующим вводом."
+  },
+  "inputFunctions": {
+    "pickupOrInteract": "Use — свободная активная рука: InteractHandEvent и штатный pickup; предмет в активной руке: InteractUsing/AfterInteract на цель. Для предметных действий выключить combat mode.",
+    "useInHand": "ActivateItemInHand — точная строка BoundKeyFunction. C# имя ContentKeyFunctions.UseItemInHand. Поднимает UseInHandEvent, затем при отсутствии обработчика делает fallback в ActivateInWorldEvent.",
+    "activateInWorld": "ActivateItemInWorld — цель доступна в мире/контейнере и в пределах обычного взаимодействия; поднимает ActivateInWorldEvent.",
+    "alternative": "AltActivateItemInWorld/AltActivateItemInHand выбирают наиболее приоритетный AlternativeVerb; для массовой проверки предпочесть точный invokeverb.",
+    "drop": "Drop — выбрасывает предмет активной руки в допустимые координаты; проверить фактический контейнер и координаты.",
+    "sources": [
+      "Content.Shared/Input/ContentKeyFunctions.cs",
+      "Content.Shared/Hands/EntitySystems/SharedHandsSystem.Interactions.cs",
+      "Content.Shared/Interaction/SharedInteractionSystem.cs",
+      "Content.Shared/Item/SharedItemSystem.cs",
+      "Content.Server/Verbs/Commands/ListVerbsCommand.cs",
+      "Content.Server/Verbs/Commands/InvokeVerbCommand.cs"
+    ]
+  },
+  "families": [
+    {
+      "id": "trigger.timer",
+      "title": "TriggerOnUse / TriggerOnActivate + TimerTrigger",
+      "verification": "source_only",
+      "match": {
+        "any": [
+          "TriggerOnUse",
+          "TriggerOnActivate"
+        ],
+        "requires": [
+          "TimerTrigger"
+        ],
+        "inspectAlso": [
+          "ExplodeOnTrigger",
+          "Explosive",
+          "DeleteOnTrigger",
+          "SpawnOnTrigger",
+          "Destructible",
+          "RandomTimerTrigger"
+        ]
+      },
+      "native": [
+        {
+          "route": "pickup_use_drop",
+          "steps": [
+            "Обычная граната на полу: свободной активной рукой Use по гранате; подтвердить её в активной руке до запуска.",
+            "ActivateItemInHand один раз, затем сразу Drop в заранее выбранную точку; не вставлять между ними большой VV-запрос при коротком таймере.",
+            "После этой короткой последовательности подтвердить предмет вне руки, ActiveTimerTrigger и NextTrigger. Для проверки самого эффекта использовать отдельный заранее разрешённый полигон."
+          ]
+        },
+        {
+          "route": "activate_on_floor",
+          "steps": [
+            "Если для разовой задачи нужна активация с пола: на обычную гранату с TimerTrigger добавить существующий TriggerOnActivate через штатный VV/доступную команду добавления компонента.",
+            "Согласовать TriggerOnActivate.KeyOut с TimerTrigger.KeysIn: по умолчанию \"trigger\". RequireComplex=true требует подходящего актёра.",
+            "Прочитать Delay до запуска; ActivateItemInWorld по гранате. Проверить ActiveTimerTrigger/NextTrigger. Новый прототип не нужен."
+          ]
+        },
+        {
+          "route": "timer_verbs",
+          "steps": [
+            "Если DelayOptions содержит более одного значения, выбирать точный возвращённый alternative verb настройки таймера до запуска. Эти verbs меняют Delay, но сами не запускают таймер."
+          ]
+        }
+      ],
+      "before": [
+        "TriggerOnUse.KeyOut или TriggerOnActivate.KeyOut/RequireComplex",
+        "TimerTrigger.KeysIn/KeyOut/Delay/DelayOptions/NextTrigger",
+        "ActiveTimerTrigger отсутствует",
+        "Ключи downstream-эффектов: например ExplodeOnTrigger.KeysIn должны принимать TimerTrigger.KeyOut=\"timer\"",
+        "Фактическая активная рука, позиция, эффекты повреждения/разрушения"
+      ],
+      "after": [
+        "ActiveTimerTrigger присутствует; NextTrigger установлен в будущее; User указывает на активировавшего",
+        "После Drop предмет вне рук в разрешённом месте",
+        "По истечении времени ActiveTimerTrigger удаляется; проверить конкретный эффект: взрыв/созданные сущности/удаление/раствор, а не только звук"
+      ],
+      "fixtures": [
+        "Изолированный полигон и подходящий актёр с Hands и complex interaction",
+        "Отдельная обычная ExGrenade либо заранее разрешённая безопасная тренировочная граната; значения брать из фактического состава"
+      ],
+      "contraindications": [
+        "Не запускать автоматически на станции или рядом с игроками. У ExGrenade базовый таймер 3 секунды.",
+        "Одна TriggerOnUse не реагирует на ActivateItemInWorld. Добавление TriggerOnActivate — осознанная подготовка, а не штатная возможность любого исходного предмета.",
+        "Активный таймер не перезапускается вторым use. Изменение Delay после запуска не пересчитывает уже установленный NextTrigger.",
+        "Повреждение GrenadeBase может запустить эффект сразу; не проверять гранату ударами. При совпадающих ключах возможен немедленный downstream-эффект."
+      ],
+      "recipeRefs": [
+        "spawn.entity",
+        "spawn.syndicate_bomb.timer",
+        "targets.inspect"
+      ],
+      "sources": [
+        "Content.Shared/Trigger/Systems/TriggerSystem.Interaction.cs",
+        "Content.Shared/Trigger/Systems/TriggerSystem.cs",
+        "Content.Shared/Trigger/Systems/TriggerSystem.Timer.cs",
+        "Content.Shared/Trigger/Components/TimerTriggerComponent.cs",
+        "Content.Shared/Trigger/Components/Triggers/TriggerOnActivateComponent.cs",
+        "Resources/Prototypes/Entities/Objects/Weapons/Throwable/base_grenades.yml",
+        "Resources/Prototypes/Entities/Objects/Weapons/Throwable/grenades.yml"
+      ],
+      "testedRepresentative": {
+        "id": "trigger.timer",
+        "representatives": "ExGrenade, GrenadeFlashBang, SmokeGrenade",
+        "verification": "in_game_representative",
+        "scope": "Штатная активация отсчёта и сброс из руки; эффект каждой гранаты отдельный.",
+        "evidence": "item-catalog-verification.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "item.toggle",
+      "title": "Общий ItemToggle",
+      "verification": "source_only",
+      "match": {
+        "all": [
+          "ItemToggle"
+        ],
+        "inspectAlso": [
+          "ItemToggleHot",
+          "ItemToggleMeleeWeapon",
+          "ItemTogglePointLight",
+          "ItemToggleRequiresLock",
+          "Wieldable"
+        ]
+      },
+      "native": [
+        {
+          "input": "ActivateItemInHand",
+          "condition": "ItemToggle.OnUse=true"
+        },
+        {
+          "input": "ActivateItemInWorld",
+          "condition": "ItemToggle.OnActivate=true"
+        },
+        {
+          "command": "listverbs → invokeverb",
+          "condition": "Точный ActivationVerb включения/выключения; текст берётся из VerbToggleOn/VerbToggleOff."
+        }
+      ],
+      "before": [
+        "ItemToggle.Activated/OnUse/OnActivate/Predictable/WieldToggle",
+        "Ограничения топлива, батареи, замка и систем ItemToggleActivateAttemptEvent",
+        "Наличие опасных связанных компонентов"
+      ],
+      "after": [
+        "Activated сменился на ожидаемое значение",
+        "Связанный эффект изменился: PointLight.Enabled, размер, качество атаки, звук, префикс и т.п.",
+        "Штатное выключение вернуло исходный эффект"
+      ],
+      "fixtures": [
+        "Один разрешённый неопасный экземпляр; свободная рука",
+        "Для wield-зависимого варианта — обе руки и отдельный тест wield/unwield"
+      ],
+      "contraindications": [
+        "Нельзя запускать весь класс: сюда входят горячие инструменты и оружие.",
+        "Wield/unwield при WieldToggle=true может сам включать/выключать предмет.",
+        "Прямая запись Activated не воспроизводит события ItemToggled и проверки активации."
+      ],
+      "recipeRefs": [
+        "targets.inspect",
+        "light.entity"
+      ],
+      "sources": [
+        "Content.Shared/Item/ItemToggle/ItemToggleSystem.cs",
+        "Content.Shared/Item/ItemToggle/Components/ItemToggleComponent.cs",
+        "Content.Shared/Light/EntitySystems/ItemTogglePointLightSystem.cs",
+        "Resources/Prototypes/Entities/Objects/Tools/welders.yml"
+      ],
+      "testedRepresentative": {
+        "id": "item.toggle",
+        "representatives": "Welder",
+        "verification": "in_game_representative",
+        "scope": "Включение/выключение с реальными Enabled и сменой размера.",
+        "evidence": "item-functions-completion.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "light.handheld",
+      "title": "Фонари HandheldLight",
+      "verification": "source_only",
+      "match": {
+        "all": [
+          "HandheldLight"
+        ],
+        "requiresForLight": [
+          "PointLight"
+        ],
+        "inspectAlso": [
+          "PowerCellSlot",
+          "Battery",
+          "ItemToggle"
+        ]
+      },
+      "native": [
+        {
+          "input": "ActivateItemInWorld"
+        },
+        {
+          "input": "ActivateItemInHand",
+          "condition": "Если событие не перехвачено, fallback в ActivateInWorld."
+        },
+        {
+          "command": "listverbs → invokeverb",
+          "condition": "ActivationVerb verb-common-toggle-light при ToggleOnInteract=true."
+        },
+        {
+          "ui": "Предметное действие ActionToggleLight",
+          "condition": "Если действие выдано актёру."
+        }
+      ],
+      "before": [
+        "HandheldLight.Activated/ToggleOnInteract/Wattage/Level",
+        "PowerCellSlot.CellSlotId и фактическая ячейка либо внутренняя Battery",
+        "Текущий заряд не меньше Wattage; PointLight существует"
+      ],
+      "after": [
+        "HandheldLight.Activated=true и PointLight.Enabled=true",
+        "За ограниченный интервал заряд уменьшился; при выключении свет погас",
+        "Проверить штатный отказ без ячейки/с пустой ячейкой отдельным fixture"
+      ],
+      "fixtures": [
+        "FlashlightLantern",
+        "PowerCellMedium, отдельные заряженная/пустая ячейки и тёмный участок"
+      ],
+      "contraindications": [
+        "HandheldLight — отдельная система; не предполагать ItemToggle по названию фонаря.",
+        "Level — грубый индикатор, а не точное число джоулей.",
+        "Не извлекать ячейку чужого оборудования и не оставлять включённым после теста."
+      ],
+      "recipeRefs": [
+        "light.inspect",
+        "light.entity",
+        "power.battery"
+      ],
+      "sources": [
+        "Content.Shared/Light/SharedHandheldLightSystem.cs",
+        "Content.Shared/Light/Components/HandheldLightComponent.cs",
+        "Content.Server/Light/EntitySystems/HandheldLightSystem.cs",
+        "Resources/Prototypes/Entities/Objects/Tools/flashlights.yml"
+      ],
+      "testedRepresentative": {
+        "id": "light.handheld",
+        "representatives": "FlashlightLantern и другие перечисленные варианты",
+        "verification": "in_game_representative",
+        "scope": "Штатное включение/выключение света; ограничения питания сохраняются.",
+        "evidence": "item-catalog-verification.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "tool.multiple",
+      "title": "Tool / MultipleTool: дрель, челюсти жизни",
+      "verification": "source_only",
+      "match": {
+        "all": [
+          "Tool"
+        ],
+        "optional": [
+          "MultipleTool",
+          "Prying",
+          "PowerCellSlot",
+          "Battery"
+        ]
+      },
+      "native": [
+        {
+          "input": "ActivateItemInWorld",
+          "condition": "MultipleTool + complex interaction: циклическая смена CurrentEntry."
+        },
+        {
+          "input": "ActivateItemInHand",
+          "condition": "Fallback в world activation, если другой обработчик не перехватил use."
+        },
+        {
+          "input": "Use",
+          "condition": "Держать инструмент; щёлкнуть совместимую деталь при выключенном combat mode; дождаться нативного DoAfter."
+        }
+      ],
+      "before": [
+        "Tool.Qualities/SpeedModifier",
+        "MultipleTool.CurrentEntry/Entries/CurrentQualityName",
+        "Prying.Enabled/PryPowered и состояние выбранной детали",
+        "Батарея/расходники проверяются только если реально присутствуют"
+      ],
+      "after": [
+        "CurrentEntry и Tool.Qualities соответствуют выбранному режиму; Prying.Enabled согласован",
+        "Изменилось поле детали, ради которого используется инструмент: например Anchored/открытая панель/провод; DoAfter завершён",
+        "Звук дрели без изменения детали не считается успехом"
+      ],
+      "fixtures": [
+        "PowerDrill и отдельная деталь с доступным Screwing/Anchoring действием",
+        "JawsOfLife и отдельная дверь/деталь для Prying или Cutting",
+        "Явно заданный обратимый этап детали; проверять качества по исходникам системы цели"
+      ],
+      "contraindications": [
+        "В приведённых YAML PowerDrill/JawsOfLife нет Battery/PowerCellSlot; слово powered не означает расход заряда.",
+        "Нельзя без разбора кликать по мобам, проводке и инфраструктуре: инструмент также может быть оружием или выполнять разборку.",
+        "Прерывание движения/сменой руки не означает поломку инструмента."
+      ],
+      "recipeRefs": [
+        "targets.inspect"
+      ],
+      "sources": [
+        "Content.Shared/Tools/Systems/SharedToolSystem.MultipleTool.cs",
+        "Content.Shared/Tools/Systems/SharedToolSystem.cs",
+        "Content.Shared/Tools/Components/ToolComponent.cs",
+        "Content.Shared/Tools/Components/MultipleToolComponent.cs",
+        "Resources/Prototypes/Entities/Objects/Tools/tools.yml",
+        "Resources/Prototypes/Entities/Objects/Tools/jaws_of_life.yml"
+      ],
+      "testedRepresentative": {
+        "id": "tool.multiple",
+        "representatives": "Omnitool и пять других инструментов",
+        "verification": "in_game_representative",
+        "scope": "Режимы; у Omnitool дополнительно фактическое открепление/крепление Rack.",
+        "evidence": "item-functions-completion.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "tool.welder",
+      "title": "Сварка и топливо",
+      "verification": "source_only",
+      "match": {
+        "all": [
+          "Welder",
+          "Tool",
+          "ItemToggle"
+        ],
+        "inspectAlso": [
+          "SolutionContainerManager",
+          "ItemToggleHot"
+        ]
+      },
+      "native": [
+        {
+          "input": "ActivateItemInHand / ActivateItemInWorld",
+          "condition": "Включить через ItemToggle, затем выключить тем же нативным путём."
+        },
+        {
+          "input": "Use",
+          "condition": "Горящим инструментом по отдельной совместимой детали; DoAfter. Заправку проверять только выключенным инструментом."
+        }
+      ],
+      "before": [
+        "ItemToggle.Activated; Welder.Enabled/TankSafe/FuelSolutionName/FuelReagent/FuelLitCost/FuelConsumption",
+        "Реальный объём и состав раствора Welder",
+        "Tool.Qualities; состояние шва/повреждения целевой детали"
+      ],
+      "after": [
+        "ItemToggle.Activated и Welder.Enabled согласованы",
+        "При включении израсходован FuelLitCost; далее топливо убывает по FuelConsumption",
+        "После сварки состояние детали изменилось, дополнительно израсходовано требуемое топливо; после выключения Enabled=false"
+      ],
+      "fixtures": [
+        "Welder с WeldingFuel",
+        "Собственная подходящая повреждённая/свариваемая деталь и защита глаз актёра"
+      ],
+      "contraindications": [
+        "Горящий Welder опасен при заправке, если TankSafe=false; не проверять это массово.",
+        "Горячий инструмент/атака наносят урон; не использовать на игроках.",
+        "Пустой бак даёт штатный отказ; нельзя обходить его записью Enabled=true."
+      ],
+      "recipeRefs": [
+        "targets.inspect",
+        "chemistry.solution"
+      ],
+      "sources": [
+        "Content.Shared/Tools/Systems/SharedToolSystem.Welder.cs",
+        "Content.Shared/Tools/Components/WelderComponent.cs",
+        "Resources/Prototypes/Entities/Objects/Tools/welders.yml"
+      ],
+      "testedRepresentative": {
+        "id": "tool.welder",
+        "representatives": "Welder",
+        "verification": "in_game_representative",
+        "scope": "Нативный ремонт Railing5→0 и расход топлива, затем выключение.",
+        "evidence": "item-functions-completion.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "power.cell",
+      "title": "Battery / PowerCell / PowerCellSlot",
+      "verification": "source_only",
+      "match": {
+        "any": [
+          "Battery",
+          "PowerCell",
+          "PowerCellSlot"
+        ],
+        "inspectAlso": [
+          "ItemSlots",
+          "Riggable",
+          "BatterySelfRecharger",
+          "PowerCellDraw"
+        ]
+      },
+      "native": [
+        {
+          "input": "Use",
+          "condition": "Ячейка в активной руке → совместимое устройство с ItemSlots; штатная вставка с проверками."
+        },
+        {
+          "command": "listverbs → invokeverb",
+          "condition": "Точный штатный verb извлечения ячейки; ограничения ItemSlots и замков сохраняются."
+        },
+        {
+          "ui": "Поместить разрешённую ячейку/устройство в зарядник; затем включить потребитель"
+        },
+        {
+          "command": "setbatterypercent",
+          "condition": "Только подготовка fixture по существующей карточке power.battery; не проверка зарядника."
+        }
+      ],
+      "before": [
+        "Battery.MaxCharge/LastCharge/LastUpdate/ChargeRate/State",
+        "PowerCellSlot.CellSlotId/FitsInCharger, ItemSlots whitelist/locked и фактическое содержимое слота",
+        "Riggable и прочие опасные модификаторы"
+      ],
+      "after": [
+        "Ячейка находится именно в нужном ContainerSlot",
+        "Текущий заряд вырос в заряднике/снизился от штатного потребителя",
+        "Расчёт SharedBatterySystem.GetCharge = clamp(LastCharge + (now - LastUpdate)*ChargeRate, 0, MaxCharge); при ChargeRate=0 достаточно LastCharge",
+        "После извлечения устройство действительно потеряло питание либо перешло в предусмотренный режим"
+      ],
+      "fixtures": [
+        "PowerCellMedium и совместимый фонарь",
+        "Отдельный штатный работающий зарядник с питанием; пустая, частичная и полная ячейки"
+      ],
+      "contraindications": [
+        "Поля CurrentCharge в этой версии нет. StartingCharge применяется при MapInit, не является текущим зарядом.",
+        "BasePowerCell имеет Riggable/Explosive; неизвестную или изменённую ячейку нельзя автоматически заряжать/разряжать.",
+        "Не применять setbatterypercent к найденным батареям станции массово."
+      ],
+      "recipeRefs": [
+        "power.battery",
+        "power.inspect"
+      ],
+      "sources": [
+        "Content.Shared/Power/Components/BatteryComponent.cs",
+        "Content.Shared/Power/EntitySystems/SharedBatterySystem.API.cs",
+        "Content.Shared/PowerCell/PowerCellSystem.cs",
+        "Content.Shared/PowerCell/Components/PowerCellSlotComponent.cs",
+        "Content.Shared/Containers/ItemSlot/ItemSlotsSystem.cs",
+        "Resources/Prototypes/Entities/Objects/Power/powercells.yml"
+      ],
+      "testedRepresentative": {
+        "id": "power.cell",
+        "representatives": "PowerCellSmall, прочие перечисленные батареи, WeaponLaserGun",
+        "verification": "in_game_representative",
+        "scope": "GM заряд50/100%; настоящий заряд PowerCellSmall в заряднике и извлечение; расход лазера.",
+        "evidence": "item-functions-completion.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "storage.grid",
+      "title": "Storage: сумки и сетка предметов",
+      "verification": "source_only",
+      "match": {
+        "all": [
+          "Storage"
+        ],
+        "inspectAlso": [
+          "Lock",
+          "LockedStorage",
+          "StorageFill",
+          "Dumpable"
+        ]
+      },
+      "native": [
+        {
+          "input": "ActivateItemInWorld",
+          "condition": "OpenOnActivate=true и complex interaction открывают/закрывают Storage UI."
+        },
+        {
+          "input": "ActivateItemInHand",
+          "condition": "Через fallback activation, если use не перехвачен одеждой/другой системой."
+        },
+        {
+          "input": "Use",
+          "condition": "Разрешённый предмет в руке → хранилище при ClickInsert=true."
+        },
+        {
+          "ui": "Storage UI: извлечь/переложить конкретный предмет; OpenBackpack/OpenBelt — для экипированного слота."
+        },
+        {
+          "command": "storage:insert / storage:fasttake",
+          "condition": "Административная подготовка/сравнение по существующим карточкам; для проверки UI использовать обычный ввод."
+        }
+      ],
+      "before": [
+        "Storage.Grid/OccupiedGrid/StoredItems/MaxItemSize/Whitelist/Blacklist",
+        "ClickInsert/QuickInsert/AreaInsert/OpenOnActivate",
+        "ContainerManager.storagebase, блокировка, размеры и положение тестового предмета"
+      ],
+      "after": [
+        "Предмет исчез из руки и появился в storagebase/StoredItems с допустимой позицией",
+        "После извлечения тот же NetEntity в руке/на полу; содержимое и количества согласованы",
+        "UI действительно открыт; отрицательная проверка слишком большого/запрещённого предмета сохраняет его"
+      ],
+      "fixtures": [
+        "ClothingBackpack без чужого содержимого",
+        "Два собственных предмета разных допустимых размеров и один заведомо неподходящий"
+      ],
+      "contraindications": [
+        "QuickInsert/AreaInsert могут собрать окружающие предметы; не запускать в населённой комнате.",
+        "Не использовать dump/fasttake по чужому заполненному контейнеру.",
+        "UseInHand у одежды может надеть сумку вместо открытия; сначала читать состав и QuickEquip."
+      ],
+      "recipeRefs": [
+        "storage.inspect",
+        "storage.insert",
+        "inventory.move"
+      ],
+      "sources": [
+        "Content.Shared/Storage/StorageComponent.cs",
+        "Content.Shared/Storage/EntitySystems/SharedStorageSystem.cs",
+        "Content.Shared/Input/ContentKeyFunctions.cs",
+        "Resources/Prototypes/Entities/Clothing/Back/backpacks.yml"
+      ],
+      "testedRepresentative": {
+        "id": "storage.grid",
+        "representatives": "ClothingBackpack",
+        "verification": "in_game_representative",
+        "scope": "Открытие/закрытие окна, Use-вставка Crowbar; Toolshed insertion/removal отдельно.",
+        "evidence": "inventory-verification.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "storage.entity",
+      "title": "EntityStorage: шкафы и физические контейнеры",
+      "verification": "source_only",
+      "match": {
+        "all": [
+          "EntityStorage"
+        ],
+        "inspectAlso": [
+          "Lock",
+          "AccessReader",
+          "Weldable",
+          "Airtight"
+        ]
+      },
+      "native": [
+        {
+          "input": "ActivateItemInWorld",
+          "condition": "complex interaction → штатный ToggleOpen."
+        },
+        {
+          "command": "listverbs → invokeverb",
+          "condition": "Точный InteractionVerb открытия/закрытия; не обходить Weldable/Lock."
+        }
+      ],
+      "before": [
+        "EntityStorage.Open/Contents/Airtight/DeleteContentsOnDestruction",
+        "Lock.Locked и Weldable.IsWelded при наличии",
+        "Кто/что находится внутри и вокруг области захвата при закрытии"
+      ],
+      "after": [
+        "Open сменился",
+        "При открытии содержимое фактически выгружено; при закрытии захвачены только ожидаемые fixture",
+        "Не изменились чужие сущности; исходная дверь/замок восстановлены"
+      ],
+      "fixtures": [
+        "Отдельный пустой стандартный шкаф/ящик с EntityStorage",
+        "Один собственный неодушевлённый предмет; свободное пространство"
+      ],
+      "contraindications": [
+        "Открытие выпускает содержимое и может выпустить удерживаемый воздух; закрытие способно захватить существ.",
+        "Не тестировать на занятом, заваренном, герметичном или неизвестно заполненном шкафу.",
+        "Storage и EntityStorage — разные механики, нельзя выбирать сценарий только по русскому слову «ящик»."
+      ],
+      "recipeRefs": [
+        "storage.inspect",
+        "door.access"
+      ],
+      "sources": [
+        "Content.Shared/Storage/Components/EntityStorageComponent.cs",
+        "Content.Shared/Storage/EntitySystems/SharedEntityStorageSystem.cs",
+        "Resources/Prototypes/Entities/Structures/Storage/Closets/Lockers/base_structurelockers.yml",
+        "Content.Shared/Lock/LockComponent.cs",
+        "Content.Shared/Tools/Components/WeldableComponent.cs"
+      ],
+      "testedRepresentative": {
+        "id": "storage.entity",
+        "representatives": "CrateGenericSteel",
+        "verification": "in_game_representative",
+        "scope": "Открытие/закрытие, вставка/извлечение собственной вещи.",
+        "evidence": "inventory-verification.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "atmos.gas_tank",
+      "title": "AirTank по смыслу: фактический компонент GasTank",
+      "verification": "source_only",
+      "match": {
+        "all": [
+          "GasTank"
+        ],
+        "inspectAlso": [
+          "ActivatableUI",
+          "Explosive",
+          "Clothing",
+          "UseDelay"
+        ]
+      },
+      "native": [
+        {
+          "input": "ActivateItemInHand / ActivateItemInWorld",
+          "condition": "ActivatableUI открывает панель бака, если разрешено его конфигурацией."
+        },
+        {
+          "ui": "GasTank UI: настройка OutputPressure и кнопка internals"
+        },
+        {
+          "ui": "ActionToggleInternals у экипированного бака",
+          "condition": "Закрытый клапан, подходящий Internals и надетый BreathTool."
+        },
+        {
+          "command": "listverbs → invokeverb",
+          "condition": "AlternativeVerb открытия/закрытия клапана; отключён при IsConnected."
+        }
+      ],
+      "before": [
+        "GasTank.Air: состав/температура/объём/давление; OutputPressure/MaxOutputPressure",
+        "IsValveOpen/User/IsConnected/Integrity и пороги утечки/разрыва",
+        "Internals.GasTankEntity/BreathTools, вид и дыхательные потребности актёра"
+      ],
+      "after": [
+        "UI показывает ожидаемое TankPressure; OutputPressure принят в пределах 0..MaxOutputPressure",
+        "Для internals GasTank.User и Internals.GasTankEntity согласованы, газ расходуется на дыхание",
+        "Для отдельного разрешённого теста клапана IsValveOpen меняется, количество газа уменьшается; после закрытия утечка прекращается"
+      ],
+      "fixtures": [
+        "Собственный OxygenTank с проверенным подходящим газом; одного прототипа пустого бака недостаточно",
+        "Отдельный подходящий дышащий манекен с маской/BreathTool и Internals",
+        "Для выпуска — отдельная камера и наблюдение состава/давления"
+      ],
+      "contraindications": [
+        "Клапан выпускает газ в мир; неизвестный газ может отравить, загореться или изменить атмосферу.",
+        "Высокое давление ведёт к утечке/разрыву/взрыву. Не повышать давление ради массовой проверки.",
+        "Air и ряд серверных данных могут отсутствовать в сетевом состоянии; UI с одним TankPressure не доказывает безопасный состав.",
+        "Не подменять кислород/азот без учёта вида актёра."
+      ],
+      "recipeRefs": [
+        "atmos.inspect",
+        "targets.inspect"
+      ],
+      "sources": [
+        "Content.Shared/Atmos/Components/GasTankComponent.cs",
+        "Content.Shared/Atmos/Components/SharedGasTankComponent.cs",
+        "Content.Shared/Atmos/EntitySystems/SharedGasTankSystem.cs",
+        "Content.Server/Atmos/EntitySystems/GasTankSystem.cs",
+        "Content.Shared/Body/Components/InternalsComponent.cs",
+        "Resources/Prototypes/Entities/Objects/Tools/gas_tanks.yml"
+      ],
+      "testedRepresentative": {
+        "id": "atmos.gas_tank",
+        "representatives": "OxygenTankFilled, AirTankFilled, EmergencyOxygenTankFilled",
+        "verification": "in_game_representative",
+        "scope": "Выход газа/закрытие; реальное дыхание с двумя масками и отключение.",
+        "evidence": "priority-item-functions-verification.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "medical.healing",
+      "title": "Топические Healing/Stack: бинты, пакеты, мази",
+      "verification": "source_only",
+      "match": {
+        "all": [
+          "Healing"
+        ],
+        "optional": [
+          "Stack"
+        ]
+      },
+      "native": [
+        {
+          "input": "Use",
+          "condition": "Предмет в руке → отдельная повреждённая цель в досягаемости; дождаться DoAfter."
+        },
+        {
+          "input": "ActivateItemInHand",
+          "condition": "Применяет к себе; допустимо только на отдельном управляемом fixture."
+        }
+      ],
+      "before": [
+        "Healing.Damage/Delay/DamageContainers/BloodlossModifier/ModifyBloodLevel",
+        "Stack.Count либо существование одноразового предмета",
+        "Damageable.Damage и DamageContainerID цели",
+        "Для тела — выбранная часть, Woundable/раны и Bloodstream/BleedAmount; не ограничиваться общим HP"
+      ],
+      "after": [
+        "Изменились именно поддерживаемые повреждения/раны/кровотечение/уровень крови",
+        "Расход Stack.Count соответствует числу завершённых применений либо одноразовый предмет удалён",
+        "DoAfter закончился или обоснованно прерван; автоматический repeat может продолжать расходовать стек"
+      ],
+      "fixtures": [
+        "Отдельный манекен с нужным DamageContainer и заранее известным небольшим повреждением/раной",
+        "Brutepack/Ointment/Gauze нужного назначения; фиксированный лимит времени/расхода"
+      ],
+      "contraindications": [
+        "UseInHand не является безвредным переключением: это самолечение.",
+        "Полностью здоровая или несовместимая цель даёт штатный отказ.",
+        "Shitmed использует части тела и раны; простое сравнение TotalDamage может не увидеть эффект.",
+        "Не лечить реальных игроков и не наносить им подготовительный урон."
+      ],
+      "recipeRefs": [
+        "body.heal",
+        "targets.inspect"
+      ],
+      "sources": [
+        "Content.Shared/Medical/Healing/HealingComponent.cs",
+        "Content.Shared/Medical/Healing/HealingSystem.cs",
+        "Resources/Prototypes/Entities/Objects/Specific/Medical/healing.yml"
+      ],
+      "testedRepresentative": {
+        "id": "medical.healing",
+        "representatives": "Ointment, Brutepack",
+        "verification": "in_game_representative",
+        "scope": "Лечение лёгкой Heat/Blunt раны груди с фактическим расходом стека.",
+        "evidence": "priority-item-functions-verification.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "chemistry.injector",
+      "title": "Injector: шприцы, пипетки, гипоспреи",
+      "verification": "source_only",
+      "match": {
+        "all": [
+          "Injector"
+        ],
+        "inspectAlso": [
+          "SolutionContainerManager",
+          "SolutionCartridge",
+          "InjectableSolution",
+          "DrawableSolution"
+        ]
+      },
+      "native": [
+        {
+          "input": "ActivateItemInHand",
+          "condition": "Если InjectorMode.InjectOnUse=false — смена режима, иначе инъекция в самого актёра."
+        },
+        {
+          "command": "listverbs → invokeverb",
+          "condition": "Точное переключение режима/дозы из доступных AlternativeVerb."
+        },
+        {
+          "input": "Use",
+          "condition": "Держать инжектор и применить к разрешённому контейнеру/манекену; дождаться нативного DoAfter."
+        }
+      ],
+      "before": [
+        "Injector.ActiveModeProtoId/AllowedModes/CurrentTransferAmount/SolutionName/IgnoreMobs/IgnoreClosed/ReagentWhitelist",
+        "InjectorMode.Behavior/InjectOnUse/TransferAmounts и задержки",
+        "Раствор инжектора: reagent IDs, Volume/MaxVolume; раствор цели и доступность draw/inject"
+      ],
+      "after": [
+        "Перенесён ожидаемый объём и состав в правильном направлении",
+        "При смене режима ActiveModeProtoId соответствует выбранному; при полном опустошении/заполнении возможно автоматическое переключение",
+        "Для манекена подтверждён состав bloodstream/изменение реагентов, а не один звук/жест"
+      ],
+      "fixtures": [
+        "Обычный Syringe, два собственных совместимых контейнера с известным безвредным раствором",
+        "Отдельный манекен с Bloodstream для специальной проверки инъекции; не использовать пользователя"
+      ],
+      "contraindications": [
+        "Гипоспреи имеют InjectOnUse=true: слепой use может ввести содержимое в себя.",
+        "Dynamic-режим определяет направление по цели/содержимому; сначала читать режим и объёмы.",
+        "Нельзя массово активировать неизвестные заполненные шприцы; возможны токсины и передозировка.",
+        "Боевой клик по мобу может быть MeleeHit и уколом; для штатного теста контейнеров combat mode выключен."
+      ],
+      "recipeRefs": [
+        "chemistry.reagent",
+        "chemistry.solution"
+      ],
+      "sources": [
+        "Content.Shared/Chemistry/Components/InjectorComponent.cs",
+        "Content.Shared/Chemistry/EntitySystems/InjectorSystem.cs",
+        "Resources/Prototypes/Chemistry/injector_modes.yml",
+        "Resources/Prototypes/Entities/Objects/Specific/Chemistry/chemistry.yml",
+        "Resources/Prototypes/Entities/Objects/Specific/Medical/hypospray.yml"
+      ],
+      "testedRepresentative": {
+        "id": "chemistry.injector",
+        "representatives": "Syringe",
+        "verification": "in_game_representative",
+        "scope": "Забор и впрыск между ёмкостями5/15ед.; инъекция в организм отдельно.",
+        "evidence": "priority-item-functions-verification.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "weapon.gun",
+      "title": "Gun: выстрел и выбор режима",
+      "verification": "source_only",
+      "match": {
+        "all": [
+          "Gun"
+        ],
+        "inspectAlso": [
+          "GunRequiresWield",
+          "BatteryWeaponFireModes",
+          "AmmoProvider",
+          "PowerCellSlot"
+        ]
+      },
+      "native": [
+        {
+          "input": "Use либо UseSecondary",
+          "condition": "В руках/доступный gun, combat mode включён; выбирать по Gun.UseKey. Короткий press/release в заранее заданную сторону."
+        },
+        {
+          "command": "listverbs → invokeverb",
+          "condition": "AlternativeVerb выбора следующего Gun.SelectedMode; BatteryWeaponFireModes имеет собственные verbs."
+        },
+        {
+          "input": "ActivateItemInHand",
+          "condition": "Только после изучения остальных компонентов: обычно это работа затвора/цикл либо переключение энергетического режима, не выстрел."
+        }
+      ],
+      "before": [
+        "Gun.UseKey/SelectedMode/AvailableModes/NextFire/FireRateModified/BurstActivated/ShotCounter",
+        "Тип провайдера и фактические боеприпасы/патрон в патроннике/затвор/заряд",
+        "CombatMode актёра, wield-требования, направление и предел полигонной мишени"
+      ],
+      "after": [
+        "Существуют выстреленный снаряд/попадание или ожидаемый hitscan-эффект",
+        "Уменьшился боезапас/заряд либо появился Spent патрон; NextFire изменился",
+        "После отпускания ввода нет продолжающейся стрельбы; burst способен продолжаться по правилам режима"
+      ],
+      "fixtures": [
+        "Изолированный закрытый полигон, контролируемый актёр, одна известная модель оружия и подходящие боеприпасы",
+        "Собственная неживая мишень; отрицательный случай с пустым оружием отдельно"
+      ],
+      "contraindications": [
+        "Не выполнять автоматический общий fire по найденным Gun.",
+        "ShotCounter увеличивается и при некоторых пустых выстрелах; один counter не доказывает выстрел.",
+        "Practice/нелетальный патрон также требует изолированного места и проверки фактического эффекта.",
+        "Не держать input Down без ограниченного времени и гарантированного release."
+      ],
+      "recipeRefs": [
+        "targets.inspect",
+        "power.battery"
+      ],
+      "sources": [
+        "Content.Client/Weapons/Ranged/Systems/GunSystem.cs",
+        "Content.Shared/Weapons/Ranged/Systems/SharedGunSystem.cs",
+        "Content.Shared/Weapons/Ranged/Systems/SharedGunSystem.Interactions.cs",
+        "Content.Shared/Weapons/Ranged/Systems/BatteryWeaponFireModesSystem.cs",
+        "Content.Shared/Weapons/Ranged/Components/GunComponent.cs",
+        "Resources/Prototypes/Entities/Objects/Weapons/Guns/Pistols/pistols.yml"
+      ],
+      "testedRepresentative": {
+        "id": "weapon.gun",
+        "representatives": "WeaponPistolMk58, WeaponLaserGun",
+        "verification": "in_game_representative",
+        "scope": "Попадание и расход патрона/энергии, пустой пистолет — отрицательный случай.",
+        "evidence": "priority-item-functions-verification.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "weapon.ammunition",
+      "title": "Магазины, патронник, BallisticAmmoProvider",
+      "verification": "source_only",
+      "match": {
+        "any": [
+          "MagazineAmmoProvider",
+          "ChamberMagazineAmmoProvider",
+          "BallisticAmmoProvider",
+          "RevolverAmmoProvider",
+          "CartridgeAmmo"
+        ]
+      },
+      "native": [
+        {
+          "input": "Use",
+          "condition": "Подходящий магазин/патрон в активной руке → оружие или другой разрешённый provider через ItemSlots/InteractUsing."
+        },
+        {
+          "command": "listverbs → invokeverb",
+          "condition": "Точный verb извлечения магазина, Rack, Open/Close bolt либо Cycle из фактически доступного списка."
+        },
+        {
+          "input": "ActivateItemInHand",
+          "condition": "ChamberMagazine: rack при CanRack, иначе toggle bolt; Ballistic provider: ManualCycle. Для Magazine provider use может пересылаться во вложенный магазин."
+        },
+        {
+          "input": "ActivateItemInWorld",
+          "condition": "ChamberMagazine переключает затвор, если поддерживается."
+        }
+      ],
+      "before": [
+        "Тип provider и ItemSlots/whitelist; для стандартного магазинного оружия ContainerSlot gun_magazine и gun_chamber",
+        "ChamberMagazineAmmoProvider.BoltClosed/CanRack/AutoCycle",
+        "BallisticAmmoProvider.Count/Capacity/UnspawnedCount/Container/Proto/Cycleable",
+        "CartridgeAmmo.Spent/Prototype каждого наблюдаемого патрона"
+      ],
+      "after": [
+        "Тот же магазин/патрон оказался в ожидаемом контейнере либо извлечён в руку/мир",
+        "BoltClosed и патронник соответствуют выбранному действию",
+        "Проверять Count = UnspawnedCount + физические элементы контейнера: полный магазин может использовать ещё не созданные патроны"
+      ],
+      "fixtures": [
+        "WeaponPistolMk58 и совместимые MagazinePistol/магазин Empty по whitelist",
+        "Два свободных места для извлечения/вставки, собственные патроны; combat mode выключен"
+      ],
+      "contraindications": [
+        "Рacking способен выбросить живой патрон и дослать следующий; не считать его безвредной проверкой UI.",
+        "Магазин, патронник, револьвер и встроенный ballistic provider требуют разных сценариев.",
+        "Не подтверждать пустоту только отсутствием физических патронов: есть UnspawnedCount.",
+        "Калибр/whitelist проверять по реальному прототипу, не по похожему названию."
+      ],
+      "recipeRefs": [
+        "targets.inspect",
+        "storage.inspect"
+      ],
+      "sources": [
+        "Content.Shared/Weapons/Ranged/Systems/SharedGunSystem.ChamberMagazine.cs",
+        "Content.Shared/Weapons/Ranged/Systems/SharedGunSystem.Magazine.cs",
+        "Content.Shared/Weapons/Ranged/Systems/SharedGunSystem.Ballistic.cs",
+        "Content.Shared/Weapons/Ranged/Components/BallisticAmmoProviderComponent.cs",
+        "Content.Shared/Weapons/Ranged/Components/AmmoComponent.cs",
+        "Content.Shared/Containers/ItemSlot/ItemSlotsSystem.cs",
+        "Resources/Prototypes/Entities/Objects/Weapons/Guns/Ammunition/Magazines/pistol.yml"
+      ],
+      "testedRepresentative": {
+        "id": "weapon.ammunition",
+        "representatives": "Mk58 и его магазин/патроны",
+        "verification": "in_game_representative",
+        "scope": "Извлечение/возврат магазина, затвор и досылание с учётом новых ID.",
+        "evidence": "priority-item-functions-verification.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "inventory.clothing",
+      "title": "Clothing: надеть, снять и специальные переключения",
+      "verification": "source_only",
+      "match": {
+        "all": [
+          "Clothing"
+        ],
+        "inspectAlso": [
+          "ItemToggle",
+          "ToggleableClothing",
+          "Foldable",
+          "SelfUnremovableClothing",
+          "Inventory"
+        ]
+      },
+      "native": [
+        {
+          "input": "ActivateItemInHand",
+          "condition": "Clothing.QuickEquip=true; штатный подбор допустимого Inventory slot, возможная замена надетого предмета."
+        },
+        {
+          "ui": "Inventory UI: надеть/снять конкретный предмет в конкретном слоте; штатные equip/unequip DoAfter"
+        },
+        {
+          "command": "listverbs → invokeverb",
+          "condition": "Точные доступные verbs специального fold/toggle; заранее изучить компоненты."
+        },
+        {
+          "command": "inventory:tryput",
+          "condition": "Подготовка по карточке inventory.move; forceput не доказывает совместимость слота."
+        }
+      ],
+      "before": [
+        "Clothing.Slots/QuickEquip/InSlot/InSlotFlag",
+        "Фактическая Inventory template/слоты/занятость; запреты экипировки и снятия",
+        "Связанные показатели защиты/скорости и действия, если проверяются"
+      ],
+      "after": [
+        "Предмет в точном контейнере слота; InSlot/InSlotFlag согласованы",
+        "Предыдущая вещь находится в ожидаемой руке/на полу, не потеряна",
+        "Ожидаемая защита/скорость/действия появились и пропали после снятия"
+      ],
+      "fixtures": [
+        "Отдельный управляемый манекен с подходящей Inventory template и свободным слотом",
+        "Один обычный предмет одежды; исходный комплект fixture сохранён"
+      ],
+      "contraindications": [
+        "QuickEquip может вытеснить текущую одежду; нельзя запускать на персонаже пользователя массово.",
+        "ItemToggle обрабатывает UseInHand раньше Clothing; один и тот же ввод может переключать оружие/прибор вместо экипировки.",
+        "Самонеснимаемую/опасную/неизвестную одежду автоматически не надевать."
+      ],
+      "recipeRefs": [
+        "inventory.move",
+        "inventory.spawn",
+        "targets.inspect"
+      ],
+      "sources": [
+        "Content.Shared/Clothing/EntitySystems/ClothingSystem.cs",
+        "Content.Shared/Clothing/Components/ClothingComponent.cs",
+        "Content.Shared/Item/ItemToggle/ItemToggleSystem.cs",
+        "Resources/Prototypes/Entities/Clothing/Back/backpacks.yml"
+      ],
+      "testedRepresentative": {
+        "id": "inventory.clothing",
+        "representatives": "ClothingUniformJumpsuitColorGrey, цилиндр и прочие слоты из опыта",
+        "verification": "in_game_representative",
+        "scope": "QuickEquip и точные слоты; полный PassengerGear,false отдельно.",
+        "evidence": "inventory-verification.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "access.id",
+      "title": "ID / Access / PDA и проверка права доступа",
+      "verification": "source_only",
+      "match": {
+        "any": [
+          "IdCard",
+          "Access",
+          "Pda"
+        ],
+        "inspectAlso": [
+          "StationRecordKeyStorage",
+          "AccessReader",
+          "Lock"
+        ]
+      },
+      "native": [
+        {
+          "ui": "Вставить карту в PDA штатным ItemSlots или надеть в id slot; можно держать карту в руке."
+        },
+        {
+          "input": "Use / ActivateItemInWorld",
+          "condition": "Обычное действие на отдельной двери/замке с AccessReader; проверить разрешённый и запрещённый случаи."
+        },
+        {
+          "ui": "ID card console с авторизацией",
+          "condition": "Изменение данных только как отдельный разрешённый сценарий; имя/должность сами по себе доступ не дают."
+        }
+      ],
+      "before": [
+        "Access.Enabled/Tags/Groups; IdCard.FullName/JobTitle",
+        "Pda.ContainedId и фактические карты в руках и id slot",
+        "AccessReader.Enabled/DenyTags/AccessLists/AccessKeys/ContainerAccessProvider",
+        "Состояние двери/замка и все дополнительные источники доступа актёра"
+      ],
+      "after": [
+        "Разрешённая карта открывает/разблокирует fixture штатным действием; запрещённая не открывает",
+        "Изменилось реальное состояние двери/замка и, если включено, AccessLog",
+        "Нет скрытой карты в руке/PDA, маскирующей отрицательный тест"
+      ],
+      "fixtures": [
+        "Отдельный стандартный AccessReader с известным требованием",
+        "IDCardStandard/PassengerIDCard либо другие обычные карты с заранее прочитанными тегами; минимум две конфигурации",
+        "Отдельный актёр без админского/дополнительного обхода доступа"
+      ],
+      "contraindications": [
+        "Access.Groups добавляются в Tags при MapInit; запись Groups после спавна не обновляет действующие доступы.",
+        "Система ищет карты в руках и слоте id и может получать дополнительный доступ событиями; один только надетый ID не определяет результат.",
+        "Не открывать реальные закрытые отсеки и не менять карты игроков ради проверки."
+      ],
+      "recipeRefs": [
+        "door.access",
+        "inventory.move",
+        "targets.inspect"
+      ],
+      "sources": [
+        "Content.Shared/Access/Components/AccessComponent.cs",
+        "Content.Shared/Access/Components/IdCardComponent.cs",
+        "Content.Shared/Access/Components/AccessReaderComponent.cs",
+        "Content.Shared/Access/Systems/AccessReaderSystem.cs",
+        "Resources/Prototypes/Entities/Objects/Misc/identification_cards.yml"
+      ],
+      "testedRepresentative": {
+        "id": "access.id",
+        "representatives": "ID-карта и AirlockSecurityLocked",
+        "verification": "in_game_representative",
+        "scope": "Фактическое принятие/отказ доступа; изменение карты/правил считывателя.",
+        "evidence": "door-access-verification.json",
+        "allMatchingPrototypesVerified": false
+      }
+    },
+    {
+      "id": "instrument.midi",
+      "title": "Музыкальные инструменты",
+      "verification": "source_only",
+      "match": {
+        "all": [
+          "Instrument",
+          "ActivatableUI"
+        ],
+        "optional": [
+          "ActiveInstrument"
+        ]
+      },
+      "native": [
+        {
+          "input": "ActivateItemInHand / ActivateItemInWorld",
+          "condition": "Открыть Instrument UI; доступность зависит от ActivatableUI."
+        },
+        {
+          "command": "listverbs → invokeverb",
+          "condition": "Точный verb-instrument-openui."
+        },
+        {
+          "ui": "InstrumentMenu.FileButton → выбрать существующий короткий MIDI; StopButton останавливает. InputButton — только при подготовленном MIDI input."
+        },
+        {
+          "ui": "LoopButton/ChannelsButton/BandButton",
+          "condition": "Отдельные дополнительные сценарии после базового Play/Stop."
+        }
+      ],
+      "before": [
+        "Instrument.Playing/InstrumentProgram/InstrumentBank/AllowPercussion/AllowProgramChange/RespectMidiLimits/Master/FilteredChannels; клиентский Instrument.Handheld/IsMidiOpen/LoopMidi",
+        "ActivatableUI.SingleUser/CurrentSingleUser/InHandsOnly/RequireActiveHand",
+        "Поддержка MIDI, наличие файла, положение/контейнер инструмента"
+      ],
+      "after": [
+        "После открытия есть ActiveInstrument; это ещё не Playing",
+        "После Play Playing=true и наблюдаемое воспроизведение короткого трека; каналы/программа ожидаемые",
+        "После Stop Playing=false; закрытие UI очищает воспроизведение/ActiveInstrument по штатным правилам"
+      ],
+      "fixtures": [
+        "Обычный handheld инструмент, удерживаемый отдельным актёром, либо placeable инструмент в досягаемости",
+        "Заранее разрешённый локальный короткий MIDI, поддерживаемая аудиосистема клиента; свежий UI snapshot"
+      ],
+      "contraindications": [
+        "В Goob UI можно открыть не держа инструмент, но PlayCheck для Handheld требует его контейнер у игрока; открытие окна не доказывает возможность играть.",
+        "FileButton открывает нативный диалог; нельзя считать этот путь автоматизированным без поддержки files/UI bridge.",
+        "Не запускать массовое звучание/зацикливание. addtoband меняет связь инструментов и не нужен для базовой проверки."
+      ],
+      "recipeRefs": [
+        "targets.inspect",
+        "event.sound"
+      ],
+      "sources": [
+        "Content.Shared/Instruments/SharedInstrumentComponent.cs",
+        "Content.Server/Instruments/InstrumentSystem.cs",
+        "Content.Server/Instruments/InstrumentComponent.cs",
+        "Content.Client/Instruments/UI/InstrumentMenu.xaml",
+        "Content.Client/Instruments/UI/InstrumentMenu.xaml.cs",
+        "Content.Shared/UserInterface/ActivatableUISystem.cs",
+        "Resources/Prototypes/Entities/Objects/Fun/Instruments/base_instruments.yml",
+        "Content.Client/Instruments/InstrumentComponent.cs"
+      ],
+      "testedRepresentative": {
+        "id": "instrument.midi",
+        "representatives": "HarmonicaInstrument",
+        "verification": "in_game_representative",
+        "scope": "Реальный локальный MIDI, продвижение тактов и серверный Playing, штатный Stop.",
+        "evidence": "item-functions-completion.json",
+        "allMatchingPrototypesVerified": false
+      }
+    }
+  ]
+}

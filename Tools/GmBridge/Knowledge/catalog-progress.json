@@ -1,0 +1,538 @@
+{
+  "overallStatus": "in_progress",
+  "requestedScope": "Игровые функции полного каталога, включая ещё не описанные механики; не только текущие карточки.",
+  "catalogItems": 9717,
+  "previousCardStage": {
+    "commit": "b63576035",
+    "cards": 116,
+    "verifiedOriginalGaps": 47,
+    "status": "complete_as_stage_only"
+  },
+  "completionRule": "Не объявлять общую базу законченной по числу карточек или одному представителю семейства. Явно учитывать оставшиеся функции, источники и фактический объём испытаний.",
+  "plan": "docs/superpowers/plans/2026-11-28-gm-catalog-functions.md",
+  "queue": [
+    {
+      "id": "grenade.payloads",
+      "status": "partially_verified",
+      "scope": "Настоящие взрыв, вспышка/защита и дым/распространение/исчезновение",
+      "result": "Flash+glasses, smoke spread/expiry and actual explosion verified. Independent stun/sound pending.",
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "id": "medicine.injection",
+      "status": "verified_scoped",
+      "scope": "Живой манекен, реагент внутри организма и расход; смешанные лекарства отдельно",
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "id": "pda.idconsole",
+      "status": "verified_scoped",
+      "scope": "PDA и обычная консоль управления картами, её штатная авторизация",
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "id": "shuttle.docking",
+      "status": "verified_scoped",
+      "scope": "Физическая стыковка и расстыковка двух собственных гридов",
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "id": "families.remaining_routes",
+      "status": "verified_scoped_representatives",
+      "scope": "Неиспытанные маршруты нынешних16 семейств",
+      "queue": "family-route-queue.json",
+      "result": "All53 native route entries have exact scoped representative evidence. This does not verify every matching item, live MIDI input, all percussion channels, storage rearrangement or other listed variants."
+    },
+    {
+      "id": "catalog.function_inventory",
+      "status": "source_candidates_enumerated",
+      "scope": "Очередь функций из компонентов/событий всех9717 типов, включая механики вне16 семейств",
+      "result": "All9717 items/1267 components/25740 source configurations enumerated.1041 components have subscription/binding candidates;226 need manual trace. Candidates are not reviewed or played.",
+      "queue": "catalog-function-queue.json"
+    },
+    {
+      "id": "catalog.remaining_mechanics",
+      "status": "in_progress",
+      "scope": "Последовательное описание и проверка найденных функций из полной инвентаризации",
+      "result": "Этап с 335 карточками закрыт. Подтверждено 220 новых или уточнённых способов и 491 связь сущности со сценарием. Из 1267 компонентов 114 частично проверены в игре, 1153 ожидают игровых проверок. Отдельно разобраны исходники 776 компонентов. Оставшиеся пункты пополняются по мере необходимости.",
+      "evidence": "catalog-functions-verification.json"
+    }
+  ],
+  "tests": {
+    "server": "127.0.0.1:12419",
+    "serverAutomation": false,
+    "externalCorvaxUsed": false
+  },
+  "currentCards": 335,
+  "newVerifiedRoutes": 220,
+  "remainingSections": [
+    {
+      "id": "family.variants",
+      "status": "partially_verified",
+      "scope": "Listed untested variants and native routes beyond53 scoped representatives; allMatchingVariantsVerified remains false.",
+      "covered": [
+        "item.wield.verbs: all135 exact native verb candidates only",
+        "all30 initial Bedsheet native direct cut only:29 cloth/1ghost costume",
+        "all7initial ordinary dice: native in-hand3 planned rolls and exact final Examine only; DiceOfFate excluded",
+        "item.holoprojector.native.variants.filled:5 ordinary variants",
+        "item.holoprojector.native.variants.empty:4 empty variants",
+        "item.multipletool.native.cycle:8 variants",
+        "item.magnet.native.variants.pickup:5 additional human-held auto variants",
+        "item.magnet.native.missing.toggle.manual:2 actual missing-toggle auto-negative/manual-positive",
+        "item.pinpointer.native.variants.human:Universal+Contractor exactownhuman",
+        "item.pinpointer.native.automatic.disk:Nuclear+SyndicateNuclear exact2ownNukeDisk",
+        "item.energysword.native.toggle.variants:all20exactcomponentconsumers",
+        "item.energysword.native.palette.static:18actualnativeUI",
+        "item.energysword.native.palette.missing.ui:2actualstocknegatives",
+        "item.shield.native.brace.variants:all17exactBlockingconsumers; otherfunctions remain",
+        "Defibrillator:all8exactcatalogIDs have named scoped native routes, not all functions"
+      ],
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "id": "inventory.clothing",
+      "status": "partially_verified",
+      "scope": "Storage rearrangement/bags, equipment variants, folding/deployment, throwing/carrying and item offers.",
+      "covered": [
+        "item.inventory.ui.equip.remove",
+        "item.clothing.fold.worn",
+        "item.foldable.deploy.pickup",
+        "item.rollerbed.patient",
+        "item.storage.ui.rearrange/rotate/saved.location",
+        "item.storage.quick.insert/area.insert/dump.floor",
+        "item.agent.id.copy",
+        "item.agent.id.edit",
+        "item.agent.id.icon",
+        "item.pull.native.attach.release",
+        "body.climb.native.table",
+        "item.bodybag.native.posture.filter",
+        "item.jetpack.native.toggle.space",
+        "item.jetpack.native.idle.fuel",
+        "item.jetpack.native.move",
+        "item.eva.native.vacuum.protection: one complete set, neither suit nor helmet alone",
+        "item.magboots.native.toggle.worn",
+        "item.magboots.native.unequip.active",
+        "item.magboots.native.slip.protection",
+        "item.magnet.native.variants.pickup:human hand only, equipment slots not inferred",
+        "item.multihand.hold.release:one-free refusal/two-free positive and2realvirtualdisposals onEmpty; Compactone-free contrast",
+        "item.defibrillator.native.drop.cancel:requiredactiveitem actualDrop interruption vs continuousheldpositive"
+      ],
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "id": "medical.remaining",
+      "status": "partially_verified",
+      "scope": "Specific diagnostics, CPR/surgery/organs, status effects, diseases, drug effects and defibrillator failure cases.",
+      "covered": [
+        "item.health.analyzer.scan/modes/part/range",
+        "item.defibrillator.revive",
+        "item.ointment.self",
+        "item.forensics.dna.retained: native donor blood and retained container trace",
+        "body.cpr.native.critical.recover",
+        "item.defibrillator.native.alwayspowered.onehand:2standaloneIDs",
+        "item.defibrillator.native.filled.variants:3actualstockcellvariants",
+        "item.defibrillator.native.empty.cell.recovery:2emptynegative/nativeinsertrecovery",
+        "item.defibrillator.native.critical.no.heal:onehandCritshock-only; separateGMAlive0",
+        "item.defibrillator.native.unrevivable.late.failure:Compactshock/cost/noheal vs temporarytagremovedsamebodypositive"
+      ],
+      "evidence": "catalog-functions-verification.json",
+      "sourceReviewedOnly": {
+        "file": "source-function-reviews.json",
+        "verification": "source_review_only",
+        "allGameplayVerified": false
+      }
+    },
+    {
+      "id": "tools.construction",
+      "status": "partially_verified",
+      "scope": "Other construction/deconstruction tools, RCD/RPD modes, repair targets and material interactions.",
+      "covered": [
+        "item.rcd.wall.build.deconstruct",
+        "machine.panel.screwdriver",
+        "item.rcd.floor.build/deconstruct",
+        "item.rcd.ammo.refill",
+        "item.welder.toggle: fuel burn/off stability",
+        "item.welder.native.refill",
+        "item.mop.native.refill",
+        "item.mop.native.clean",
+        "item.drain.native.empty",
+        "item.forensics.native.clean",
+        "item.tool.sharp.cut",
+        "item.tool.sharp.butcher.verb",
+        "item.bedsheet.ghost.costume",
+        "item.floor.tile.native.place",
+        "item.floor.tile.native.pry",
+        "item.carpet.native.place",
+        "item.carpet.native.cut",
+        "item.flatpack.native.unpack",
+        "item.tool.refine.glass",
+        "item.soap.floor.decal.clean",
+        "item.holoprojector.native.place",
+        "item.holoprojector.native.duplicate.reject",
+        "item.holoprojector.native.range.reject",
+        "item.holoprojector.native.cell.refusal.reinsert",
+        "item.holoprojector.native.expiry",
+        "item.multipletool.native.cycle:all8 exact mode loops",
+        "item.magnet.native.pickup.filters",
+        "item.magnet.native.off.control",
+        "item.magnet.native.stack.merge"
+      ],
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "id": "production.service",
+      "status": "partially_verified",
+      "scope": "Cooking, grinder/chem machines, vending/replenishment, lathes queue/research/blueprints and waste/disposal.",
+      "covered": [
+        "machine.lathe.fabricate",
+        "machine.materials.insert.eject",
+        "machine.microwave.bread",
+        "machine.grinder.juice/grind/automode",
+        "machine.vending.vend/restock/contraband",
+        "machine.chemmaster.transfer/pills/bottle/discard/slots",
+        "item.flatpack.native.unpack"
+      ],
+      "evidence": "catalog-functions-verification.json",
+      "sourceReviewedOnly": {
+        "file": "source-function-reviews.json",
+        "verification": "source_review_only",
+        "allGameplayVerified": false
+      }
+    },
+    {
+      "id": "signals.devices",
+      "status": "partially_verified",
+      "scope": "Ordinary in-game sensors, signals, wires and electronic tools on own local fixtures.",
+      "covered": [
+        "item.wires.native.open",
+        "item.multitool.wires.pulse",
+        "item.wirecutters.cut.mend",
+        "item.suit.sensor.modes",
+        "item.suit.sensor.wearer",
+        "item.handheld.radar.cell.ui",
+        "item.handheld.radar.cell.eject",
+        "item.pinpointer.native.link.filter",
+        "item.pinpointer.native.active.retarget.reject",
+        "item.pinpointer.native.retarget.off",
+        "item.pinpointer.native.range.bands",
+        "item.pinpointer.native.target.loss",
+        "item.pinpointer.native.variants.human",
+        "item.pinpointer.native.automatic.disk",
+        "item.energysword.native.palette.static:includes4MarkerBeacon lightcolors, NavMap icon notinferred"
+      ],
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "id": "combat.restraints",
+      "status": "partially_verified",
+      "scope": "Other weapons/projectiles, armor/status interactions, grabs/resistance and explosive payloads.",
+      "covered": [
+        "item.handcuffs.apply.release",
+        "item.cablecuffs.break.release",
+        "body.combat.action",
+        "item.melee.wield.damage",
+        "item.flash.native.uses.empty",
+        "item.stunbaton.off.strike",
+        "item.stunbaton.activate.hit",
+        "item.grenade.emp.payload",
+        "item.gun.native.fire",
+        "item.gun.native.bolt",
+        "item.gun.native.rack",
+        "item.gun.magazine.eject.insert",
+        "item.gun.native.mode",
+        "item.revolver.native.cycle",
+        "item.revolver.native.spin",
+        "item.revolver.native.unload",
+        "item.revolver.native.reload.single",
+        "item.revolver.native.reload.speedloader",
+        "item.slippery.native.trip.control: genuine knockdown/stamina from ordinary stock peel",
+        "item.energysword.native.toggle.variants:16weapons/tools plus4beacons, selected damage only",
+        "item.shield.native.brace.variants:17nativecycles",
+        "item.shield.native.crowbar.absorption:BlueShieldShield3actualselfhits",
+        "item.shield.native.brace.drop.release:actualdrop",
+        "item.shield.native.brace.occupied.tile:pairednativecontrol"
+      ],
+      "evidence": "catalog-functions-verification.json",
+      "sourceReviewedOnly": {
+        "file": "source-function-reviews.json",
+        "verification": "source_review_only",
+        "allGameplayVerified": false
+      }
+    },
+    {
+      "id": "station.special",
+      "status": "partially_verified",
+      "scope": "Cargo/research/security/robotics and other specialised station machines or tools not covered by Item composition.",
+      "covered": [
+        "item.forensic.native.scan",
+        "item.forensic.native.print",
+        "item.forensic.native.clear",
+        "item.forensic.pad.sample",
+        "item.forensic.pad.compare",
+        "item.evidence.bag.seal",
+        "item.forensic.bag.scan",
+        "item.evidence.bag.unseal.recover",
+        "item.forensic.pad.gloves.block",
+        "item.forensics.gloves.traces",
+        "item.paper.label.attach.detach",
+        "item.forensics.dna.retained",
+        "item.forensic.dna.solution.scan",
+        "item.cards.deck.shuffle",
+        "item.cards.deck.faces",
+        "item.cards.deck.split.join",
+        "item.cards.deck.draw.return",
+        "item.cards.single.flip",
+        "item.cards.hand.draw.flip.return",
+        "item.dice.native.roll",
+        "item.crayon.native.draw",
+        "item.crayon.native.last_charge",
+        "item.soap.floor.decal.clean",
+        "item.agent.id.copy",
+        "item.agent.id.edit",
+        "item.agent.id.icon",
+        "station.native.test_context",
+        "item.cash.native.deposit",
+        "item.handheld.radar.cell.ui"
+      ],
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "id": "catalog.configurations",
+      "status": "partially_verified",
+      "scope": "Remaining source configurations and interaction combinations across9717 Item types; a shared component never proves all variants.",
+      "covered": [
+        "item.holoprojector.native.configure.existing:explicit SignProto existing ID /ChargeUse20, native payment+result, exact original restored",
+        "item.energydagger.native.handled.use.override:existing single inputflag nativeABA",
+        "item.energysword.native.palette.rgb:nativecontroller lifecycle and actualclient cycle",
+        "item.shield.native.power.toggle:energy distinct from brace; stockBlueShield only",
+        "DefibrillatorSyndicateUnpowered contains real Microreactor; onehandUnpowered/MODstandalone actually have no PowerCellDraw/Slot. Names do not determine battery semantics.",
+        "2empty devices recovered by native physical cell insertion, no charge/slot/result writes",
+        "Unrevivable dynamically added to ordinary ownMobHuman, healthunchanged; originalabsence restored, actualnativegate observed; not a startingprototype or cloning claim"
+      ]
+    },
+    {
+      "id": "catalog.manual_trace",
+      "status": "partially_verified",
+      "scope": "226 components with no direct candidates, inherited/global/cross-component behaviour, and uncategorised functions found during review.",
+      "covered": [
+        "item.forensics.native.touch: dynamic Forensics outside original1267",
+        "item.grenade.emp.payload: dynamic EmpDisabled lifecycle outside initial1267",
+        "station.native.test_context: StationData/StationMember/StationBankAccount/StationCargoOrderDatabase/NavMap outside initial Item component inventory",
+        "item.bodybag.native.posture.filter: actual dynamic KnockedDown lifecycle outside initial Item component inventory",
+        "body.cpr.native.critical.recover: existing actor CPRTraining outside initial Item component inventory",
+        "item.jetpack.native.toggle.space: actual JetpackUser/ActiveJetpack lifecycle outside initial Item component inventory",
+        "item.slippery.native.trip.control: dynamic KnockedDown after actual native step",
+        "item.magnet.native.missing.toggle.manual:actual missing component overrides prototype name expectations",
+        "EnergySword reused by MarkerBeacon; component name not universalweapon/UI guarantee",
+        "Quietpen EmitSoundOnUse.Handletrue consumes nativehand-use; Loud variants observednormalhanduse, cachedmethod perID",
+        "Toolshed lazy IEnumerable rejuvenate requires ?? before capture marker; original no-op/readback reconciled",
+        "Explicit requested action cannot substitute a different known method for the same entity",
+        "205requested preparations observed204.99/205.98; actual baselines/unchanged controls used, initial deviation cause not isolated, no repeated damage to force205",
+        "3current cached procedures retrieved through fresh official SDK/MCP in one measured batch; no live context inferred",
+        "Public getterCancelled returnednull, not false or missingcomponent; existing CancelledTime DataField used next. Actual record removal beforedelay plus controls provesDropcancellation, no captured cancelledtimestamp invented.",
+        "Source build heals onlyDead in testeddefibroute. CanDefibCrittrue allows shock, not healing; GMrejuvenation is a distinct action."
+      ],
+      "evidence": "catalog-functions-verification.json"
+    }
+  ],
+  "verifiedMatrices": [
+    {
+      "component": "Wieldable",
+      "route": "native_verb_wield_unwield",
+      "candidates": 135,
+      "passed": 135,
+      "allOtherBehaviourVerified": false,
+      "evidence": "catalog-functions-verification.json:evidence.wieldMatrix"
+    },
+    {
+      "component": "Butcherable",
+      "route": "native_direct_cut_initial_bedsheets_only",
+      "candidates": 30,
+      "passed": 30,
+      "clothVariants": 29,
+      "ghostCostumeVariants": 1,
+      "allOtherBehaviourVerified": false,
+      "evidence": "catalog-functions-verification.json:evidence.bedsheetCutMatrix"
+    },
+    {
+      "component": "SpawnAfterInteract",
+      "route": "native_roll_place_then_sharp_cut_initial_carpets_only",
+      "candidates": 10,
+      "passed": 10,
+      "exactItemScenarios": 20,
+      "allOtherBehaviourVerified": false,
+      "evidence": "catalog-functions-verification.json:evidence.carpetNativeMatrix"
+    },
+    {
+      "component": "Dice",
+      "route": "native_in_hand_three_planned_trials_initial_ordinary_only",
+      "candidates": 7,
+      "passed": 7,
+      "trials": 21,
+      "excluded": [
+        "DiceOfFate"
+      ],
+      "allOtherBehaviourVerified": false,
+      "evidence": "catalog-functions-verification.json:evidence.diceNativeMatrix"
+    },
+    {
+      "component": "ToolRefinable",
+      "route": "native_lit_welder_four_single_glass_outputs_only",
+      "candidates": 4,
+      "passed": 4,
+      "remainingInitialVariants": 32,
+      "allOtherBehaviourVerified": false,
+      "evidence": "catalog-functions-verification.json:evidence.glassRefineNativeMatrix"
+    }
+  ],
+  "latestValidation": {
+    "cards": 335,
+    "newRoutes": 220,
+    "exactNewEntityScenarios": 491,
+    "journals": 463,
+    "journalHashesMatched": 463,
+    "indexEntries": 46147,
+    "tests": {
+      "knowledge": 178,
+      "scenarios": 98,
+      "mcp": 26,
+      "total": 302
+    },
+    "allPassed": true,
+    "sourceComponentsPartiallyReviewed": 114,
+    "sourceComponentsPendingRuntime": 1153,
+    "sourceReviewedComponents": 776,
+    "sourceReviewedMechanics": 3019,
+    "sourceReviewFileHashesMatched": 3691,
+    "imageHashesMatched": 9,
+    "actualNativeImages": 9,
+    "additionalDynamicallyPreparedComponents": [
+      {
+        "component": "Unrevivable",
+        "verification": "in_game",
+        "scope": "Existing component explicitly added/removed on own ordinary MobHuman, actual late defib gate; absent from frozen1267starting-component queue, not counted in114numerator."
+      }
+    ],
+    "verificationNote": "Knowledge178/MCP26 fresh; Scenarios98 unchanged earlier pass.3newmedical branches/4entity-scenario associations(tool+explicitly preparedbody for trait gate, not4independent experiments). Onehand critical115.98 got+5shock/noAsphyheal/controlunchanged; distinct nativeGM rejuvenate?? thenAlive0. Real requiredhandDoAfter105/delay3 observed, nativeDrop1.078s removed record before3, unchanged corpses pastdeadline, distinctsameheldtool/patientpositive. No cancelledtimestamp captured after removal, nullgetter notfalse. Compact taggedUnrevivable Dead gotshock/cost/noheal, onlytemporarytag removed/restoredabsence/healthunchanged, separatecooldownpositive healedsamebody; controlsunchanged. All10registered branchfixtures NetNone, actorstanding/Alive0/Stamina0/freehands/grid/view restored. DoAfter actor-side nowpartial, dynamictraitoutside initialqueue separate. Source776/3019/3691/94 source-only; no runtime promotion. No newimages,9previous explicitly reviewed copiedframes hashmatched. No gameC#/engine/API/rights/network/publication/Corvax changes; onlyownedloopbackMCP, overallin_progress.",
+    "cachedMcpSearch": {
+      "path": ".artifacts/gm-catalog-functions/mcp-cached-search-335.json",
+      "sha256": "3ed5bbc31b72806d12d2733bb78c6a52f3b94095d5c4e58e8a1bda37e39dbfd0",
+      "queryCount": 3,
+      "secondsIncludingProcessStartup": 0.9839999999967404,
+      "scope": "Fresh official SDK/MCP stdio retrieval only, not live target/rights/effect proof."
+    },
+    "finalCachedMcpSearch": {
+      "path": ".artifacts/gm-catalog-functions/mcp-cached-remove-335.json",
+      "sha256": "df843b1c410ccfc1919dc175cad7152258c2777744b8e3095fdbe13ce9c9873b",
+      "query": "сними Unrevivable с MobHuman",
+      "matchedRecipe": "item.defibrillator.native.unrevivable.late.failure",
+      "secondsIncludingProcessStartup": 1.469,
+      "scope": "Read-only MCP search on the local index."
+    }
+  },
+  "addedCardsSincePreviousStage": 219,
+  "updatedExistingCardsSincePreviousStage": [
+    "item.welder.toggle",
+    "entity.teleport-self",
+    "furniture.chair.self.buckle"
+  ],
+  "discoveredDynamicMechanics": [
+    {
+      "component": "Forensics",
+      "notInInitialItemComponentInventory": true,
+      "recipeIds": [
+        "item.forensics.native.touch"
+      ],
+      "scope": "Actual ordinary barehand pickup creates forensic evidence dynamically. One MobHuman/Paper, no blanket item variant coverage.",
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "component": "EmpDisabled",
+      "notInInitialItemComponentInventory": true,
+      "recipeIds": [
+        "item.grenade.emp.payload"
+      ],
+      "scope": "Actual native EMP added transient disabled component to two real sensor items; natural expiry removed it and restored exact original modes/locks. No direct disabled-state writes.",
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "component": "StationData/StationMember/StationBankAccount/StationCargoOrderDatabase/NavMap",
+      "notInInitialItemComponentInventory": true,
+      "recipeIds": [
+        "station.native.test_context",
+        "item.cash.native.deposit"
+      ],
+      "scope": "Only own empty TestStation/own grid addgrid, actual native cash deposit and rmgrid/delete. Existing station read only and unchanged. NavMap added by native station membership deliberately retained on own grid for later tests. No station-wide coverage inferred.",
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "component": "KnockedDown",
+      "notInInitialItemComponentInventory": true,
+      "recipeIds": [
+        "item.bodybag.native.posture.filter",
+        "item.slippery.native.trip.control"
+      ],
+      "scope": "Own native ToggleKnockdown actually downed actor only after explicit temporary defaultfalse MovementIgnoreGravity Startup preparation; bodybag native parent transition after override removal restored original weightlessness and standing. No posture/knockdown field writes; no general stun-duration/other item inference. Additional actual ordinary TrashBananaPeel stepping with explicit NoSlip-removed active-boots control created genuine knockdown/stamina25; native off/on restored stock protection for matched crossing. No posture or stamina result writes.",
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "component": "CPRTraining",
+      "notInInitialItemComponentInventory": true,
+      "recipeIds": [
+        "body.cpr.native.critical.recover"
+      ],
+      "scope": "Existing original training on own MobHuman, preserved without add/remove. Strict <1 native mouth range, stock4s/-6CPR healed one Critical104.97 patient to Alive98.97 while matched untreated control remained104.97. Explicit own patient breathing/passive-healing preparation; no claim of dead resuscitation or normal respiration outcomes.",
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "component": "JetpackUser",
+      "notInInitialItemComponentInventory": true,
+      "recipeIds": [
+        "item.jetpack.native.toggle.space",
+        "item.jetpack.native.move"
+      ],
+      "scope": "One own ordinary BlueFilled native on/off linked actual actor/pack server UIDs, real offgrid movement, native own-grid TP parent return cleared endpoints. No component/user/fuel/physics result writes; dropped/down/other packs and seamless crossing separate.",
+      "evidence": "catalog-functions-verification.json"
+    },
+    {
+      "component": "ActiveJetpack",
+      "notInInitialItemComponentInventory": true,
+      "recipeIds": [
+        "item.jetpack.native.toggle.space",
+        "item.jetpack.native.move"
+      ],
+      "scope": "One own ordinary BlueFilled native on/off linked actual actor/pack server UIDs, real offgrid movement, native own-grid TP parent return cleared endpoints. No component/user/fuel/physics result writes; dropped/down/other packs and seamless crossing separate.",
+      "evidence": "catalog-functions-verification.json"
+    }
+  ],
+  "previousCheckpointCommit": "f5b98a303248e0baeaf9634a951f9d08768df77b",
+  "unresolvedObservations": [
+    {
+      "id": "magnet.initial.active.quantity",
+      "status": "unexplained_attribution",
+      "evidence": [
+        "magnetNativeStockGroundInputs",
+        "magnetNativeAfterOffSecondAllowedStayedGround",
+        "magnetNativeQuantityScope"
+      ],
+      "description": "Original ConstructionBag inputcount1 observed before activation; storedcount2 first observed only after nativeoff and placement of second stack. Exact moment and cause not established; neither active phase nor placement is attributed as cause. Presence/filters independently observed but conservation across this initial observation window not claimed. Independent off baseline2+1 stable and deliberate native merge2+1→3 verified. No result reset or source bugfix inferred.",
+      "blocksOnly": "Quantity attribution of that original interval; other explicit native routes remain separately scoped."
+    },
+    {
+      "id": "defib.preparation.actual.amount",
+      "status": "unexplained_preparation_difference",
+      "evidence": [
+        "defibNativePreparationAmountObservation",
+        "defibNativeOneHandOriginalImmediateDeadRead",
+        "defibNativeModPatientActualDead"
+      ],
+      "description": "Native205Asphyxiation preparation first observed actual204.99/205.98 on different own bodies. Cause of small initial differences not isolated or labelled rounding/breathing without proof. Actual pre/post and unchanged untreated controls establish the large zap effect; no damage replay to force a requested value."
+    }
+  ],
+  "executionStatus": "on_demand",
+  "closedStage": {
+    "status": "complete",
+    "cards": 335,
+    "note": "Текущий этап закрыт по просьбе пользователя. Очередь полного каталога сохранена для точечных проверок по мере необходимости. Черновики разбора 24 компонентов не вошли в подтверждённое покрытие. Для будущих игровых проверок нужна новая локальная тестовая сессия."
+  }
+}

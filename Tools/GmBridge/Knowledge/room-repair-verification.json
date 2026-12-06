@@ -1,0 +1,170 @@
+{
+  "verified": true,
+  "testedDate": "2026-11-27",
+  "contentBaseCommit": "e55c74b7b06a1110ef2f91927e2900e0a7148a8b",
+  "server": "127.0.0.1:12414",
+  "serverAutomation": false,
+  "consecutiveSuccesses": 5,
+  "stableSecondsPerCase": 5,
+  "timingExcludes": "client/server startup, fixture creation, explicit target selection; fragment merge is measured in fixture preparation",
+  "cases": [
+    {
+      "case": "small",
+      "mapId": 39,
+      "grid": "148304",
+      "bounds": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "rotationDegrees": 0,
+      "roomTiles": 49,
+      "floorRepairs": 25,
+      "wallRepairs": 2,
+      "seconds": 9.266,
+      "fixturePreparationSeconds": 5.437,
+      "pressureKPa": [
+        101.325,
+        101.325
+      ],
+      "temperatureK": [
+        293.15,
+        293.15
+      ],
+      "doorPreserved": true,
+      "extraGrids": 0,
+      "duplicateWalls": 0,
+      "fragmentMerge": null
+    },
+    {
+      "case": "small-rotated",
+      "mapId": 40,
+      "grid": "148617",
+      "bounds": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "rotationDegrees": 125,
+      "roomTiles": 49,
+      "floorRepairs": 25,
+      "wallRepairs": 2,
+      "seconds": 9.062,
+      "fixturePreparationSeconds": 5.875,
+      "pressureKPa": [
+        101.325,
+        101.325
+      ],
+      "temperatureK": [
+        293.15,
+        293.15
+      ],
+      "doorPreserved": true,
+      "extraGrids": 0,
+      "duplicateWalls": 0,
+      "fragmentMerge": null
+    },
+    {
+      "case": "large",
+      "mapId": 41,
+      "grid": "148941",
+      "bounds": [
+        0,
+        0,
+        26,
+        26
+      ],
+      "rotationDegrees": 0,
+      "roomTiles": 625,
+      "floorRepairs": 122,
+      "wallRepairs": 2,
+      "seconds": 18.734,
+      "fixturePreparationSeconds": 13.828,
+      "pressureKPa": [
+        101.325,
+        101.325
+      ],
+      "temperatureK": [
+        293.15,
+        293.15
+      ],
+      "doorPreserved": true,
+      "extraGrids": 0,
+      "duplicateWalls": 0,
+      "fragmentMerge": null
+    },
+    {
+      "case": "large-rotated",
+      "mapId": 42,
+      "grid": "149686",
+      "bounds": [
+        0,
+        0,
+        26,
+        26
+      ],
+      "rotationDegrees": 125,
+      "roomTiles": 625,
+      "floorRepairs": 122,
+      "wallRepairs": 2,
+      "seconds": 18.734,
+      "fixturePreparationSeconds": 14.594,
+      "pressureKPa": [
+        101.325,
+        101.325
+      ],
+      "temperatureK": [
+        293.15,
+        293.15
+      ],
+      "doorPreserved": true,
+      "extraGrids": 0,
+      "duplicateWalls": 0,
+      "fragmentMerge": null
+    },
+    {
+      "case": "fragment-rotated",
+      "mapId": 43,
+      "grid": "150434",
+      "bounds": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "rotationDegrees": 125,
+      "roomTiles": 49,
+      "floorRepairs": 25,
+      "wallRepairs": 2,
+      "seconds": 9.14,
+      "fixturePreparationSeconds": 7.829,
+      "pressureKPa": [
+        101.325,
+        101.325
+      ],
+      "temperatureK": [
+        293.15,
+        293.15
+      ],
+      "doorPreserved": true,
+      "extraGrids": 0,
+      "duplicateWalls": 0,
+      "fragmentMerge": {
+        "fragment": "150570",
+        "target": "150434",
+        "offset": [
+          10,
+          4
+        ],
+        "rotationDifference": 0.0,
+        "verified": true
+      }
+    }
+  ],
+  "rawEvidence": "bin/GmClient/repair-practice-final.json",
+  "processId": 22136,
+  "installation": "bin/GmClient",
+  "sandboxStartupVerified": true
+}

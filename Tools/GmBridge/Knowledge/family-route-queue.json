@@ -1,0 +1,1398 @@
+{
+  "schemaVersion": 1,
+  "overallStatus": "in_progress",
+  "familyCount": 16,
+  "routeCount": 53,
+  "source": "item-action-families.json",
+  "sourceSha256": "ebf4345f89829ac1517bd71226b9aa379bbbbd50d7167d6a9d1e0aff67f46421",
+  "routes": [
+    {
+      "id": "trigger.timer.route1",
+      "family": "trigger.timer",
+      "native": {
+        "route": "pickup_use_drop",
+        "steps": [
+          "Обычная граната на полу: свободной активной рукой Use по гранате; подтвердить её в активной руке до запуска.",
+          "ActivateItemInHand один раз, затем сразу Drop в заранее выбранную точку; не вставлять между ними большой VV-запрос при коротком таймере.",
+          "После этой короткой последовательности подтвердить предмет вне руки, ActiveTimerTrigger и NextTrigger. Для проверки самого эффекта использовать отдельный заранее разрешённый полигон."
+        ]
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "catalog-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "ExGrenade",
+          "scenario": "timer-use",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:3421",
+          "rowSha256": "697d933f2922d52b75b5ae5e62d2bf52e9478af54039265963d189121c2dba9f",
+          "scope": "timer_activation_only",
+          "checks": [
+            "Delay=10 readback",
+            "native activation",
+            "ActiveTimerTrigger",
+            "NextTrigger changed",
+            "outside actor hand",
+            "fixture deleted"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "trigger.timer.route2",
+      "family": "trigger.timer",
+      "native": {
+        "route": "activate_on_floor",
+        "steps": [
+          "Если для разовой задачи нужна активация с пола: на обычную гранату с TimerTrigger добавить существующий TriggerOnActivate через штатный VV/доступную команду добавления компонента.",
+          "Согласовать TriggerOnActivate.KeyOut с TimerTrigger.KeysIn: по умолчанию \"trigger\". RequireComplex=true требует подходящего актёра.",
+          "Прочитать Delay до запуска; ActivateItemInWorld по гранате. Проверить ActiveTimerTrigger/NextTrigger. Новый прототип не нужен."
+        ]
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "catalog-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "ExGrenade",
+          "scenario": "timer-activate",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:3819",
+          "rowSha256": "6bff9ce830404937de476d3be8381568e74196c6ad0faefc5b5b050d7dda5f7d",
+          "scope": "timer_activation_only",
+          "checks": [
+            "Delay=10 readback",
+            "native activation",
+            "ActiveTimerTrigger",
+            "NextTrigger changed",
+            "outside actor hand",
+            "fixture deleted"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "trigger.timer.route3",
+      "family": "trigger.timer",
+      "native": {
+        "route": "timer_verbs",
+        "steps": [
+          "Если DelayOptions содержит более одного значения, выбирать точный возвращённый alternative verb настройки таймера до запуска. Эти verbs меняют Delay, но сами не запускают таймер."
+        ]
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "catalog-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.timer.native.options"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "item.toggle.route1",
+      "family": "item.toggle",
+      "native": {
+        "input": "ActivateItemInHand",
+        "condition": "ItemToggle.OnUse=true"
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "Welder",
+          "scenario": "item-toggle-completion",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11804",
+          "rowSha256": "9a7cd5a463aa5cb90711e25ea8ebe3b2b295f24a170cdccae412ca5b8b6329ef",
+          "scope": "native_toggle_with_size_and_welder_effect_then_off",
+          "checks": [
+            "ordinary Use pickup",
+            "native ActivateItemInHand on",
+            "ItemToggle.Activated and Welder.Enabled true; sizeSmall→Large",
+            "native off after actual cooldown; Small restored"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "item.toggle.route2",
+      "family": "item.toggle",
+      "native": {
+        "input": "ActivateItemInWorld",
+        "condition": "ItemToggle.OnActivate=true"
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.toggle.world.verb"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "item.toggle.route3",
+      "family": "item.toggle",
+      "native": {
+        "command": "listverbs → invokeverb",
+        "condition": "Точный ActivationVerb включения/выключения; текст берётся из VerbToggleOn/VerbToggleOff."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.toggle.world.verb"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "light.handheld.route1",
+      "family": "light.handheld",
+      "native": {
+        "input": "ActivateItemInWorld"
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-catalog-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "FlashlightLantern",
+          "scenario": "light",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:244",
+          "rowSha256": "c70624472d976657d4a47138a9a68de7d412d153781701eae25dd5f36aa33429",
+          "scope": "handheld_light_toggle_only",
+          "checks": [
+            "native on/off",
+            "HandheldLight.Activated true/false",
+            "client PointLight.Enabled true/false",
+            "new observer restored",
+            "owned fixtures deleted"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "light.handheld.route2",
+      "family": "light.handheld",
+      "native": {
+        "input": "ActivateItemInHand",
+        "condition": "Если событие не перехвачено, fallback в ActivateInWorld."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-catalog-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.flashlight.hand.verb.action"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "light.handheld.route3",
+      "family": "light.handheld",
+      "native": {
+        "command": "listverbs → invokeverb",
+        "condition": "ActivationVerb verb-common-toggle-light при ToggleOnInteract=true."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-catalog-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.flashlight.hand.verb.action"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "light.handheld.route4",
+      "family": "light.handheld",
+      "native": {
+        "ui": "Предметное действие ActionToggleLight",
+        "condition": "Если действие выдано актёру."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-catalog-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.flashlight.hand.verb.action"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "tool.multiple.route1",
+      "family": "tool.multiple",
+      "native": {
+        "input": "ActivateItemInWorld",
+        "condition": "MultipleTool + complex interaction: циклическая смена CurrentEntry."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "PowerDrill",
+          "scenario": "multiple-tool",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:3161",
+          "rowSha256": "e9b1d8c62a14ba51744fbff5bd777f5cb43942fa92dfbc363d65f8afbe58df96",
+          "scope": "mode_switch_only",
+          "checks": [
+            "native mode input",
+            "CurrentEntry full cycle",
+            "Tool.Qualities for each mode",
+            "original mode restored"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "tool.multiple.route2",
+      "family": "tool.multiple",
+      "native": {
+        "input": "ActivateItemInHand",
+        "condition": "Fallback в world activation, если другой обработчик не перехватил use."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "Omnitool",
+          "scenario": "anchoring-completion",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11808",
+          "rowSha256": "3cf95d07b5c43ecf3f99118334172fcf53f923689d5b0abac7c90ca5ca35c26e",
+          "scope": "native_mode_select_and_actual_anchor_unanchor",
+          "checks": [
+            "two ActivateItemInHand from initial Screwing select Anchoring",
+            "Tool.Qualities=[Anchoring]",
+            "ordinary Use on Rack",
+            "Transform.Anchored true→false→true after completed tool actions"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "tool.multiple.route3",
+      "family": "tool.multiple",
+      "native": {
+        "input": "Use",
+        "condition": "Держать инструмент; щёлкнуть совместимую деталь при выключенном combat mode; дождаться нативного DoAfter."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "Omnitool",
+          "scenario": "anchoring-completion",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11808",
+          "rowSha256": "3cf95d07b5c43ecf3f99118334172fcf53f923689d5b0abac7c90ca5ca35c26e",
+          "scope": "native_mode_select_and_actual_anchor_unanchor",
+          "checks": [
+            "two ActivateItemInHand from initial Screwing select Anchoring",
+            "Tool.Qualities=[Anchoring]",
+            "ordinary Use on Rack",
+            "Transform.Anchored true→false→true after completed tool actions"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "tool.welder.route1",
+      "family": "tool.welder",
+      "native": {
+        "input": "ActivateItemInHand / ActivateItemInWorld",
+        "condition": "Включить через ItemToggle, затем выключить тем же нативным путём."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "Welder",
+          "scenario": "item-toggle-completion",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11804",
+          "rowSha256": "9a7cd5a463aa5cb90711e25ea8ebe3b2b295f24a170cdccae412ca5b8b6329ef",
+          "scope": "native_toggle_with_size_and_welder_effect_then_off",
+          "checks": [
+            "ordinary Use pickup",
+            "native ActivateItemInHand on",
+            "ItemToggle.Activated and Welder.Enabled true; sizeSmall→Large",
+            "native off after actual cooldown; Small restored"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "tool.welder.route2",
+      "family": "tool.welder",
+      "native": {
+        "input": "Use",
+        "condition": "Горящим инструментом по отдельной совместимой детали; DoAfter. Заправку проверять только выключенным инструментом."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "Welder",
+          "scenario": "welding-repair-completion",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11805",
+          "rowSha256": "aafb0cb26c7507bd4448e0a5ce988a3fa06d2579876b7d347f1bed85247a5b2e",
+          "scope": "native_repair_of_owned_damaged_railing_and_fuel_use",
+          "checks": [
+            "Railing real Blunt damage5→0",
+            "ordinary held Welder Use on Railing",
+            "fuel100→93.5 including ignition/burning and repair; not isolated repair cost"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "power.cell.route1",
+      "family": "power.cell",
+      "native": {
+        "input": "Use",
+        "condition": "Ячейка в активной руке → совместимое устройство с ItemSlots; штатная вставка с проверками."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.cell.slot.eject.insert"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "power.cell.route2",
+      "family": "power.cell",
+      "native": {
+        "command": "listverbs → invokeverb",
+        "condition": "Точный штатный verb извлечения ячейки; ограничения ItemSlots и замков сохраняются."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.cell.slot.eject.insert"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "power.cell.route3",
+      "family": "power.cell",
+      "native": {
+        "ui": "Поместить разрешённую ячейку/устройство в зарядник; затем включить потребитель"
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "PowerCellSmall",
+          "scenario": "charging-completion",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11807",
+          "rowSha256": "508eb0c36e7eace835aeb1191bb46aac94e4302b74dfb4af8bd24e1e80225f4d",
+          "scope": "native_charger_insertion_real_charge_and_empty_hand_ejection",
+          "checks": [
+            "ordinary held cell Use on powered PowerCellRecharger",
+            "cell in charger_slot",
+            "LastCharge72/MaxCharge360, ChargeRate25W",
+            "empty-hand Use ejects same cell",
+            "after extraction360J and ChargeRate0"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "power.cell.route4",
+      "family": "power.cell",
+      "native": {
+        "command": "setbatterypercent",
+        "condition": "Только подготовка fixture по существующей карточке power.battery; не проверка зарядника."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "PowerCellMedium",
+          "scenario": "battery",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:70",
+          "rowSha256": "9d63f8bbe27404861b405877a0b41fc9ea53056c07415d066529fec57b0f3201",
+          "scope": "gm_battery_charge_command_only",
+          "checks": [
+            "native setbatterypercent 50",
+            "LastCharge/MaxCharge=0.5",
+            "native setbatterypercent 100",
+            "LastCharge/MaxCharge=1",
+            "ChargeRate=0"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "storage.grid.route1",
+      "family": "storage.grid",
+      "native": {
+        "input": "ActivateItemInWorld",
+        "condition": "OpenOnActivate=true и complex interaction открывают/закрывают Storage UI."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "inventory-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "ClothingBackpack",
+          "scenario": "storage",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:3285",
+          "rowSha256": "e33212bf2b7f5ee7bc8d65e43f5f6edc0dc5c38c0ed100db0a3dcef7fe8e6f92",
+          "scope": "storage_ui_and_insertion_only",
+          "checks": [
+            "native open/close input",
+            "actual StorageWindow appeared/disappeared",
+            "native pickup/insert",
+            "Crowbar in storagebase",
+            "actor hand empty"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "storage.grid.route2",
+      "family": "storage.grid",
+      "native": {
+        "input": "ActivateItemInHand",
+        "condition": "Через fallback activation, если use не перехвачен одеждой/другой системой."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "inventory-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.storage.hand.open"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "storage.grid.route3",
+      "family": "storage.grid",
+      "native": {
+        "input": "Use",
+        "condition": "Разрешённый предмет в руке → хранилище при ClickInsert=true."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "inventory-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "ClothingBackpack",
+          "scenario": "storage",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:3285",
+          "rowSha256": "e33212bf2b7f5ee7bc8d65e43f5f6edc0dc5c38c0ed100db0a3dcef7fe8e6f92",
+          "scope": "storage_ui_and_insertion_only",
+          "checks": [
+            "native open/close input",
+            "actual StorageWindow appeared/disappeared",
+            "native pickup/insert",
+            "Crowbar in storagebase",
+            "actor hand empty"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "storage.grid.route4",
+      "family": "storage.grid",
+      "native": {
+        "ui": "Storage UI: извлечь/переложить конкретный предмет; OpenBackpack/OpenBelt — для экипированного слота."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "inventory-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.storage.ui.extract"
+        }
+      ],
+      "allMatchingVariantsVerified": false,
+      "remaining": "Actual extraction verified; rearrangement inside grid and transfer between bags remain separate."
+    },
+    {
+      "id": "storage.grid.route5",
+      "family": "storage.grid",
+      "native": {
+        "command": "storage:insert / storage:fasttake",
+        "condition": "Административная подготовка/сравнение по существующим карточкам; для проверки UI использовать обычный ввод."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "inventory-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "inventory-verification.json",
+          "proofSha256": "39cacbc3638b1852cdeba5d37ff424ebc5687b2d4d25c46892f63468d96e2886",
+          "case": "storage-toolshed-insert-fasttake"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "storage.entity.route1",
+      "family": "storage.entity",
+      "native": {
+        "input": "ActivateItemInWorld",
+        "condition": "complex interaction → штатный ToggleOpen."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "inventory-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.crate.open.close.verb"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "storage.entity.route2",
+      "family": "storage.entity",
+      "native": {
+        "command": "listverbs → invokeverb",
+        "condition": "Точный InteractionVerb открытия/закрытия; не обходить Weldable/Lock."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "inventory-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.crate.open.close.verb"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "atmos.gas_tank.route1",
+      "family": "atmos.gas_tank",
+      "native": {
+        "input": "ActivateItemInHand / ActivateItemInWorld",
+        "condition": "ActivatableUI открывает панель бака, если разрешено его конфигурацией."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "OxygenTankFilled",
+          "scenario": "gas-internals-ClothingMaskGas",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:10321",
+          "rowSha256": "469578fe88c11591b9ab7b509e8d8f10fe220678ccc4accbc4f5df8b47ba2839",
+          "scope": "mask_tank_internals_connection_and_breathing_only",
+          "checks": [
+            "native mask quick-equip",
+            "native tank pickup and UI connect/disconnect",
+            "tank user and body tank endpoints agree",
+            "actual breathing consumes tank gas",
+            "both endpoints clear after disconnect"
+          ]
+        },
+        {
+          "prototype": "OxygenTankFilled",
+          "scenario": "gas-internals-ClothingMaskBreath",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:10522",
+          "rowSha256": "1219ff63c1e03e838ce87ad90beb4743358cdde2288822287b473573f1c1c4d6",
+          "scope": "mask_tank_internals_connection_and_breathing_only",
+          "checks": [
+            "native mask quick-equip",
+            "native tank pickup and UI connect/disconnect",
+            "tank user and body tank endpoints agree",
+            "actual breathing consumes tank gas",
+            "both endpoints clear after disconnect"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false,
+      "remaining": "Only exact native route in recorded representative trial; other conditional variants remain separate."
+    },
+    {
+      "id": "atmos.gas_tank.route2",
+      "family": "atmos.gas_tank",
+      "native": {
+        "ui": "GasTank UI: настройка OutputPressure и кнопка internals"
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "OxygenTankFilled",
+          "scenario": "gas-internals-ClothingMaskGas",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:10321",
+          "rowSha256": "469578fe88c11591b9ab7b509e8d8f10fe220678ccc4accbc4f5df8b47ba2839",
+          "scope": "mask_tank_internals_connection_and_breathing_only",
+          "checks": [
+            "native mask quick-equip",
+            "native tank pickup and UI connect/disconnect",
+            "tank user and body tank endpoints agree",
+            "actual breathing consumes tank gas",
+            "both endpoints clear after disconnect"
+          ]
+        },
+        {
+          "prototype": "OxygenTankFilled",
+          "scenario": "gas-internals-ClothingMaskBreath",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:10522",
+          "rowSha256": "1219ff63c1e03e838ce87ad90beb4743358cdde2288822287b473573f1c1c4d6",
+          "scope": "mask_tank_internals_connection_and_breathing_only",
+          "checks": [
+            "native mask quick-equip",
+            "native tank pickup and UI connect/disconnect",
+            "tank user and body tank endpoints agree",
+            "actual breathing consumes tank gas",
+            "both endpoints clear after disconnect"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "atmos.gas_tank.route3",
+      "family": "atmos.gas_tank",
+      "native": {
+        "ui": "ActionToggleInternals у экипированного бака",
+        "condition": "Закрытый клапан, подходящий Internals и надетый BreathTool."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.gas.internals.action"
+        }
+      ],
+      "allMatchingVariantsVerified": false,
+      "remaining": "Native granted action verified on held tank+equipped mask; wearable tank slot variants separate."
+    },
+    {
+      "id": "atmos.gas_tank.route4",
+      "family": "atmos.gas_tank",
+      "native": {
+        "command": "listverbs → invokeverb",
+        "condition": "AlternativeVerb открытия/закрытия клапана; отключён при IsConnected."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.gas.valve.exact.verb"
+        }
+      ],
+      "allMatchingVariantsVerified": false,
+      "remaining": "Valve Alternative activation effect verified; explicit listverbs/invokeverb route still pending. Do not claim exact console route from AltActivate alone."
+    },
+    {
+      "id": "medical.healing.route1",
+      "family": "medical.healing",
+      "native": {
+        "input": "Use",
+        "condition": "Предмет в руке → отдельная повреждённая цель в досягаемости; дождаться DoAfter."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "Brutepack",
+          "scenario": "topical-blunt",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:9657",
+          "rowSha256": "98f084e8456445857964303da4e23eb86be8ca62bade3272a1ad9d49ccc0877c",
+          "scope": "topical_light_chest_blunt_wound_only",
+          "checks": [
+            "owned attached chest identity",
+            "native TargetChest",
+            "normal damage command fixture",
+            "real wound severity and damage before use",
+            "passive healing disabled on fixture",
+            "native in-hand treatment DoAfter",
+            "chest damage and wound severity reached zero",
+            "exactly one item consumed",
+            "no extra consumption after completed treatment"
+          ]
+        },
+        {
+          "prototype": "Ointment",
+          "scenario": "topical-burn",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:9366",
+          "rowSha256": "9380e25141cbb5869c680c9c95a39e5a5d0f6da6c612e4467e1291ce7a943daa",
+          "scope": "topical_light_chest_heat_wound_only",
+          "checks": [
+            "owned attached chest identity",
+            "native TargetChest",
+            "normal damage command fixture",
+            "real wound severity and damage before use",
+            "passive healing disabled on fixture",
+            "native in-hand treatment DoAfter",
+            "chest damage and wound severity reached zero",
+            "exactly one item consumed",
+            "no extra consumption after completed treatment"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "medical.healing.route2",
+      "family": "medical.healing",
+      "native": {
+        "input": "ActivateItemInHand",
+        "condition": "Применяет к себе; допустимо только на отдельном управляемом fixture."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.ointment.self"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "chemistry.injector.route1",
+      "family": "chemistry.injector",
+      "native": {
+        "input": "ActivateItemInHand",
+        "condition": "Если InjectorMode.InjectOnUse=false — смена режима, иначе инъекция в самого актёра."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "catalog-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "Syringe",
+          "scenario": "syringe-transfer",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:7474",
+          "rowSha256": "da48a6b71b454febcf7f4974af0e1c1dfd43dcf1d6dbbcb19dafa27a0674f66a",
+          "scope": "syringe_container_draw_and_inject_only",
+          "checks": [
+            "native pickup",
+            "bottle IgnoreClosed readback",
+            "native Water draw",
+            "source and destination Volume + reagent conservation",
+            "native in-hand mode switch",
+            "native beaker injection",
+            "automatic draw mode when empty"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "chemistry.injector.route2",
+      "family": "chemistry.injector",
+      "native": {
+        "command": "listverbs → invokeverb",
+        "condition": "Точное переключение режима/дозы из доступных AlternativeVerb."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "catalog-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.syringe.dose.verb"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "chemistry.injector.route3",
+      "family": "chemistry.injector",
+      "native": {
+        "input": "Use",
+        "condition": "Держать инжектор и применить к разрешённому контейнеру/манекену; дождаться нативного DoAfter."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "catalog-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "Syringe",
+          "scenario": "syringe-transfer",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:7474",
+          "rowSha256": "da48a6b71b454febcf7f4974af0e1c1dfd43dcf1d6dbbcb19dafa27a0674f66a",
+          "scope": "syringe_container_draw_and_inject_only",
+          "checks": [
+            "native pickup",
+            "bottle IgnoreClosed readback",
+            "native Water draw",
+            "source and destination Volume + reagent conservation",
+            "native in-hand mode switch",
+            "native beaker injection",
+            "automatic draw mode when empty"
+          ]
+        },
+        {
+          "prototype": "Syringe",
+          "scenario": "item.syringe.patient.inject",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11812",
+          "rowSha256": "928069a7d61692f4584569aca2acc38d863f5477382eb9d05f4e9164fe4fe478",
+          "scope": "item.syringe.patient.inject",
+          "checks": [
+            "5Water в шприце→0; в настоящем bloodstream живого пациента Blood300+Water5; пустой шприц сам вернулся в Draw."
+          ]
+        },
+        {
+          "prototype": "Syringe",
+          "scenario": "item.syringe.patient.draw",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11813",
+          "rowSha256": "d3619c884458337185bc2e439b6396e889a7180191715dc405799a221d5712b6",
+          "scope": "item.syringe.patient.draw",
+          "checks": [
+            "Набрано5: Blood4.96+Water0.04 с DNA. Живой организм меняет объём между наблюдениями."
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "weapon.gun.route1",
+      "family": "weapon.gun",
+      "native": {
+        "input": "Use либо UseSecondary",
+        "condition": "В руках/доступный gun, combat mode включён; выбирать по Gun.UseKey. Короткий press/release в заранее заданную сторону."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "WeaponPistolMk58",
+          "scenario": "pistol-fire",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:9072",
+          "rowSha256": "b717fbe70e3b37e2ae677ac8f3741a302e54f8e7dd8c2d161c69162929dce191",
+          "scope": "native_pistol_shot_hit_and_consumption",
+          "checks": [
+            "owned target damage increased",
+            "Gun.NextFire changed",
+            "one round consumed",
+            "original CartridgeAmmo.Spent false -> true",
+            "ammo and damage stable after release"
+          ]
+        },
+        {
+          "prototype": "WeaponLaserGun",
+          "scenario": "laser-fire",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11012",
+          "rowSha256": "64fb14b14da2b489df79dac063b7a1e144d3f719bc603459e4612bde50a5d800",
+          "scope": "native_laser_hit_and_charge_consumption",
+          "checks": [
+            "owned target damage increased",
+            "Gun.NextFire changed",
+            "one FireCost consumed",
+            "battery readback",
+            "charge and target damage stable after release"
+          ]
+        },
+        {
+          "prototype": "WeaponPistolMk58",
+          "scenario": "pistol-empty",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:10814",
+          "rowSha256": "86dcd1821851f3373e65691d53daa57e1d203f5f788019af23451206a1610028",
+          "scope": "native_empty_gun_negative_case",
+          "checks": [
+            "magazine absent",
+            "chamber empty",
+            "combat mode true",
+            "native fire attempted: Gun.NextFire changed",
+            "target damage unchanged",
+            "ammo remains zero",
+            "previously ejected live cartridge remains unspent"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false,
+      "remaining": "Basic pistol/laser fire and empty-gun response verified; UseSecondary and other weapon families separate."
+    },
+    {
+      "id": "weapon.gun.route2",
+      "family": "weapon.gun",
+      "native": {
+        "command": "listverbs → invokeverb",
+        "condition": "AlternativeVerb выбора следующего Gun.SelectedMode; BatteryWeaponFireModes имеет собственные verbs."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.gun.mode.verb"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "weapon.gun.route3",
+      "family": "weapon.gun",
+      "native": {
+        "input": "ActivateItemInHand",
+        "condition": "Только после изучения остальных компонентов: обычно это работа затвора/цикл либо переключение энергетического режима, не выстрел."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "WeaponPistolMk58",
+          "scenario": "pistol-reload",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:10019",
+          "rowSha256": "d2b4cacde7386f9f1538dce7d1b5d9369b86343985320348454c375ecee4df93",
+          "scope": "magazine_chamber_bolt_and_rack",
+          "checks": [
+            "same magazine natively ejected/reinserted",
+            "bolt open ejects live round",
+            "bolt close chambers magazine round",
+            "native rack ejects live round and chambers next",
+            "magazine count falls exactly twice",
+            "authoritative IDs and verified cleanup"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false,
+      "remaining": "Only exact native route in recorded representative trial; other conditional variants remain separate."
+    },
+    {
+      "id": "weapon.ammunition.route1",
+      "family": "weapon.ammunition",
+      "native": {
+        "input": "Use",
+        "condition": "Подходящий магазин/патрон в активной руке → оружие или другой разрешённый provider через ItemSlots/InteractUsing."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "WeaponPistolMk58",
+          "scenario": "pistol-reload",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:10019",
+          "rowSha256": "d2b4cacde7386f9f1538dce7d1b5d9369b86343985320348454c375ecee4df93",
+          "scope": "magazine_chamber_bolt_and_rack",
+          "checks": [
+            "same magazine natively ejected/reinserted",
+            "bolt open ejects live round",
+            "bolt close chambers magazine round",
+            "native rack ejects live round and chambers next",
+            "magazine count falls exactly twice",
+            "authoritative IDs and verified cleanup"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "weapon.ammunition.route2",
+      "family": "weapon.ammunition",
+      "native": {
+        "command": "listverbs → invokeverb",
+        "condition": "Точный verb извлечения магазина, Rack, Open/Close bolt либо Cycle из фактически доступного списка."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.magazine.eject.verb"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "weapon.ammunition.route3",
+      "family": "weapon.ammunition",
+      "native": {
+        "input": "ActivateItemInHand",
+        "condition": "ChamberMagazine: rack при CanRack, иначе toggle bolt; Ballistic provider: ManualCycle. Для Magazine provider use может пересылаться во вложенный магазин."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "WeaponPistolMk58",
+          "scenario": "pistol-reload",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:10019",
+          "rowSha256": "d2b4cacde7386f9f1538dce7d1b5d9369b86343985320348454c375ecee4df93",
+          "scope": "magazine_chamber_bolt_and_rack",
+          "checks": [
+            "same magazine natively ejected/reinserted",
+            "bolt open ejects live round",
+            "bolt close chambers magazine round",
+            "native rack ejects live round and chambers next",
+            "magazine count falls exactly twice",
+            "authoritative IDs and verified cleanup"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false,
+      "remaining": "Pistol chamber eject/bolt/rack path only; detachable magazines/boxes separate."
+    },
+    {
+      "id": "weapon.ammunition.route4",
+      "family": "weapon.ammunition",
+      "native": {
+        "input": "ActivateItemInWorld",
+        "condition": "ChamberMagazine переключает затвор, если поддерживается."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "priority-item-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "WeaponPistolMk58",
+          "scenario": "pistol-reload",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:10019",
+          "rowSha256": "d2b4cacde7386f9f1538dce7d1b5d9369b86343985320348454c375ecee4df93",
+          "scope": "magazine_chamber_bolt_and_rack",
+          "checks": [
+            "same magazine natively ejected/reinserted",
+            "bolt open ejects live round",
+            "bolt close chambers magazine round",
+            "native rack ejects live round and chambers next",
+            "magazine count falls exactly twice",
+            "authoritative IDs and verified cleanup"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false,
+      "remaining": "Only exact native route in recorded representative trial; other conditional variants remain separate."
+    },
+    {
+      "id": "inventory.clothing.route1",
+      "family": "inventory.clothing",
+      "native": {
+        "input": "ActivateItemInHand",
+        "condition": "Clothing.QuickEquip=true; штатный подбор допустимого Inventory slot, возможная замена надетого предмета."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "inventory-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "ClothingUniformJumpsuitColorGrey",
+          "scenario": "clothing-equip",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:6548",
+          "rowSha256": "657297ee7ab4e8d25db884200b77e630a136c879b8f9f3678ce3c976fcac5349",
+          "scope": "native_quick_equip_only",
+          "checks": [
+            "native pickup",
+            "ActivateItemInHand",
+            "jumpsuit slot contains exact item",
+            "active hand empty",
+            "observer and owned cleanup"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "inventory.clothing.route2",
+      "family": "inventory.clothing",
+      "native": {
+        "ui": "Inventory UI: надеть/снять конкретный предмет в конкретном слоте; штатные equip/unequip DoAfter"
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "inventory-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.inventory.ui.equip.remove"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "inventory.clothing.route3",
+      "family": "inventory.clothing",
+      "native": {
+        "command": "listverbs → invokeverb",
+        "condition": "Точные доступные verbs специального fold/toggle; заранее изучить компоненты."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "inventory-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "catalog-functions-verification.json",
+          "recipeId": "item.clothing.fold.worn"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "inventory.clothing.route4",
+      "family": "inventory.clothing",
+      "native": {
+        "command": "inventory:tryput",
+        "condition": "Подготовка по карточке inventory.move; forceput не доказывает совместимость слота."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "inventory-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "inventory-verification.json",
+          "proofSha256": "39cacbc3638b1852cdeba5d37ff424ebc5687b2d4d25c46892f63468d96e2886",
+          "case": "inventory-tryput-occupied"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "access.id.route1",
+      "family": "access.id",
+      "native": {
+        "ui": "Вставить карту в PDA штатным ItemSlots или надеть в id slot; можно держать карту в руке."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "catalog-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "PassengerPDA",
+          "scenario": "item.pda.card",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11819",
+          "rowSha256": "961afd58c625b381bc94c40bc6f7f9b67ea5c93a5dd3f72a9612d5d622a7be6c",
+          "scope": "item.pda.card",
+          "checks": [
+            "Точная новая карта в PDA-id и Pda/ContainedId; прежняя физическая карта сохранилась."
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "access.id.route2",
+      "family": "access.id",
+      "native": {
+        "input": "Use / ActivateItemInWorld",
+        "condition": "Обычное действие на отдельной двери/замке с AccessReader; проверить разрешённый и запрещённый случаи."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "catalog-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "proof": "door-access-verification.json",
+          "proofSha256": "0b6341ebe87547beace180a34bd61cfa7cb798bb98ee723a3fca03413bdac042",
+          "case": "door-access-matrix"
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "access.id.route3",
+      "family": "access.id",
+      "native": {
+        "ui": "ID card console с авторизацией",
+        "condition": "Изменение данных только как отдельный разрешённый сценарий; имя/должность сами по себе доступ не дают."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "catalog-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "ComputerId",
+          "scenario": "access.id.console.authorization",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11817",
+          "rowSha256": "50ef1847b5c94dc27d10b632d4ae073773a405ff89a8aafa60c07953fc9f4ecc",
+          "scope": "access.id.console.authorization",
+          "checks": [
+            "По умолчанию Passenger действительно сохранил имя. С явным корневым считывателем Passenger заблокировал редактор и DeselectAll не изменил карту; Captain разрешён."
+          ]
+        },
+        {
+          "prototype": "ComputerId",
+          "scenario": "access.id.console.edit",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11818",
+          "rowSha256": "3684fa370281e9a15e08ff2ddec57011cab222c517574f54bff6a3c4174cde9c",
+          "scope": "access.id.console.edit",
+          "checks": [
+            "FullName GM Catalog Engineer; _jobTitle Тестовый инженер и итоговое имя ID. Engineering добавлен→снят до точного исходного списка; JobTitle может быть null при непустом _jobTitle."
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "instrument.midi.route1",
+      "family": "instrument.midi",
+      "native": {
+        "input": "ActivateItemInHand / ActivateItemInWorld",
+        "condition": "Открыть Instrument UI; доступность зависит от ActivatableUI."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "HarmonicaInstrument",
+          "scenario": "midi-play-stop-completion",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11806",
+          "rowSha256": "2b41db10527fbb2a80142e2f7ff497ab8c7422b2a0ad8742b5497985a56aefa4",
+          "scope": "native_local_midi_file_playback_and_server_start_stop",
+          "checks": [
+            "native file dialog with own generated20-second MIDI",
+            "client IsMidiOpen=true and renderer alive",
+            "PlayerTick190→872 of19200",
+            "server Instrument.Playing true→false after native Stop"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false,
+      "remaining": "Only exact native route in recorded representative trial; other conditional variants remain separate."
+    },
+    {
+      "id": "instrument.midi.route2",
+      "family": "instrument.midi",
+      "native": {
+        "command": "listverbs → invokeverb",
+        "condition": "Точный verb-instrument-openui."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "catalog-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "HarmonicaInstrument",
+          "scenario": "item.instrument.open.verb",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11852",
+          "rowSha256": "65584e1b27fd50a93f325052864c3dd534939a66ff8567ab08be961b31d87c91",
+          "scope": "exact_item_and_scenario_only",
+          "checks": [
+            "Обычные HarmonicaInstrument и PianoInstrument открыли настоящие меню с FileButton; собственный MIDI выбран через текущий native open-dialog с фильтром mid,midi."
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    },
+    {
+      "id": "instrument.midi.route3",
+      "family": "instrument.midi",
+      "native": {
+        "ui": "InstrumentMenu.FileButton → выбрать существующий короткий MIDI; StopButton останавливает. InputButton — только при подготовленном MIDI input."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "item-functions-completion.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "HarmonicaInstrument",
+          "scenario": "midi-play-stop-completion",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11806",
+          "rowSha256": "2b41db10527fbb2a80142e2f7ff497ab8c7422b2a0ad8742b5497985a56aefa4",
+          "scope": "native_local_midi_file_playback_and_server_start_stop",
+          "checks": [
+            "native file dialog with own generated20-second MIDI",
+            "client IsMidiOpen=true and renderer alive",
+            "PlayerTick190→872 of19200",
+            "server Instrument.Playing true→false after native Stop"
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false,
+      "remaining": "MIDI file play/stop verified; live MIDI input pending."
+    },
+    {
+      "id": "instrument.midi.route4",
+      "family": "instrument.midi",
+      "native": {
+        "ui": "LoopButton/ChannelsButton/BandButton",
+        "condition": "Отдельные дополнительные сценарии после базового Play/Stop."
+      },
+      "status": "verified_scoped_representative",
+      "familyEvidence": "catalog-functions-verification.json",
+      "warning": "Existing primary-family proof does not automatically prove every route. Map exact evidence before adding tests; do not repeat old doors/power checks.",
+      "evidence": [
+        {
+          "prototype": "HarmonicaInstrument",
+          "scenario": "item.instrument.loop",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11853",
+          "rowSha256": "8fdb64eeb7bd901f8bbb6ba3f81675d634fc9b8fba1c532907b66d8bbdc599aa",
+          "scope": "exact_item_and_scenario_only",
+          "checks": [
+            "На собственном двухсекундном MIDI реально наблюдался оборот PlayerTick с открытым файлом; Loop off и Stop дали IsMidiOpen=false на клиенте и Playing=false на сервере."
+          ]
+        },
+        {
+          "prototype": "HarmonicaInstrument",
+          "scenario": "item.instrument.channels",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11854",
+          "rowSha256": "72def9f321da98145c9a83b99793f5b482b8b90a180940a968ee64fd9bd769f0",
+          "scope": "exact_item_and_scenario_only",
+          "checks": [
+            "Clear дал true на15 каналах; канал9 остался false, потому что AllowPercussion=false и сервер отвергает изменение этого канала. Клиентский renderer также подтвердил фильтр. All вернул все16 битов в false."
+          ]
+        },
+        {
+          "prototype": "HarmonicaInstrument",
+          "scenario": "item.instrument.band",
+          "record": "bin/GmKnowledge/item-behavior-trials.jsonl:11855",
+          "rowSha256": "9dac582e094add03a8c0b03d7e105c876448fa6cccd7c29d4c50764cdee47531",
+          "scope": "exact_item_and_scenario_only",
+          "checks": [
+            "Нативная строка собственного Piano связала Harmonica: сервер Master=точный UID Piano, Playing=true, клиентский renderer получил Master. Кнопка выхода из группы в этой сборке оставила связь; закрытие окна гармошки очистило Master и Playing. Оба инструмента остановлены."
+          ]
+        }
+      ],
+      "allMatchingVariantsVerified": false
+    }
+  ],
+  "scopedVerifiedRouteCount": 53,
+  "remainingRouteCount": 0,
+  "partiallyVerifiedRouteCount": 0
+}

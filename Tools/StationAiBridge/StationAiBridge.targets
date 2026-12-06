@@ -1,0 +1,9 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Content.Client'">
+    <Compile Include="$(MSBuildThisFileDirectory)Content/*.cs" Link="StationAiBridge/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Robust.Client'">
+    <Compile Include="$(MSBuildThisFileDirectory)Core/*.cs" Link="StationAiBridge/Core/%(Filename)%(Extension)" />
+    <Compile Include="$(MSBuildThisFileDirectory)Engine/*.cs" Link="StationAiBridge/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

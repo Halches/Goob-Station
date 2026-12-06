@@ -1,0 +1,20 @@
+<Project>
+  <Target Name="EnforceLocalEventsPolicy" BeforeTargets="PrepareForBuild"
+          Condition="Exists('$(MSBuildThisFileDirectory)local-profile.json') And ('$(MSBuildProjectName)' == 'Content.Server' Or '$(MSBuildProjectName)' == 'Content.Client')">
+    <Exec Command="pwsh -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)Tools/LocalAutomation/Test-LocalPolicy.ps1&quot;" />
+  </Target>
+  <PropertyGroup Condition="'$(FullRelease)' != 'True' And '$(EnableGmBridge)' != 'true' And '$(MSBuildProjectName)' == 'Content.Client'">
+    <DefineConstants>$(DefineConstants);SS14_AUTOMATION_CLIENT</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(FullRelease)' != 'True' And '$(EnableGmBridge)' != 'true' And ('$(MSBuildProjectName)' == 'Content.Client' Or '$(MSBuildProjectName)' == 'Content.Server')">
+    <Compile Include="$(MSBuildThisFileDirectory)Tools/LocalAutomation/Content/*.cs" Link="LocalAutomation/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(FullRelease)' != 'True' And '$(EnableGmBridge)' != 'true' And '$(MSBuildProjectName)' == 'Robust.Client'">
+    <Compile Include="$(MSBuildThisFileDirectory)Tools/LocalAutomation/Engine/*.cs" Link="LocalAutomation/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(FullRelease)' != 'True' And '$(EnableGmBridge)' != 'true' And '$(MSBuildProjectName)' == 'Robust.Shared'">
+    <Compile Include="$(MSBuildThisFileDirectory)Tools/LocalAutomation/Transport/*.cs" Link="LocalAutomation/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Import Project="Tools/GmBridge/GmBridge.targets" Condition="'$(EnableGmBridge)' == 'true'" />
+  <Import Project="Tools/StationAiBridge/StationAiBridge.targets" Condition="'$(EnableGmBridge)' != 'true'" />
+</Project>
